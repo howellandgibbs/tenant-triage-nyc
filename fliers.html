@@ -345,5 +345,16 @@
     Made by <a href="https://howellandgibbs.com" target="_blank" rel="noopener">Howell &amp; Gibbs</a>
   </footer>
 
+  <!-- Cloudflare Web Analytics — skipped on localhost to avoid dev console noise -->
+  <script>
+    if (location.hostname !== 'localhost' && location.hostname !== '127.0.0.1') {
+      var s = document.createElement('script');
+      s.defer = true;
+      s.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+      s.setAttribute('data-cf-beacon', '{"token": "6a77a9a4cc56453f910ee26ea21cd5b0"}');
+      document.head.appendChild(s);
+    }
+  </script>
+  <!-- End Cloudflare Web Analytics -->
 </body>
 </html>
