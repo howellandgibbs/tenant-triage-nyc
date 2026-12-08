@@ -23,6 +23,9 @@
 import { searchAddresses, cleanDescription } from '../vendor/hpd-lookup-1.1.0.js';
 
 const SODA = 'https://data.cityofnewyork.us/resource/';
+// NYC Open Data app token. Not a secret: it identifies the site so requests
+// aren't throttled with anonymous traffic. Same token as lookup.js.
+const APP_TOKEN = 'qKIo8H5aS4uEv6qezAvg48xKb';
 const TIMEOUT_MS = 25000;
 const DEBOUNCE_MS = 250;
 const RETRIES = 3;
@@ -77,7 +80,7 @@ function soda(dataset, params) {
   const qs = Object.keys(params).map(function (k) {
     return encodeURIComponent(k) + '=' + encodeURIComponent(params[k]);
   }).join('&');
-  const url = SODA + dataset + '.json?' + qs;
+  const url = SODA + dataset + '.json?' + qs + (APP_TOKEN ? '&$$app_token=' + APP_TOKEN : '');
   if (cache.has(url)) return cache.get(url);
   // NYC Open Data has bad stretches where any query can come back 503 or 429
   // within a second. Those are worth retrying quietly before the section
@@ -201,9 +204,11 @@ export function initSearch() {
   function choose(i) {
     const b = items[i];
     if (!b) return;
-    const params = new URLSearchParams({ bbl: b.bbl });
-    if (b.bin) params.set('bin', b.bin);
-    location.search = params.toString();
+    const others = items.filter(function (x, j) { return j !== i; });
+    close();
+    status.textContent = '';
+    input.blur();
+    showBuilding(b, { searched: b.displayLabel, alternatives: others });
   }
   function highlight(i) {
     highlighted = i;
@@ -257,6 +262,8 @@ export function initSearch() {
     else if (e.key === 'Escape') { close(); }
   });
   input.addEventListener('blur', function () { setTimeout(close, 150); });
+  // Reports open without a page load, so Back and Forward need one.
+  window.addEventListener('popstate', function () { location.reload(); });
 
   form.addEventListener('submit', function (e) {
     e.preventDefault();
@@ -278,7 +285,7 @@ function section(id) {
   return {
     loading: function () {
       body.innerHTML = '';
-      body.appendChild(p('Checking city records…', 'section-loading'));
+      body.appendChild(el('p', { class: 'section-loading' }, [spinner(), 'Checking city records…']));
       root.setAttribute('aria-busy', 'true');
     },
     fail: function (sourceName, retry) {
@@ -298,13 +305,32 @@ function section(id) {
     }
   };
 }
+// Bumped each time a report starts, so a slow answer for the previous
+// building can't land in the new one.
+let generation = 0;
 function run(id, sourceName, loader) {
   const s = section(id);
+  const gen = generation;
   function go() {
     s.loading();
-    loader().then(s.done).catch(function () { s.fail(sourceName, go); });
+    loader().then(function (nodes) { if (gen === generation) s.done(nodes); })
+      .catch(function () { if (gen === generation) s.fail(sourceName, go); });
   }
   go();
+}
+function spinner() { return el('span', { class: 'spinner', 'aria-hidden': 'true' }); }
+
+// Open a report without reloading the page. The address the reader searched
+// for stays in memory only (never in the URL), so the header can name the
+// building the way they did.
+export function showBuilding(b, context) {
+  const params = new URLSearchParams({ bbl: b.bbl });
+  if (b.bin) params.set('bin', b.bin);
+  const url = '?' + params.toString();
+  if (context && context.replace) history.replaceState(null, '', url);
+  else history.pushState(null, '', url);
+  initReport(b.bbl, b.bin || null, context);
+  window.scrollTo(0, 0);
 }
 function stat(value, label) {
   return el('div', { class: 'stat' }, [
@@ -322,11 +348,58 @@ function callout(kind, label, heading, text) {
 }
 function ul(lines) { return el('ul', { class: 'report-list' }, lines.map(function (t) { return el('li', { text: t }); })); }
 
-export function initReport(bbl, bin) {
+// Every open violation, newest first, built only when the reader opens it
+// (a large building can have more than a thousand).
+function allViolations(rows) {
+  const details = el('details', { class: 'all-violations' }, [
+    el('summary', { text: 'See all ' + plural(rows.length, 'open violation') })
+  ]);
+  details.addEventListener('toggle', function () {
+    if (!details.open || details.querySelector('ul')) return;
+    details.appendChild(el('ul', { class: 'report-list' }, rows.map(function (v) {
+      const where = v.apartment ? 'Apt ' + v.apartment : (v.story ? 'Floor ' + v.story : 'Building-wide');
+      return el('li', {}, [
+        el('span', { class: 'v-class', text: 'Class ' + v['class'] }),
+        ', ' + fmtDate(v.inspectiondate) + ', ' + where + ': ' + sentence(cleanDescription(v.novdescription).main, 240)
+      ]);
+    })));
+  });
+  return details;
+}
+
+// Old Building lookup links carried the address as ?q=. Find the building
+// and swap the URL for its ?bbl= form; if nothing matches cleanly, leave the
+// address in the box for the reader to finish.
+export function restoreSharedAddress(q) {
+  const query = (q || '').trim();
+  if (query.length < 3) return;
+  const input = document.getElementById('report-input');
+  const status = document.getElementById('report-status');
+  input.value = query;
+  status.innerHTML = '';
+  status.appendChild(spinner());
+  status.appendChild(document.createTextNode('Looking up ' + query + '…'));
+  searchAddresses(query, { maxSuggestions: 5 }).then(function (b) {
+    if (!b.length) { status.textContent = 'We couldn’t find that address. Try searching for it again.'; return; }
+    status.textContent = '';
+    // The closest match opens; the rest are offered under "Not the building you meant?"
+    showBuilding(b[0], { searched: query, matched: b[0].displayLabel, alternatives: b.slice(1), replace: true });
+  }).catch(function () {
+    status.textContent = 'The NYC address service isn’t responding right now. Try again in a minute.';
+  });
+}
+
+export function initReport(bbl, bin, context) {
+  const ctx = context || {};
+  generation += 1;
+  const gen = generation;
   const where = "bbl='" + bbl + "'";
   const binWhere = bin ? "bin='" + bin + "'" : null;
   const boro = bbl.charAt(0);
   const BOROS = { '1': 'MANHATTAN', '2': 'BRONX', '3': 'BROOKLYN', '4': 'QUEENS', '5': 'STATEN ISLAND' };
+  const boroName = titleCase(BOROS[boro]);
+  const block = String(Number(bbl.slice(1, 6)));
+  const lotNum = String(Number(bbl.slice(6)));
 
   document.getElementById('report').hidden = false;
   document.getElementById('empty-state').hidden = true;
@@ -336,28 +409,141 @@ export function initReport(bbl, bin) {
   const wowLink = 'https://whoownswhat.justfix.org/en/bbl/' + bbl;
   document.querySelectorAll('[data-wow]').forEach(function (a) { a.href = wowLink; });
 
-  // PLUTO: address for the header, units and year built (used by several sections)
+  // PLUTO: the tax lot's address, units and year built (used by several sections)
   // A function, not a stored promise: a failed fetch leaves the cache, so a
   // section's "Try again" asks again instead of replaying the failure.
   function pluto() {
-    return soda('64uk-42ks', { $select: 'address,zipcode,unitsres,yearbuilt,numfloors', $where: where, $limit: 1 })
-      .then(function (rows) { return rows[0] || {}; })
-      .then(function (lot) { header(lot); return lot; });
+    return soda('64uk-42ks', { $select: 'address,zipcode,unitsres,yearbuilt,numfloors,numbldgs', $where: where, $limit: 1 })
+      .then(function (rows) { return rows[0] || {}; });
   }
-  function header(lot) {
-    if (lot.address) document.getElementById('report-address').textContent = titleCase(lot.address);
-    document.getElementById('report-place').textContent = [titleCase(BOROS[boro]), lot.zipcode].filter(Boolean).join(' · ');
-    document.title = (lot.address ? titleCase(lot.address) + ' — ' : '') + 'Building report — Tenant Triage NYC';
+  // Every HPD-registered building on the block: the ones on this lot give the
+  // address HPD uses, the rest are offered as "did you mean" choices.
+  function hpdBlock() {
+    return soda('kj4p-ruqc', { $select: 'housenumber,streetname,lot,bin,legalclassa,recordstatus', $where: "boroid='" + boro + "' AND block='" + block + "'", $limit: 500 })
+      .then(function (rows) {
+        return rows.filter(function (r) { return r.housenumber && r.streetname && (!r.recordstatus || r.recordstatus === 'Active'); });
+      });
   }
-  header({}); // borough shows right away; address and zip fill in when PLUTO answers
-  pluto().catch(function () {});
+
+  // ----- header: what to call this building -----
+  // The city keeps records by tax lot, and its name for a lot is often not
+  // the address on the door (a corner building, a second entrance, a lot
+  // with a range of house numbers). So: lead with the address the reader
+  // searched, then HPD's address, and only then the tax lot's.
+  const headerEl = document.getElementById('report-header');
+  const addressEl = document.getElementById('report-address');
+  const placeEl = document.getElementById('report-place');
+  const akaEl = document.getElementById('report-aka');
+  const fixEl = document.getElementById('fix-building');
+  const fixBody = document.getElementById('fix-body');
+  function streetLine(label) { return titleCase(String(label || '').split(',')[0].trim()); }
+  function hpdAddress(r) { return titleCase(r.housenumber + ' ' + r.streetname); }
+  function key(name) {
+    return name.toUpperCase().replace(/\bAVENUE\b/g, 'AVE').replace(/\bSTREET\b/g, 'ST').replace(/\bPLACE\b/g, 'PL')
+      .replace(/\bROAD\b/g, 'RD').replace(/\bBOULEVARD\b/g, 'BLVD').replace(/[^A-Z0-9]/g, '');
+  }
+  function unique(names) {
+    const seen = {};
+    return names.filter(function (x) { if (!x || seen[key(x)]) return false; seen[key(x)] = true; return true; });
+  }
+  function listed(names) {
+    return names.length > 1 ? names.slice(0, -1).join(', ') + ' and ' + names[names.length - 1] : names[0];
+  }
+  const searched = streetLine(ctx.matched || ctx.searched);
+
+  headerEl.setAttribute('aria-busy', 'true');
+  addressEl.innerHTML = '';
+  if (searched) addressEl.textContent = searched;
+  else { addressEl.appendChild(spinner()); addressEl.appendChild(document.createTextNode('Finding this building…')); }
+  placeEl.textContent = boroName;
+  akaEl.hidden = false;
+  akaEl.innerHTML = '';
+  akaEl.appendChild(spinner());
+  akaEl.appendChild(document.createTextNode('Checking how the city lists this building…'));
+  document.title = (searched ? searched + ' — ' : '') + 'Building report — Tenant Triage NYC';
+
+  // ----- "Not the building you meant?" -----
+  function choice(label, sub, onClick) {
+    const btn = el('button', { type: 'button', class: 'fix-choice' }, [
+      el('span', { class: 'fix-choice-label', text: label }),
+      sub ? el('span', { class: 'fix-choice-sub', text: sub }) : null
+    ]);
+    btn.addEventListener('click', function () { btn.disabled = true; onClick(); });
+    return el('li', {}, [btn]);
+  }
+  const nearbyEl = el('div', { class: 'fix-nearby' }, [el('p', { class: 'section-loading' }, [spinner(), 'Finding the other buildings on this block…'])]);
+  fixEl.open = false;
+  fixBody.innerHTML = '';
+  if (ctx.matched && ctx.searched) {
+    fixBody.appendChild(p('You followed a link for “' + ctx.searched + '”. The closest match in city records is ' + streetLine(ctx.matched) + '.'));
+  }
+  fixBody.appendChild(p('The city keeps records by tax lot, not by front door. One lot can have several addresses or entrances, and the city’s name for it can be different from the address on the lease.'));
+  if (ctx.alternatives && ctx.alternatives.length) {
+    fixBody.appendChild(el('h2', { class: 'fix-heading', text: 'Other matches for your search' }));
+    fixBody.appendChild(el('ul', { class: 'fix-list' }, ctx.alternatives.map(function (b) {
+      const label = b.displayLabel.replace(/, NY, USA$/, '');
+      return choice(label, [b.borough, b.postalCode].filter(Boolean).join(' · '), function () { showBuilding(b, { searched: b.displayLabel }); });
+    })));
+  }
+  fixBody.appendChild(nearbyEl);
+  const again = el('button', { type: 'button', class: 'fix-search', text: 'Search for a different address' });
+  again.addEventListener('click', function () {
+    const input = document.getElementById('report-input');
+    input.value = '';
+    input.focus();
+  });
+  fixBody.appendChild(again);
+
+  Promise.all([pluto().catch(function () { return {}; }), hpdBlock().catch(function () { return null; })]).then(function (r) {
+    if (gen !== generation) return;
+    const lot = r[0];
+    const rows = r[1] || [];
+    const mine = rows.filter(function (x) { return String(Number(x.lot)) === lotNum; });
+    const names = unique([searched].concat(mine.map(hpdAddress), [lot.address ? titleCase(lot.address) : '']));
+    const primary = names[0] || 'This building';
+    const others = names.slice(1);
+    const buildings = Math.max(n(lot.numbldgs), mine.length);
+
+    addressEl.textContent = primary;
+    placeEl.textContent = [boroName, lot.zipcode].filter(Boolean).join(' · ');
+    document.title = (names[0] ? names[0] + ' — ' : '') + 'Building report — Tenant Triage NYC';
+    const notes = [];
+    if (others.length) notes.push('City records also list this building as ' + listed(others) + '.');
+    if (buildings > 1) notes.push('This tax lot has ' + buildings + ' buildings. Most of the records below cover all of them together.');
+    akaEl.textContent = notes.join(' ');
+    akaEl.hidden = !notes.length;
+    headerEl.setAttribute('aria-busy', 'false');
+
+    // Neighbors on the block, nearest house numbers on the same streets first.
+    const neighbors = rows.filter(function (x) { return String(Number(x.lot)) !== lotNum; })
+      .sort(function (a, b) { return a.streetname.localeCompare(b.streetname) || parseInt(a.housenumber, 10) - parseInt(b.housenumber, 10); })
+      .slice(0, 60);
+    nearbyEl.innerHTML = '';
+    if (r[1] === null) {
+      nearbyEl.appendChild(p('We couldn’t load the other buildings on this block right now. You can still search for a different address.', 'report-note'));
+    } else if (neighbors.length) {
+      nearbyEl.appendChild(el('h2', { class: 'fix-heading', text: 'Other buildings on this block' }));
+      nearbyEl.appendChild(el('ul', { class: 'fix-list fix-list-scroll' }, neighbors.map(function (x) {
+        const label = hpdAddress(x);
+        const nbbl = boro + ('00000' + block).slice(-5) + ('0000' + Number(x.lot)).slice(-4);
+        const units = n(x.legalclassa);
+        return choice(label, units ? plural(units, 'apartment') : '', function () {
+          // HPD's building number can lag the city's current one: ask GeoSearch first.
+          searchAddresses(label + ', ' + boroName, { maxSuggestions: 5 })
+            .then(function (list) { return list.filter(function (b) { return b.bbl === nbbl; })[0]; })
+            .catch(function () { return null; })
+            .then(function (hit) { showBuilding({ bbl: nbbl, bin: (hit && hit.bin) || x.bin || null }, { searched: label }); });
+        });
+      })));
+    }
+  });
 
   // 1. Repairs and conditions (HPD violations)
   run('repairs', 'HPD violation records', function () {
     // One unsorted query for every open violation, sorted here: server-side
     // $order on a large building took 20s+ in testing, this takes ~0.5s.
     return Promise.all([
-      soda('wvxf-dwi5', { $select: 'class,inspectiondate,novdescription', $where: where + " AND violationstatus='Open'", $limit: 10000 }),
+      soda('wvxf-dwi5', { $select: 'class,inspectiondate,novdescription,apartment,story', $where: where + " AND violationstatus='Open'", $limit: 10000 }),
       soda('wvxf-dwi5', { $select: 'count(*) as n,max(inspectiondate) as last', $where: where })
     ]).then(function (q) {
       const openRows = q[0].slice().sort(function (a, b) { return String(b.inspectiondate).localeCompare(String(a.inspectiondate)); });
@@ -384,6 +570,8 @@ export function initReport(bbl, bin) {
           return 'Class ' + v['class'] + ', ' + fmtDate(v.inspectiondate) + ': ' + sentence(cleanDescription(v.novdescription).main);
         })));
       }
+      if (openRows.length > r[1].length) out.push(allViolations(openRows));
+      out.push(el('p', { class: 'report-note' }, ['Closed and older violations are on the city’s own site: ', el('a', { href: 'https://hpdonline.nyc.gov/hpdonline/', class: 'inline-link', target: '_blank', rel: 'noopener', text: 'HPDOnline' }), '.']));
       return out;
     });
   });
@@ -494,9 +682,7 @@ export function initReport(bbl, bin) {
 
   // 6. Who owns it (HPD registration)
   run('owner', 'HPD registration records', function () {
-    const block = String(Number(bbl.slice(1, 6)));
-    const lot = String(Number(bbl.slice(6)));
-    return soda('tesw-yqqr', { $select: 'registrationid,lastregistrationdate,registrationenddate', $where: "boroid='" + boro + "' AND block='" + block + "' AND lot='" + lot + "'", $order: 'lastregistrationdate DESC', $limit: 1 })
+    return soda('tesw-yqqr', { $select: 'registrationid,lastregistrationdate,registrationenddate', $where: "boroid='" + boro + "' AND block='" + block + "' AND lot='" + lotNum + "'", $order: 'lastregistrationdate DESC', $limit: 1 })
       .then(function (regs) {
         const link = el('p', {}, [el('a', { href: wowLink, class: 'inline-link', target: '_blank', rel: 'noopener', text: 'See everything this landlord owns on Who Owns What' }), ' (this will take you to JustFix’s Who Owns What).']);
         if (!regs.length) return [p('No HPD registration found. Buildings with three or more apartments are supposed to register with HPD every year.'), link];

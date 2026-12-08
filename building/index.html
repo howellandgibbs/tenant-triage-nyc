@@ -6,8 +6,8 @@
   <!-- In progress. Excluded from the published site in _config.yml until it ships.
        Plan: claude/plans/BUILDING-REPORT-PLAN.md -->
   <link rel="icon" type="image/png" href="/images/favicon.png">
-  <title>Check a building before you sign — Tenant Triage NYC</title>
-  <meta name="description" content="Paste a StreetEasy or Zillow link, or type an address, and see a NYC building's repair violations, complaints, court cases, evictions, and owner before you sign a lease.">
+  <title>Look up a building — Tenant Triage NYC</title>
+  <meta name="description" content="Type an address, or paste a StreetEasy or Zillow link, and see what New York City has on record for the building: repair violations, complaints, court cases, evictions, and the owner.">
   <link rel="canonical" href="https://tenanttriagenyc.org/building/">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -61,6 +61,15 @@
     .report-status { font-size: 0.875rem; margin-top: 0.6rem; min-height: 1.2em; }
     .search-hint { font-size: 0.8125rem; color: var(--ink-soft); margin-top: 0.4rem; }
 
+    .empty-note { font-size: 1rem; color: var(--ink-soft); margin-top: 0.75rem; }
+    .all-violations { margin: 0.5rem 0 1rem; }
+    .all-violations summary {
+      cursor: pointer; font-weight: 700; font-size: 0.9375rem;
+      padding: 0.6rem 0; min-height: 44px; display: flex; align-items: center; gap: 0.5rem;
+    }
+    .all-violations summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+    .all-violations .report-list { margin-top: 0.5rem; }
+    .v-class { font-weight: 700; }
     .empty-art { width: 11rem; height: auto; display: block; margin: 0 0 1.5rem; }
 
     /* Report header */
@@ -78,7 +87,52 @@
     }
     .report-header h1 { font-size: 2.25rem; margin-bottom: 0.25rem; }
     .report-meta { font-size: 0.875rem; color: var(--ink-soft); }
-    .report-meta a { color: var(--accent-deep); }
+    .report-aka { font-size: 0.9375rem; margin-top: 0.6rem; }
+
+    /* Loading spinner: header, sections, search status */
+    .spinner {
+      display: inline-block; vertical-align: -0.12em;
+      width: 0.9em; height: 0.9em; margin-right: 0.5em;
+      border: 2px solid var(--rule-strong); border-top-color: var(--accent-deep);
+      border-radius: 50%;
+      animation: report-spin 0.8s linear infinite;
+    }
+    @keyframes report-spin { to { transform: rotate(360deg); } }
+    @media (prefers-reduced-motion: reduce) {
+      .spinner { animation: none; border-top-color: var(--rule-strong); border-style: dotted; }
+    }
+
+    /* "Not the building you meant?" */
+    .fix-building { margin-top: 0.85rem; font-size: 0.9375rem; }
+    .fix-building summary {
+      cursor: pointer; font-weight: 700; color: var(--accent-deep);
+      text-decoration: underline; text-underline-offset: 0.2em;
+      min-height: 44px; display: inline-flex; align-items: center; gap: 0.4rem;
+    }
+    .fix-building summary:focus-visible,
+    .fix-choice:focus-visible, .fix-search:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+    .fix-body { background: var(--bg); border: 1px solid var(--rule-strong); padding: 1rem 1.25rem; margin-top: 0.25rem; }
+    .fix-body p { font-size: 0.9375rem; margin-bottom: 0.75rem; }
+    .fix-heading { font-size: 0.9375rem; font-weight: 800; margin: 1rem 0 0.4rem; }
+    .fix-list { list-style: none; margin: 0 0 0.75rem; padding: 0; border-top: 1px solid var(--rule); }
+    .fix-list-scroll { max-height: 15rem; overflow-y: auto; }
+    .fix-list li { border-bottom: 1px solid var(--rule); }
+    .fix-choice {
+      display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; flex-wrap: wrap;
+      width: 100%; min-height: 44px; padding: 0.55rem 0.5rem;
+      font: inherit; text-align: left; color: var(--ink);
+      background: none; border: 0; cursor: pointer;
+    }
+    .fix-choice:hover { background: var(--accent-soft); }
+    .fix-choice:disabled { opacity: 0.6; cursor: progress; }
+    .fix-choice-label { font-weight: 700; }
+    .fix-choice-sub { font-size: 0.8125rem; color: var(--ink-faded); }
+    .fix-search {
+      font: inherit; font-size: 0.875rem; font-weight: 700;
+      min-height: 44px; padding: 0.5rem 0.9rem; margin-top: 0.25rem;
+      border: 1px solid var(--ink); background: var(--bg); color: var(--ink);
+      cursor: pointer;
+    }
 
     .report-section { margin: 0 0 2.75rem; }
     .report-section > h2 { margin-top: 0; }
@@ -153,7 +207,7 @@
       .report-search, .retry-btn, .empty-art { display: none !important; }
       .report-header { background: none; border-left: 2px solid #000; padding: 0.5rem 0 0.5rem 1rem; margin-bottom: 1rem; }
       .report-header h1 { font-size: 1.6rem; }
-      .report-meta a { display: none; }
+      .fix-building, .spinner { display: none !important; }
       /* Sections flow across pages (keeping each whole wasted half a page at
          a time); only the small blocks inside them stay in one piece. */
       .report-section { margin-bottom: 1.1rem; }
@@ -171,6 +225,7 @@
     }
   </style>
   <link rel="stylesheet" href="../print.css" media="print">
+  <link rel="stylesheet" href="../nav.css">
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -183,12 +238,50 @@
         <span class="wordmark-main">Tenant Triage</span>
         <span class="wordmark-accent">NYC</span>
       </a>
-      <nav class="site-nav">
-        <a href="../index.html">All scenarios</a>
-        <a href="../about.html">About</a>
-        <a href="../hpd-lookup.html">Building lookup</a>
-        <a href="../free-help.html">Free help</a>
-        <a href="../fliers.html" class="nav-cta">Free fliers</a>
+      <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav" hidden><span class="nav-toggle-icon" aria-hidden="true"></span>Menu</button>
+      <nav class="site-nav" id="site-nav" aria-label="Main">
+        <button type="button" class="nav-close">Close</button>
+        <ul class="nav-list">
+          <li class="nav-group has-current">
+            <button type="button" class="nav-group-btn" aria-expanded="false" aria-controls="nav-sub-1">Before you rent</button>
+            <ul class="nav-sub" id="nav-sub-1">
+              <li><a href="../building/" aria-current="page">Look up a building</a></li>
+              <li><a href="../walkthrough-viewing.html">Viewing walkthrough</a></li>
+            </ul>
+          </li>
+          <li class="nav-group">
+            <button type="button" class="nav-group-btn" aria-expanded="false" aria-controls="nav-sub-2">During your tenancy</button>
+            <ul class="nav-sub nav-sub-long" id="nav-sub-2">
+              <li class="nav-sub-heading">Walkthroughs</li>
+              <li><a href="../walkthrough-move-in.html">Move-in walkthrough</a></li>
+              <li><a href="../walkthrough.html">Repairs walkthrough</a></li>
+              <li class="nav-sub-heading">Repairs and conditions</li>
+              <li><a href="../scenarios/heat-hot-water.html">No heat or hot water</a></li>
+              <li><a href="../scenarios/mold.html">Mold</a></li>
+              <li><a href="../scenarios/pests.html">Pests</a></li>
+              <li><a href="../scenarios/leaks-plumbing.html">Leaks and plumbing</a></li>
+              <li><a href="../scenarios/appliances.html">Broken appliances</a></li>
+              <li><a href="../scenarios/lead-paint.html">Lead paint</a></li>
+              <li><a href="../scenarios/repairs-not-fixing-problem.html">A repair that didn’t last</a></li>
+              <li class="nav-sub-heading">Your landlord</li>
+              <li><a href="../scenarios/eviction-notice.html">Eviction notice</a></li>
+              <li><a href="../scenarios/retaliation.html">Retaliation</a></li>
+              <li class="nav-sub-heading">More</li>
+              <li><a href="../free-help.html">Free help</a></li>
+              <li><a href="../index.html">All scenarios</a></li>
+            </ul>
+          </li>
+          <li class="nav-group">
+            <button type="button" class="nav-group-btn" aria-expanded="false" aria-controls="nav-sub-3">When your lease ends</button>
+            <ul class="nav-sub" id="nav-sub-3">
+              <li><a href="../walkthrough-move-out.html">Move-out walkthrough</a></li>
+              <li><a href="../scenarios/lease-non-renewal.html">Lease non-renewal</a></li>
+              <li><a href="../scenarios/security-deposit/">Security deposit</a></li>
+            </ul>
+          </li>
+          <li><a href="../about.html" class="nav-link">About</a></li>
+          <li class="nav-cta-item"><a href="../fliers.html" class="nav-cta">Free fliers</a></li>
+        </ul>
       </nav>
     </div>
   </header>
@@ -207,6 +300,7 @@
           <li><a class="toc-section-link" href="#safety" data-toc-target="safety">Building and safety.</a></li>
           <li><a class="toc-section-link" href="#owner" data-toc-target="owner">Who owns it.</a></li>
           <li><a class="toc-section-link" href="#stabilized" data-toc-target="stabilized">Rent stabilization.</a></li>
+          <li><a class="toc-section-link" href="#live-here" data-toc-target="live-here">If you live here.</a></li>
           <li><a class="toc-section-link" href="#before-you-sign" data-toc-target="before-you-sign">Before you sign.</a></li>
         </ul>
       </nav>
@@ -219,17 +313,18 @@
       <span class="sep">/</span>
       <span class="category">Moving in &amp; moving out</span>
       <span class="sep">/</span>
-      <span class="current">Building report</span>
+      <span class="current">Look up a building</span>
     </nav>
 
     <!-- EMPTY STATE (before a lookup) -->
     <div id="empty-state">
       <span class="reading-label">
         <svg viewBox="0 0 24 24"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 9h1M14 9h1M9 13h1M14 13h1M9 17h1M14 17h1"/></svg>
-        Before you sign
+        Building lookup
       </span>
-      <h1>I&rsquo;m looking at an apartment.</h1>
-      <p class="standfirst">Your landlord can check your credit and rental history. You can check theirs. Paste a StreetEasy or Zillow link, or type the address, and see what the city has on record for the building.</p>
+      <h1>Look up a building.</h1>
+      <p class="standfirst">Thinking about renting there, or already living there? Type the address, or paste a StreetEasy or Zillow link, and see what the city has on record for the building.</p>
+      <p class="empty-note">Your landlord can check your credit and rental history. You can check theirs.</p>
     </div>
 
     <!-- SEARCH -->
@@ -248,10 +343,15 @@
 
     <!-- REPORT -->
     <div id="report" hidden>
-      <header class="report-header">
+      <header class="report-header" id="report-header">
         <span class="report-eyebrow">Checked <span id="report-checked"></span> &middot; Live data from NYC Open Data</span>
         <h1 id="report-address">This building</h1>
-        <p class="report-meta"><span id="report-place"></span> &middot; Building ID (BBL) <span id="report-bbl"></span> &middot; <a href="./">Wrong building?</a></p>
+        <p class="report-meta"><span id="report-place"></span> &middot; Building ID (BBL) <span id="report-bbl"></span></p>
+        <p class="report-aka" id="report-aka" aria-live="polite" hidden></p>
+        <details class="fix-building" id="fix-building">
+          <summary>Not the building you meant?</summary>
+          <div class="fix-body" id="fix-body"></div>
+        </details>
       </header>
 
       <div class="read-first">
@@ -292,6 +392,20 @@
         <h2 id="h-stabilized">Is it rent-stabilized?</h2>
         <div class="section-body"></div>
       </section>
+
+      <section class="report-section" id="live-here" aria-labelledby="h-live">
+        <h2 id="h-live">If you already live here</h2>
+        <p>Open and repeated violations are evidence. City agencies and free tenant lawyers take a problem more seriously when you can point to specific entries on the record. The step-by-step guides walk you through what to do next:</p>
+        <ul class="report-list">
+          <li><a href="../scenarios/heat-hot-water.html" class="inline-link">No heat or hot water</a></li>
+          <li><a href="../scenarios/mold.html" class="inline-link">Mold</a></li>
+          <li><a href="../scenarios/pests.html" class="inline-link">Pests</a></li>
+          <li><a href="../scenarios/leaks-plumbing.html" class="inline-link">Leaks and plumbing</a></li>
+          <li><a href="../scenarios/lead-paint.html" class="inline-link">Lead paint</a></li>
+          <li><a href="../scenarios/repairs-not-fixing-problem.html" class="inline-link">Repairs that aren&rsquo;t fixing the problem</a></li>
+          <li><a href="../index.html" class="inline-link">Browse all scenarios</a></li>
+        </ul>
+      </section>
     </div>
 
     <!-- BEFORE YOU SIGN (shown with or without a lookup) -->
@@ -303,7 +417,7 @@
           <li>Ask for the building&rsquo;s Certificate of Occupancy, so you know the apartment is legal to rent.</li>
           <li>Ask whether the apartment is rent-stabilized, and for the last registered rent.</li>
           <li>Ask who to call for repairs, and how fast they usually respond.</li>
-          <li>Walk through every room before you move in and photograph what you find. <a href="../walkthrough.html" class="inline-link">Use our room-by-room walkthrough.</a></li>
+          <li>Walk through every room before you move in and photograph what you find. <a href="../walkthrough-viewing.html" class="inline-link">Use our viewing walkthrough.</a></li>
           <li>Read the whole lease, and ask about anything you don&rsquo;t understand before you sign.</li>
           <li>Check that the security deposit is no more than one month&rsquo;s rent. That&rsquo;s the legal limit.</li>
           <li>If the landlord hired the broker, you can&rsquo;t be made to pay the broker&rsquo;s fee. That includes the agent who posted the listing. <a href="https://www.nyc.gov/site/dca/about/FAQ-Broker-Fees.page" class="inline-link" target="_blank" rel="noopener">See the city&rsquo;s broker fee rules.</a></li>
@@ -339,13 +453,15 @@
     });
   </script>
   <script type="module">
-    import { initSearch, initReport } from './report.js';
+    import { initSearch, initReport, restoreSharedAddress } from './report.js';
     initSearch();
     const params = new URLSearchParams(location.search);
     const bbl = (params.get('bbl') || '').trim();
     const bin = (params.get('bin') || '').trim();
     if (/^\d{10}$/.test(bbl)) initReport(bbl, /^\d{7}$/.test(bin) ? bin : null);
+    else restoreSharedAddress(params.get('q'));
   </script>
   <script src="../sidebar.js"></script>
+  <script src="../nav.js"></script>
 </body>
 </html>

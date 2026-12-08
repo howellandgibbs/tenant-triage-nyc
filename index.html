@@ -54,69 +54,6 @@
       text-rendering: optimizeLegibility;
     }
 
-    .site-header {
-      border-bottom: 2px solid var(--ink);
-      padding: 1.5rem 1.5rem;
-      background: var(--bg);
-    }
-    .site-header-inner {
-      max-width: 64rem; margin: 0 auto;
-      display: flex; align-items: center; justify-content: space-between;
-      gap: 2rem;
-    }
-    .wordmark {
-      display: flex; align-items: baseline; gap: 0.5rem;
-      text-decoration: none; color: var(--ink);
-    }
-    .wordmark-main {
-      font-weight: 900; font-size: 1.375rem;
-      letter-spacing: -0.035em; line-height: 1; text-transform: uppercase;
-    }
-    .wordmark-accent {
-      font-weight: 500; font-size: 0.95rem;
-      color: var(--accent); letter-spacing: 0.01em;
-    }
-    .site-nav {
-      flex-wrap: wrap; row-gap: 0.5rem;
-      display: flex; gap: 1.75rem;
-      font-size: 0.875rem; color: var(--ink); font-weight: 500;
-    }
-    .site-nav a {
-      color: inherit; text-decoration: none;
-      padding: 0.25rem 0;
-      border-bottom: 2px solid transparent;
-      transition: border-color 0.15s ease;
-    }
-    .site-nav a:hover { border-bottom-color: var(--accent); }
-    .site-nav a.current {
-      border-bottom-color: var(--ink);
-    }
-
-    /* OPTION B: nav callout for free fliers */
-    .site-nav a.nav-cta {
-      background: var(--accent);
-      color: var(--bg);
-      padding: 0.4rem 0.85rem;
-      font-weight: 700;
-      border-bottom: 2px solid transparent;
-      transition: background 0.15s ease;
-    }
-    .site-nav a.nav-cta:hover {
-      background: var(--accent-deep);
-      border-bottom-color: transparent;
-    }
-    /* Narrow screens: wordmark on its own row, nav as one wrapping row below it */
-    @media (max-width: 899px) {
-      .site-header { padding: 0.25rem 1.25rem 0.375rem; }
-      .site-header-inner { flex-direction: column; align-items: flex-start; gap: 0; }
-      .wordmark { padding: 0.5rem 0; }
-      .site-nav { align-items: center; column-gap: 1.25rem; row-gap: 0; }
-      .site-nav a { display: inline-flex; align-items: center; min-height: 44px; }
-    }
-    @media (max-width: 600px) {
-      .site-nav { font-size: 0.8125rem; column-gap: 1rem; }
-      .site-nav a.nav-cta { padding: 0 0.75rem; }
-    }
 
     /* OPTION A: frame-breaking flier promo */
     .page-layout {
@@ -192,6 +129,26 @@
         position: sticky;
         top: 1.5rem;
       }
+    }
+
+    /* Below the two-column layout the card has no column to sit in, so it
+       becomes a full-width band inside the page: picture beside the words,
+       no offset shadow, lined up with the blocks above it. */
+    @media (max-width: 1079px) {
+      .flier-promo {
+        display: flex; align-items: stretch;
+        max-width: var(--measure);
+        margin: -3rem auto 4rem;
+        box-shadow: none;
+        width: calc(100% - 3rem);
+      }
+      .flier-promo-thumb { flex: 0 0 9.5rem; border-bottom: 0; border-right: 2px solid var(--ink); }
+      .flier-promo-thumb img { max-height: 8rem; }
+      .flier-promo-body { padding: 1.1rem 1.25rem; }
+    }
+    @media (max-width: 600px) {
+      .flier-promo { width: calc(100% - 2.5rem); margin-top: -1.5rem; }
+      .flier-promo-thumb { flex-basis: 6.5rem; padding: 0.6rem; }
     }
 
     article { max-width: var(--measure); margin: 0 auto; padding: 3rem 1.5rem 6rem; }
@@ -504,22 +461,21 @@
     }
 
     .category {
-      margin-bottom: 2.5rem;
+      margin-bottom: 3rem;
     }
     .category-header {
-      margin-bottom: 0.75rem;
+      margin-bottom: 1rem;
     }
     .category-name {
       font-weight: 800;
-      font-size: 0.75rem;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--accent-deep);
-      display: block;
-      margin-bottom: 0.25rem;
+      font-size: 1.25rem;
+      letter-spacing: -0.015em;
+      line-height: 1.25;
+      color: var(--ink);
+      margin: 0 0 0.25rem;
     }
     .category-desc {
-      font-size: 0.875rem;
+      font-size: 0.9375rem;
       color: var(--ink-soft);
       margin-bottom: 0;
     }
@@ -707,6 +663,7 @@
   .site-nav a { padding-top: 0.5rem; padding-bottom: 0.5rem; }
 }
   </style>
+  <link rel="stylesheet" href="nav.css">
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -717,12 +674,50 @@
         <span class="wordmark-main">Tenant Triage</span>
         <span class="wordmark-accent">NYC</span>
       </a>
-      <nav class="site-nav">
-        <a href="index.html" class="current">All scenarios</a>
-        <a href="about.html">About</a>
-        <a href="hpd-lookup.html">Building lookup</a>
-        <a href="free-help.html">Free help</a>
-        <a href="fliers.html" class="nav-cta">Free fliers</a>
+      <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav" hidden><span class="nav-toggle-icon" aria-hidden="true"></span>Menu</button>
+      <nav class="site-nav" id="site-nav" aria-label="Main">
+        <button type="button" class="nav-close">Close</button>
+        <ul class="nav-list">
+          <li class="nav-group">
+            <button type="button" class="nav-group-btn" aria-expanded="false" aria-controls="nav-sub-1">Before you rent</button>
+            <ul class="nav-sub" id="nav-sub-1">
+              <li><a href="building/">Look up a building</a></li>
+              <li><a href="walkthrough-viewing.html">Viewing walkthrough</a></li>
+            </ul>
+          </li>
+          <li class="nav-group has-current">
+            <button type="button" class="nav-group-btn" aria-expanded="false" aria-controls="nav-sub-2">During your tenancy</button>
+            <ul class="nav-sub nav-sub-long" id="nav-sub-2">
+              <li class="nav-sub-heading">Walkthroughs</li>
+              <li><a href="walkthrough-move-in.html">Move-in walkthrough</a></li>
+              <li><a href="walkthrough.html">Repairs walkthrough</a></li>
+              <li class="nav-sub-heading">Repairs and conditions</li>
+              <li><a href="scenarios/heat-hot-water.html">No heat or hot water</a></li>
+              <li><a href="scenarios/mold.html">Mold</a></li>
+              <li><a href="scenarios/pests.html">Pests</a></li>
+              <li><a href="scenarios/leaks-plumbing.html">Leaks and plumbing</a></li>
+              <li><a href="scenarios/appliances.html">Broken appliances</a></li>
+              <li><a href="scenarios/lead-paint.html">Lead paint</a></li>
+              <li><a href="scenarios/repairs-not-fixing-problem.html">A repair that didn’t last</a></li>
+              <li class="nav-sub-heading">Your landlord</li>
+              <li><a href="scenarios/eviction-notice.html">Eviction notice</a></li>
+              <li><a href="scenarios/retaliation.html">Retaliation</a></li>
+              <li class="nav-sub-heading">More</li>
+              <li><a href="free-help.html">Free help</a></li>
+              <li><a href="index.html" aria-current="page">All scenarios</a></li>
+            </ul>
+          </li>
+          <li class="nav-group">
+            <button type="button" class="nav-group-btn" aria-expanded="false" aria-controls="nav-sub-3">When your lease ends</button>
+            <ul class="nav-sub" id="nav-sub-3">
+              <li><a href="walkthrough-move-out.html">Move-out walkthrough</a></li>
+              <li><a href="scenarios/lease-non-renewal.html">Lease non-renewal</a></li>
+              <li><a href="scenarios/security-deposit/">Security deposit</a></li>
+            </ul>
+          </li>
+          <li><a href="about.html" class="nav-link">About</a></li>
+          <li class="nav-cta-item"><a href="fliers.html" class="nav-cta">Free fliers</a></li>
+        </ul>
       </nav>
     </div>
   </header>
@@ -764,16 +759,38 @@
       <p class="search-help">Type a few words about your situation. Suggestions will appear as you type.</p>
     </section>
 
-    <!-- BROWSE BY CATEGORY -->
+    <!-- BROWSE: every page on the site, in the order a tenancy goes:
+         looking, moving in, living there, moving out, then help. -->
     <section class="browse-section">
       <div class="section-header">
-        <h2 class="section-title">Or browse all scenarios</h2>
+        <h2 class="section-title">Or browse everything</h2>
       </div>
 
       <div class="category">
         <div class="category-header">
-          <span class="category-name">Repairs &amp; conditions</span>
-          <p class="category-desc">Things in your apartment that aren't working or aren't safe.</p>
+          <h3 class="category-name">I&rsquo;m looking for an apartment</h3>
+          <p class="category-desc">Check the building and the apartment before you sign.</p>
+        </div>
+        <ul class="scenario-list">
+          <li><a href="building/" class="scenario-item linked">I want to see a building's record before I sign</a></li>
+          <li><a href="walkthrough-viewing.html" class="scenario-item linked">I'm going to a viewing and want to know what to check</a></li>
+        </ul>
+      </div>
+
+      <div class="category">
+        <div class="category-header">
+          <h3 class="category-name">I&rsquo;m moving in</h3>
+          <p class="category-desc">Record the apartment&rsquo;s condition on day one.</p>
+        </div>
+        <ul class="scenario-list">
+          <li><a href="walkthrough-move-in.html" class="scenario-item linked">I just moved in and want a record of what was already broken</a></li>
+        </ul>
+      </div>
+
+      <div class="category">
+        <div class="category-header">
+          <h3 class="category-name">Something&rsquo;s wrong in my apartment</h3>
+          <p class="category-desc">Things that aren't working or aren't safe.</p>
         </div>
         <ul class="scenario-list">
           <li><a href="scenarios/heat-hot-water.html" class="scenario-item linked">My apartment has no heat or hot water</a></li>
@@ -783,38 +800,46 @@
           <li><a href="scenarios/appliances.html" class="scenario-item linked">Appliances or fixtures in my apartment are broken</a></li>
           <li><a href="scenarios/lead-paint.html" class="scenario-item linked">I'm worried about lead paint in my apartment</a></li>
           <li><a href="scenarios/repairs-not-fixing-problem.html" class="scenario-item linked">My landlord made a repair but the problem is back</a></li>
+          <li><a href="walkthrough.html" class="scenario-item linked">I have several problems and want one letter that covers them all</a></li>
+          <li><a href="building/" class="scenario-item linked">I want to see my building's violations, complaints, and owner</a></li>
         </ul>
       </div>
 
       <div class="category">
         <div class="category-header">
-          <span class="category-name">Eviction &amp; lease issues</span>
-          <p class="category-desc">Problems with your lease, your tenancy, or notices from your landlord.</p>
+          <h3 class="category-name">My landlord wants me out</h3>
+          <p class="category-desc">Notices, pressure, and payback for speaking up.</p>
         </div>
         <ul class="scenario-list">
           <li><a href="scenarios/eviction-notice.html" class="scenario-item linked">I got an eviction notice</a></li>
           <li><a href="scenarios/lease-non-renewal.html" class="scenario-item linked">My landlord won't renew my lease</a></li>
-        </ul>
-      </div>
-
-      <div class="category">
-        <div class="category-header">
-          <span class="category-name">Retaliation &amp; harassment</span>
-          <p class="category-desc">When your landlord is punishing you for asserting your rights.</p>
-        </div>
-        <ul class="scenario-list">
           <li><a href="scenarios/retaliation.html" class="scenario-item linked">My landlord is retaliating against me for complaining</a></li>
         </ul>
       </div>
 
       <div class="category">
         <div class="category-header">
-          <span class="category-name">Moving in &amp; moving out</span>
-          <p class="category-desc">Checking a building before you sign, and getting your deposit back when you leave.</p>
+          <h3 class="category-name">I&rsquo;m moving out</h3>
+          <p class="category-desc">Leave a record of the apartment, and get your deposit back.</p>
         </div>
         <ul class="scenario-list">
-          <li><a href="building/" class="scenario-item linked">I'm looking at an apartment</a></li>
+          <li><a href="walkthrough-move-out.html" class="scenario-item linked">I'm moving out and want a record of how I left the apartment</a></li>
+          <li><a href="scenarios/security-deposit/inspection-letter.html" class="scenario-item linked">I want my landlord to inspect before I move out</a></li>
           <li><a href="scenarios/security-deposit/" class="scenario-item linked">I want my security deposit back</a></li>
+          <li><a href="scenarios/security-deposit/demand-letter.html" class="scenario-item linked">My landlord kept my deposit and I want to ask for it in writing</a></li>
+          <li><a href="scenarios/security-deposit/small-claims.html" class="scenario-item linked">I'm ready to take my landlord to small claims court</a></li>
+        </ul>
+      </div>
+
+      <div class="category">
+        <div class="category-header">
+          <h3 class="category-name">I want help, or I want to help my neighbors</h3>
+          <p class="category-desc">People to call, and things to print.</p>
+        </div>
+        <ul class="scenario-list">
+          <li><a href="free-help.html" class="scenario-item linked">I want to talk to a person for free</a></li>
+          <li><a href="fliers.html" class="scenario-item linked">I want fliers to post in my building</a></li>
+          <li><a href="about.html" class="scenario-item linked">I want to know who makes this site</a></li>
         </ul>
       </div>
 
@@ -831,14 +856,14 @@
       -->
     </section>
 
-    <!-- WALK-THROUGH CHECKLIST -->
+    <!-- BUILDING LOOKUP -->
     <aside class="walkthrough">
-      <span class="walkthrough-label">Not sure where to start?</span>
-      <h2>Walk through your apartment with us.</h2>
-      <p>If you have multiple problems, or you're not sure how to describe what's wrong, our room-by-room walk-through helps you build a complete list of issues to give your landlord and the city in one go.</p>
-      <p>You'll get a checklist organized room by room. Mark what's broken, and we'll generate a written letter you can send to your landlord that covers everything &mdash; so you only have to make your case once.</p>
-      <a href="walkthrough.html" class="walkthrough-cta">
-        Start the walk-through
+      <span class="walkthrough-label">Renting, or about to?</span>
+      <h2>Look up any building in the city.</h2>
+      <p>Type an address, or paste a StreetEasy or Zillow link. You'll see the building's open violations, what other tenants have reported, the landlord's record in court, and who owns it.</p>
+      <p>It works for the building you live in and for one you're thinking about.</p>
+      <a href="building/" class="walkthrough-cta">
+        Look up a building
       </a>
     </aside>
 
@@ -947,6 +972,37 @@
         url: 'scenarios/security-deposit/',
         ready: true,
         keywords: ['deposit', 'security deposit', 'security', 'moving out', 'move out', 'moved out', 'back', 'return', 'returned', 'refund', 'deductions', 'deducted', 'kept', 'itemized', '14 days', 'small claims', '7-108', 'wear and tear']
+      }
+      ,
+      repairsWalk: {
+        name: 'I have several problems and want one letter',
+        url: 'walkthrough.html',
+        ready: true,
+        keywords: ['walkthrough', 'walk through', 'walk-through', 'checklist', 'room by room', 'inspection', 'everything', 'multiple', 'several', 'many problems', 'list', 'letter', 'repair request']
+      },
+      viewingWalk: {
+        name: "I'm going to a viewing",
+        url: 'walkthrough-viewing.html',
+        ready: true,
+        keywords: ['viewing', 'view', 'showing', 'open house', 'tour', 'see an apartment', 'before signing', 'before i sign', 'what to check', 'what to look for', 'checklist', 'walkthrough']
+      },
+      moveInWalk: {
+        name: 'I just moved in',
+        url: 'walkthrough-move-in.html',
+        ready: true,
+        keywords: ['moved in', 'move in', 'moving in', 'move-in', 'new apartment', 'first day', 'condition', 'already broken', 'pre-existing', 'record', 'photos', 'checklist', 'walkthrough']
+      },
+      moveOutWalk: {
+        name: "I'm moving out",
+        url: 'walkthrough-move-out.html',
+        ready: true,
+        keywords: ['moving out', 'move out', 'move-out', 'leaving', 'last day', 'keys', 'condition', 'inspection', 'walkthrough', 'checklist', 'wear and tear', 'photos']
+      },
+      freeHelp: {
+        name: 'I want to talk to a person for free',
+        url: 'free-help.html',
+        ready: true,
+        keywords: ['help', 'free help', 'lawyer', 'legal aid', 'attorney', 'hotline', 'call', 'phone', 'talk', 'person', 'advice', 'met council', 'organizer', 'tenant association']
       }
       /* Organizing: hidden until the page ships.
       organizing: {
@@ -1062,7 +1118,19 @@
       { text: 'I want my security deposit back', scenario: 'deposit' },
       { text: 'My landlord kept my deposit', scenario: 'deposit' },
       { text: 'I moved out and haven\'t gotten my deposit', scenario: 'deposit' },
-      { text: 'I disagree with the deductions from my deposit', scenario: 'deposit' }
+      { text: 'I disagree with the deductions from my deposit', scenario: 'deposit' },
+
+      // Walkthroughs and free help
+      { text: 'I have a lot of problems at once', scenario: 'repairsWalk' },
+      { text: 'Room-by-room checklist for my apartment', scenario: 'repairsWalk' },
+      { text: 'What to check at an apartment viewing', scenario: 'viewingWalk' },
+      { text: 'I\'m going to see an apartment', scenario: 'viewingWalk' },
+      { text: 'I just moved in', scenario: 'moveInWalk' },
+      { text: 'Record what was broken when I moved in', scenario: 'moveInWalk' },
+      { text: 'I\'m moving out', scenario: 'moveOutWalk' },
+      { text: 'Move-out walkthrough with my landlord', scenario: 'moveOutWalk' },
+      { text: 'I want to talk to a person', scenario: 'freeHelp' },
+      { text: 'Free legal help', scenario: 'freeHelp' }
 
       /* Organizing: hidden until the page ships.
       { text: 'My neighbors have the same problem', scenario: 'organizing' },
@@ -1601,5 +1669,6 @@
     }
   </script>
   <!-- End Cloudflare Web Analytics -->
+  <script src="nav.js"></script>
 </body>
 </html>
