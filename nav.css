@@ -5,7 +5,7 @@
  * change the menu there and rerun it; change how it looks here.
  *
  * Wide screens: three groups (before / during / when your lease ends) open as
- * dropdowns. Under 1000px the whole nav becomes a drawer behind a Menu button.
+ * dropdowns. Under 1100px the whole nav becomes a drawer behind a Menu button.
  * Without JavaScript the dropdowns open on hover and focus, and on narrow
  * screens the nav sits in the page as a plain list.
  */
@@ -39,7 +39,7 @@
 .site-nav { font-size: 0.875rem; font-weight: 500; color: var(--ink); }
 .site-nav ul { list-style: none; margin: 0; padding: 0; }
 .site-nav li { margin: 0; }
-.nav-list { display: flex; align-items: center; gap: 1.5rem; }
+.nav-list { display: flex; align-items: center; gap: 1.25rem; }
 .nav-group-btn, .nav-link, .site-nav a.nav-cta { white-space: nowrap; }
 
 .site-nav a,
@@ -94,7 +94,7 @@
 .nav-toggle, .nav-close, .nav-backdrop { display: none; }
 
 /* ---------- Wide screens: dropdowns ---------- */
-@media (min-width: 1000px) {
+@media (min-width: 1100px) {
   .nav-sub {
     display: none;
     position: absolute; top: calc(100% + 0.6rem); left: -1rem;
@@ -116,7 +116,7 @@
 }
 
 /* ---------- Narrow screens ---------- */
-@media (max-width: 999px) {
+@media (max-width: 1099px) {
   .site-header { padding: 0.75rem 1.25rem; }
   .site-header-inner { gap: 1rem; }
 

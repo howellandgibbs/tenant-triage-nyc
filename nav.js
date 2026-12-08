@@ -3,7 +3,7 @@
 //
 // Wide screens: each group button opens its dropdown (one at a time), and
 // Escape or a click elsewhere closes it.
-// Under 1000px: the Menu button opens the nav as a drawer. Focus moves into
+// Under 1100px: the Menu button opens the nav as a drawer. Focus moves into
 // the drawer and stays there until it closes; Escape, the Close button, the
 // backdrop, or following a link closes it.
 //
@@ -18,7 +18,7 @@
   var root = document.documentElement;
   var closeBtn = nav.querySelector('.nav-close');
   var groups = Array.prototype.slice.call(nav.querySelectorAll('.nav-group-btn'));
-  var narrow = window.matchMedia('(max-width: 999px)');
+  var narrow = window.matchMedia('(max-width: 1099px)');
   var backdrop = document.createElement('div');
   backdrop.className = 'nav-backdrop';
   document.body.appendChild(backdrop);

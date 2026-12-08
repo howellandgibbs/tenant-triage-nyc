@@ -23,6 +23,9 @@
 import { searchAddresses, cleanDescription } from '../vendor/hpd-lookup-1.1.0.js';
 
 const SODA = 'https://data.cityofnewyork.us/resource/';
+// NYC Open Data app token. Not a secret: it identifies the site so requests
+// aren't throttled with anonymous traffic. Same token as lookup.js.
+const APP_TOKEN = 'qKIo8H5aS4uEv6qezAvg48xKb';
 const TIMEOUT_MS = 25000;
 const DEBOUNCE_MS = 250;
 const RETRIES = 3;
@@ -77,7 +80,7 @@ function soda(dataset, params) {
   const qs = Object.keys(params).map(function (k) {
     return encodeURIComponent(k) + '=' + encodeURIComponent(params[k]);
   }).join('&');
-  const url = SODA + dataset + '.json?' + qs;
+  const url = SODA + dataset + '.json?' + qs + (APP_TOKEN ? '&$$app_token=' + APP_TOKEN : '');
   if (cache.has(url)) return cache.get(url);
   // NYC Open Data has bad stretches where any query can come back 503 or 429
   // within a second. Those are worth retrying quietly before the section
@@ -322,6 +325,45 @@ function callout(kind, label, heading, text) {
 }
 function ul(lines) { return el('ul', { class: 'report-list' }, lines.map(function (t) { return el('li', { text: t }); })); }
 
+// Every open violation, newest first, built only when the reader opens it
+// (a large building can have more than a thousand).
+function allViolations(rows) {
+  const details = el('details', { class: 'all-violations' }, [
+    el('summary', { text: 'See all ' + plural(rows.length, 'open violation') })
+  ]);
+  details.addEventListener('toggle', function () {
+    if (!details.open || details.querySelector('ul')) return;
+    details.appendChild(el('ul', { class: 'report-list' }, rows.map(function (v) {
+      const where = v.apartment ? 'Apt ' + v.apartment : (v.story ? 'Floor ' + v.story : 'Building-wide');
+      return el('li', {}, [
+        el('span', { class: 'v-class', text: 'Class ' + v['class'] }),
+        ', ' + fmtDate(v.inspectiondate) + ', ' + where + ': ' + sentence(cleanDescription(v.novdescription).main, 240)
+      ]);
+    })));
+  });
+  return details;
+}
+
+// Old Building lookup links carried the address as ?q=. Find the building
+// and swap the URL for its ?bbl= form; if nothing matches cleanly, leave the
+// address in the box for the reader to finish.
+export function restoreSharedAddress(q) {
+  const query = (q || '').trim();
+  if (query.length < 3) return;
+  const input = document.getElementById('report-input');
+  const status = document.getElementById('report-status');
+  input.value = query;
+  status.textContent = 'Looking up ' + query + '…';
+  searchAddresses(query, { maxSuggestions: 1 }).then(function (b) {
+    if (!b.length) { status.textContent = 'We couldn’t find that address. Try searching for it again.'; return; }
+    const params = new URLSearchParams({ bbl: b[0].bbl });
+    if (b[0].bin) params.set('bin', b[0].bin);
+    location.replace('?' + params.toString());
+  }).catch(function () {
+    status.textContent = 'The NYC address service isn’t responding right now. Try again in a minute.';
+  });
+}
+
 export function initReport(bbl, bin) {
   const where = "bbl='" + bbl + "'";
   const binWhere = bin ? "bin='" + bin + "'" : null;
@@ -357,7 +399,7 @@ export function initReport(bbl, bin) {
     // One unsorted query for every open violation, sorted here: server-side
     // $order on a large building took 20s+ in testing, this takes ~0.5s.
     return Promise.all([
-      soda('wvxf-dwi5', { $select: 'class,inspectiondate,novdescription', $where: where + " AND violationstatus='Open'", $limit: 10000 }),
+      soda('wvxf-dwi5', { $select: 'class,inspectiondate,novdescription,apartment,story', $where: where + " AND violationstatus='Open'", $limit: 10000 }),
       soda('wvxf-dwi5', { $select: 'count(*) as n,max(inspectiondate) as last', $where: where })
     ]).then(function (q) {
       const openRows = q[0].slice().sort(function (a, b) { return String(b.inspectiondate).localeCompare(String(a.inspectiondate)); });
@@ -384,6 +426,8 @@ export function initReport(bbl, bin) {
           return 'Class ' + v['class'] + ', ' + fmtDate(v.inspectiondate) + ': ' + sentence(cleanDescription(v.novdescription).main);
         })));
       }
+      if (openRows.length > r[1].length) out.push(allViolations(openRows));
+      out.push(el('p', { class: 'report-note' }, ['Closed and older violations are on the city’s own site: ', el('a', { href: 'https://hpdonline.nyc.gov/hpdonline/', class: 'inline-link', target: '_blank', rel: 'noopener', text: 'HPDOnline' }), '.']));
       return out;
     });
   });

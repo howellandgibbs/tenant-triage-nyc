@@ -7,8 +7,8 @@
        Plan: claude/plans/BUILDING-REPORT-PLAN.md -->
   <meta name="robots" content="noindex">
   <link rel="icon" type="image/png" href="/images/favicon.png">
-  <title>Check a building before you sign — Tenant Triage NYC</title>
-  <meta name="description" content="Paste a StreetEasy or Zillow link, or type an address, and see a NYC building's repair violations, complaints, court cases, evictions, and owner before you sign a lease.">
+  <title>Look up a building — Tenant Triage NYC</title>
+  <meta name="description" content="Type an address, or paste a StreetEasy or Zillow link, and see what New York City has on record for the building: repair violations, complaints, court cases, evictions, and the owner.">
   <link rel="canonical" href="https://tenanttriagenyc.org/building/">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -62,6 +62,15 @@
     .report-status { font-size: 0.875rem; margin-top: 0.6rem; min-height: 1.2em; }
     .search-hint { font-size: 0.8125rem; color: var(--ink-soft); margin-top: 0.4rem; }
 
+    .empty-note { font-size: 1rem; color: var(--ink-soft); margin-top: 0.75rem; }
+    .all-violations { margin: 0.5rem 0 1rem; }
+    .all-violations summary {
+      cursor: pointer; font-weight: 700; font-size: 0.9375rem;
+      padding: 0.6rem 0; min-height: 44px; display: flex; align-items: center; gap: 0.5rem;
+    }
+    .all-violations summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+    .all-violations .report-list { margin-top: 0.5rem; }
+    .v-class { font-weight: 700; }
     .empty-art { width: 11rem; height: auto; display: block; margin: 0 0 1.5rem; }
 
     /* Report header */
@@ -231,6 +240,7 @@
           <li><a class="toc-section-link" href="#safety" data-toc-target="safety">Building and safety.</a></li>
           <li><a class="toc-section-link" href="#owner" data-toc-target="owner">Who owns it.</a></li>
           <li><a class="toc-section-link" href="#stabilized" data-toc-target="stabilized">Rent stabilization.</a></li>
+          <li><a class="toc-section-link" href="#live-here" data-toc-target="live-here">If you live here.</a></li>
           <li><a class="toc-section-link" href="#before-you-sign" data-toc-target="before-you-sign">Before you sign.</a></li>
         </ul>
       </nav>
@@ -243,17 +253,18 @@
       <span class="sep">/</span>
       <span class="category">Moving in &amp; moving out</span>
       <span class="sep">/</span>
-      <span class="current">Building report</span>
+      <span class="current">Look up a building</span>
     </nav>
 
     <!-- EMPTY STATE (before a lookup) -->
     <div id="empty-state">
       <span class="reading-label">
         <svg viewBox="0 0 24 24"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 9h1M14 9h1M9 13h1M14 13h1M9 17h1M14 17h1"/></svg>
-        Before you sign
+        Building lookup
       </span>
-      <h1>I&rsquo;m looking at an apartment.</h1>
-      <p class="standfirst">Your landlord can check your credit and rental history. You can check theirs. Paste a StreetEasy or Zillow link, or type the address, and see what the city has on record for the building.</p>
+      <h1>Look up a building.</h1>
+      <p class="standfirst">Thinking about renting there, or already living there? Type the address, or paste a StreetEasy or Zillow link, and see what the city has on record for the building.</p>
+      <p class="empty-note">Your landlord can check your credit and rental history. You can check theirs.</p>
     </div>
 
     <!-- SEARCH -->
@@ -316,6 +327,20 @@
         <h2 id="h-stabilized">Is it rent-stabilized?</h2>
         <div class="section-body"></div>
       </section>
+
+      <section class="report-section" id="live-here" aria-labelledby="h-live">
+        <h2 id="h-live">If you already live here</h2>
+        <p>Open and repeated violations are evidence. City agencies and free tenant lawyers take a problem more seriously when you can point to specific entries on the record. The step-by-step guides walk you through what to do next:</p>
+        <ul class="report-list">
+          <li><a href="../scenarios/heat-hot-water.html" class="inline-link">No heat or hot water</a></li>
+          <li><a href="../scenarios/mold.html" class="inline-link">Mold</a></li>
+          <li><a href="../scenarios/pests.html" class="inline-link">Pests</a></li>
+          <li><a href="../scenarios/leaks-plumbing.html" class="inline-link">Leaks and plumbing</a></li>
+          <li><a href="../scenarios/lead-paint.html" class="inline-link">Lead paint</a></li>
+          <li><a href="../scenarios/repairs-not-fixing-problem.html" class="inline-link">Repairs that aren&rsquo;t fixing the problem</a></li>
+          <li><a href="../index.html" class="inline-link">Browse all scenarios</a></li>
+        </ul>
+      </section>
     </div>
 
     <!-- BEFORE YOU SIGN (shown with or without a lookup) -->
@@ -363,12 +388,13 @@
     });
   </script>
   <script type="module">
-    import { initSearch, initReport } from './report.js';
+    import { initSearch, initReport, restoreSharedAddress } from './report.js';
     initSearch();
     const params = new URLSearchParams(location.search);
     const bbl = (params.get('bbl') || '').trim();
     const bin = (params.get('bin') || '').trim();
     if (/^\d{10}$/.test(bbl)) initReport(bbl, /^\d{7}$/.test(bin) ? bin : null);
+    else restoreSharedAddress(params.get('q'));
   </script>
   <script src="../sidebar.js"></script>
   <script src="../nav.js"></script>
