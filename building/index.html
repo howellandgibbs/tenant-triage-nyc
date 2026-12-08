@@ -88,7 +88,52 @@
     }
     .report-header h1 { font-size: 2.25rem; margin-bottom: 0.25rem; }
     .report-meta { font-size: 0.875rem; color: var(--ink-soft); }
-    .report-meta a { color: var(--accent-deep); }
+    .report-aka { font-size: 0.9375rem; margin-top: 0.6rem; }
+
+    /* Loading spinner: header, sections, search status */
+    .spinner {
+      display: inline-block; vertical-align: -0.12em;
+      width: 0.9em; height: 0.9em; margin-right: 0.5em;
+      border: 2px solid var(--rule-strong); border-top-color: var(--accent-deep);
+      border-radius: 50%;
+      animation: report-spin 0.8s linear infinite;
+    }
+    @keyframes report-spin { to { transform: rotate(360deg); } }
+    @media (prefers-reduced-motion: reduce) {
+      .spinner { animation: none; border-top-color: var(--rule-strong); border-style: dotted; }
+    }
+
+    /* "Not the building you meant?" */
+    .fix-building { margin-top: 0.85rem; font-size: 0.9375rem; }
+    .fix-building summary {
+      cursor: pointer; font-weight: 700; color: var(--accent-deep);
+      text-decoration: underline; text-underline-offset: 0.2em;
+      min-height: 44px; display: inline-flex; align-items: center; gap: 0.4rem;
+    }
+    .fix-building summary:focus-visible,
+    .fix-choice:focus-visible, .fix-search:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+    .fix-body { background: var(--bg); border: 1px solid var(--rule-strong); padding: 1rem 1.25rem; margin-top: 0.25rem; }
+    .fix-body p { font-size: 0.9375rem; margin-bottom: 0.75rem; }
+    .fix-heading { font-size: 0.9375rem; font-weight: 800; margin: 1rem 0 0.4rem; }
+    .fix-list { list-style: none; margin: 0 0 0.75rem; padding: 0; border-top: 1px solid var(--rule); }
+    .fix-list-scroll { max-height: 15rem; overflow-y: auto; }
+    .fix-list li { border-bottom: 1px solid var(--rule); }
+    .fix-choice {
+      display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; flex-wrap: wrap;
+      width: 100%; min-height: 44px; padding: 0.55rem 0.5rem;
+      font: inherit; text-align: left; color: var(--ink);
+      background: none; border: 0; cursor: pointer;
+    }
+    .fix-choice:hover { background: var(--accent-soft); }
+    .fix-choice:disabled { opacity: 0.6; cursor: progress; }
+    .fix-choice-label { font-weight: 700; }
+    .fix-choice-sub { font-size: 0.8125rem; color: var(--ink-faded); }
+    .fix-search {
+      font: inherit; font-size: 0.875rem; font-weight: 700;
+      min-height: 44px; padding: 0.5rem 0.9rem; margin-top: 0.25rem;
+      border: 1px solid var(--ink); background: var(--bg); color: var(--ink);
+      cursor: pointer;
+    }
 
     .report-section { margin: 0 0 2.75rem; }
     .report-section > h2 { margin-top: 0; }
@@ -163,7 +208,7 @@
       .report-search, .retry-btn, .empty-art { display: none !important; }
       .report-header { background: none; border-left: 2px solid #000; padding: 0.5rem 0 0.5rem 1rem; margin-bottom: 1rem; }
       .report-header h1 { font-size: 1.6rem; }
-      .report-meta a { display: none; }
+      .fix-building, .spinner { display: none !important; }
       /* Sections flow across pages (keeping each whole wasted half a page at
          a time); only the small blocks inside them stay in one piece. */
       .report-section { margin-bottom: 1.1rem; }
@@ -202,19 +247,35 @@
             <button type="button" class="nav-group-btn" aria-expanded="false" aria-controls="nav-sub-1">Before you rent</button>
             <ul class="nav-sub" id="nav-sub-1">
               <li><a href="../building/" aria-current="page">Look up a building</a></li>
-              <li><a href="../walkthrough.html">Room-by-room walkthrough</a></li>
+              <li><a href="../walkthrough-viewing.html">Viewing walkthrough</a></li>
             </ul>
           </li>
           <li class="nav-group">
             <button type="button" class="nav-group-btn" aria-expanded="false" aria-controls="nav-sub-2">During your tenancy</button>
-            <ul class="nav-sub" id="nav-sub-2">
-              <li><a href="../index.html">All scenarios</a></li>
+            <ul class="nav-sub nav-sub-long" id="nav-sub-2">
+              <li class="nav-sub-heading">Walkthroughs</li>
+              <li><a href="../walkthrough-move-in.html">Move-in walkthrough</a></li>
+              <li><a href="../walkthrough.html">Repairs walkthrough</a></li>
+              <li class="nav-sub-heading">Repairs and conditions</li>
+              <li><a href="../scenarios/heat-hot-water.html">No heat or hot water</a></li>
+              <li><a href="../scenarios/mold.html">Mold</a></li>
+              <li><a href="../scenarios/pests.html">Pests</a></li>
+              <li><a href="../scenarios/leaks-plumbing.html">Leaks and plumbing</a></li>
+              <li><a href="../scenarios/appliances.html">Broken appliances</a></li>
+              <li><a href="../scenarios/lead-paint.html">Lead paint</a></li>
+              <li><a href="../scenarios/repairs-not-fixing-problem.html">A repair that didn’t last</a></li>
+              <li class="nav-sub-heading">Your landlord</li>
+              <li><a href="../scenarios/eviction-notice.html">Eviction notice</a></li>
+              <li><a href="../scenarios/retaliation.html">Retaliation</a></li>
+              <li class="nav-sub-heading">More</li>
               <li><a href="../free-help.html">Free help</a></li>
+              <li><a href="../index.html">All scenarios</a></li>
             </ul>
           </li>
           <li class="nav-group">
             <button type="button" class="nav-group-btn" aria-expanded="false" aria-controls="nav-sub-3">When your lease ends</button>
             <ul class="nav-sub" id="nav-sub-3">
+              <li><a href="../walkthrough-move-out.html">Move-out walkthrough</a></li>
               <li><a href="../scenarios/lease-non-renewal.html">Lease non-renewal</a></li>
               <li><a href="../scenarios/security-deposit/">Security deposit</a></li>
             </ul>
@@ -283,10 +344,15 @@
 
     <!-- REPORT -->
     <div id="report" hidden>
-      <header class="report-header">
+      <header class="report-header" id="report-header">
         <span class="report-eyebrow">Checked <span id="report-checked"></span> &middot; Live data from NYC Open Data</span>
         <h1 id="report-address">This building</h1>
-        <p class="report-meta"><span id="report-place"></span> &middot; Building ID (BBL) <span id="report-bbl"></span> &middot; <a href="./">Wrong building?</a></p>
+        <p class="report-meta"><span id="report-place"></span> &middot; Building ID (BBL) <span id="report-bbl"></span></p>
+        <p class="report-aka" id="report-aka" aria-live="polite" hidden></p>
+        <details class="fix-building" id="fix-building">
+          <summary>Not the building you meant?</summary>
+          <div class="fix-body" id="fix-body"></div>
+        </details>
       </header>
 
       <div class="read-first">
@@ -352,7 +418,7 @@
           <li>Ask for the building&rsquo;s Certificate of Occupancy, so you know the apartment is legal to rent.</li>
           <li>Ask whether the apartment is rent-stabilized, and for the last registered rent.</li>
           <li>Ask who to call for repairs, and how fast they usually respond.</li>
-          <li>Walk through every room before you move in and photograph what you find. <a href="../walkthrough.html" class="inline-link">Use our room-by-room walkthrough.</a></li>
+          <li>Walk through every room before you move in and photograph what you find. <a href="../walkthrough-viewing.html" class="inline-link">Use our viewing walkthrough.</a></li>
           <li>Read the whole lease, and ask about anything you don&rsquo;t understand before you sign.</li>
           <li>Check that the security deposit is no more than one month&rsquo;s rent. That&rsquo;s the legal limit.</li>
           <li>If the landlord hired the broker, you can&rsquo;t be made to pay the broker&rsquo;s fee. That includes the agent who posted the listing. <a href="https://www.nyc.gov/site/dca/about/FAQ-Broker-Fees.page" class="inline-link" target="_blank" rel="noopener">See the city&rsquo;s broker fee rules.</a></li>

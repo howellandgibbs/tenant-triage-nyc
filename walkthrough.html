@@ -98,6 +98,7 @@
       color: var(--ink);
     }
 
+    .walkthrough-versions { font-size: 0.9375rem; color: var(--ink-soft); margin: -0.5rem 0 2rem; }
     .standfirst {
       font-weight: 400;
       font-size: 1.1875rem;
@@ -1015,23 +1016,39 @@
       <nav class="site-nav" id="site-nav" aria-label="Main">
         <button type="button" class="nav-close">Close</button>
         <ul class="nav-list">
-          <li class="nav-group has-current">
+          <li class="nav-group">
             <button type="button" class="nav-group-btn" aria-expanded="false" aria-controls="nav-sub-1">Before you rent</button>
             <ul class="nav-sub" id="nav-sub-1">
               <li><a href="building/">Look up a building</a></li>
-              <li><a href="walkthrough.html" aria-current="page">Room-by-room walkthrough</a></li>
+              <li><a href="walkthrough-viewing.html">Viewing walkthrough</a></li>
             </ul>
           </li>
-          <li class="nav-group">
+          <li class="nav-group has-current">
             <button type="button" class="nav-group-btn" aria-expanded="false" aria-controls="nav-sub-2">During your tenancy</button>
-            <ul class="nav-sub" id="nav-sub-2">
-              <li><a href="index.html">All scenarios</a></li>
+            <ul class="nav-sub nav-sub-long" id="nav-sub-2">
+              <li class="nav-sub-heading">Walkthroughs</li>
+              <li><a href="walkthrough-move-in.html">Move-in walkthrough</a></li>
+              <li><a href="walkthrough.html" aria-current="page">Repairs walkthrough</a></li>
+              <li class="nav-sub-heading">Repairs and conditions</li>
+              <li><a href="scenarios/heat-hot-water.html">No heat or hot water</a></li>
+              <li><a href="scenarios/mold.html">Mold</a></li>
+              <li><a href="scenarios/pests.html">Pests</a></li>
+              <li><a href="scenarios/leaks-plumbing.html">Leaks and plumbing</a></li>
+              <li><a href="scenarios/appliances.html">Broken appliances</a></li>
+              <li><a href="scenarios/lead-paint.html">Lead paint</a></li>
+              <li><a href="scenarios/repairs-not-fixing-problem.html">A repair that didn’t last</a></li>
+              <li class="nav-sub-heading">Your landlord</li>
+              <li><a href="scenarios/eviction-notice.html">Eviction notice</a></li>
+              <li><a href="scenarios/retaliation.html">Retaliation</a></li>
+              <li class="nav-sub-heading">More</li>
               <li><a href="free-help.html">Free help</a></li>
+              <li><a href="index.html">All scenarios</a></li>
             </ul>
           </li>
           <li class="nav-group">
             <button type="button" class="nav-group-btn" aria-expanded="false" aria-controls="nav-sub-3">When your lease ends</button>
             <ul class="nav-sub" id="nav-sub-3">
+              <li><a href="walkthrough-move-out.html">Move-out walkthrough</a></li>
               <li><a href="scenarios/lease-non-renewal.html">Lease non-renewal</a></li>
               <li><a href="scenarios/security-deposit/">Security deposit</a></li>
             </ul>
@@ -1071,6 +1088,8 @@
       <h1>Walk through your apartment.</h1>
 
       <p class="standfirst">Go room by room. Check what's broken. We'll write the letter to your landlord that covers everything &mdash; so you only have to make your case once.</p>
+
+      <p class="walkthrough-versions">This is the repairs walkthrough, for problems in the apartment you live in now. There are three more: <a href="walkthrough-viewing.html" class="inline-link">before you sign a lease</a>, <a href="walkthrough-move-in.html" class="inline-link">when you move in</a>, and <a href="walkthrough-move-out.html" class="inline-link">when you move out</a>.</p>
 
       <div class="review-panel" id="review-panel" hidden>
         <span class="review-panel-label">Review mode &mdash; unverified law references</span>
@@ -1362,6 +1381,9 @@
     // the checkbox at the top of the rooms. Uncheck = clear.
     // ===========================================================
 
+    // The viewing, move-in and move-out versions of this page are generated
+    // from this file by scripts/build_walkthroughs.py, which swaps these.
+    const SHOW_LAWS = true;
     const STORAGE_KEY = 'tenantTriage.walkthrough.v1';
     const OPTIN_KEY = 'tenantTriage.walkthrough.optin';
 
@@ -1386,7 +1408,7 @@
       if (!isSaveEnabled()) return;
       try {
         const fields = {};
-        ['address', 'landlord', 'tenant_name', 'tenant_phone'].forEach(function (key) {
+        ['address', 'landlord', 'tenant_name', 'tenant_phone', 'move_date', 'forwarding'].forEach(function (key) {
           const input = document.querySelector('[data-field="' + key + '"]');
           fields[key] = input ? input.value : '';
         });
@@ -1846,7 +1868,7 @@
       lawsEl.innerHTML = '';
       const lawOrder = ['detectors', 'selfclose', 'deadbolt', 'peephole', 'll55', 'll1', 'windowguard', 'heat', 'hmc'];
       lawOrder.forEach(function (tag) {
-        if (lawTagsInUse.has(tag)) {
+        if (SHOW_LAWS && lawTagsInUse.has(tag)) {
           const p = document.createElement('p');
           p.textContent = lawText[tag];
           lawsEl.appendChild(p);

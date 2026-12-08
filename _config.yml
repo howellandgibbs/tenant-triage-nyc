@@ -33,6 +33,9 @@ exclude:
   - building/
   - organizing/
   - scenarios/security-deposit/
+  - walkthrough-viewing.html
+  - walkthrough-move-in.html
+  - walkthrough-move-out.html
 
   # Internal planning docs. Never publish.
   - claude/

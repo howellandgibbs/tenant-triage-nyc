@@ -20,22 +20,41 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 
 # (label, [(link text, path from the site root), ...]) for a group,
-# or (label, path) for a plain link.
+# or (label, path) for a plain link. Inside a group, (text, None) is a
+# heading that splits a long menu into parts.
 NAV = [
     ("Before you rent", [
         ("Look up a building", "building/"),
-        ("Room-by-room walkthrough", "walkthrough.html"),
+        ("Viewing walkthrough", "walkthrough-viewing.html"),
     ]),
     ("During your tenancy", [
-        ("All scenarios", "index.html"),
+        ("Walkthroughs", None),
+        ("Move-in walkthrough", "walkthrough-move-in.html"),
+        ("Repairs walkthrough", "walkthrough.html"),
+        ("Repairs and conditions", None),
+        ("No heat or hot water", "scenarios/heat-hot-water.html"),
+        ("Mold", "scenarios/mold.html"),
+        ("Pests", "scenarios/pests.html"),
+        ("Leaks and plumbing", "scenarios/leaks-plumbing.html"),
+        ("Broken appliances", "scenarios/appliances.html"),
+        ("Lead paint", "scenarios/lead-paint.html"),
+        ("A repair that didn\u2019t last", "scenarios/repairs-not-fixing-problem.html"),
+        ("Your landlord", None),
+        ("Eviction notice", "scenarios/eviction-notice.html"),
+        ("Retaliation", "scenarios/retaliation.html"),
+        ("More", None),
         ("Free help", "free-help.html"),
+        ("All scenarios", "index.html"),
     ]),
     ("When your lease ends", [
+        ("Move-out walkthrough", "walkthrough-move-out.html"),
         ("Lease non-renewal", "scenarios/lease-non-renewal.html"),
         ("Security deposit", "scenarios/security-deposit/"),
     ]),
     ("About", "about.html"),
 ]
+# A group with more links than this opens as two columns on wide screens.
+LONG_MENU = 8
 CTA = ("Free fliers", "fliers.html")
 
 # Pages that deliberately have no site header.
@@ -98,14 +117,19 @@ def render(page):
             current = ' aria-current="page"' if is_current(page, item) else ""
             out.append(f'          <li><a href="{href(item)}" class="nav-link"{current}>{label}</a></li>')
             continue
-        has_current = any(is_current(page, target) for _, target in item)
+        has_current = any(target and is_current(page, target) for _, target in item)
         cls = "nav-group has-current" if has_current else "nav-group"
+        sub = "nav-sub nav-sub-long" if sum(1 for _, t in item if t) > LONG_MENU else "nav-sub"
         out += [
             f'          <li class="{cls}">',
             f'            <button type="button" class="nav-group-btn" aria-expanded="false" aria-controls="nav-sub-{n}">{label}</button>',
-            f'            <ul class="nav-sub" id="nav-sub-{n}">',
+            f'            <ul class="{sub}" id="nav-sub-{n}">',
         ]
-        out += [link(text, target, "", "              ") for text, target in item]
+        for text, target in item:
+            if target is None:
+                out.append(f'              <li class="nav-sub-heading">{text}</li>')
+            else:
+                out.append(link(text, target, "", "              "))
         out += ['            </ul>', '          </li>']
     current = ' aria-current="page"' if is_current(page, CTA[1]) else ""
     out += [

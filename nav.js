@@ -44,11 +44,14 @@
     if (returnFocus) toggle.focus();
   }
 
-  // In the drawer every group starts open, so all the links are one scroll
-  // away. On wide screens every dropdown starts closed.
+  // In the drawer the group holding the current page starts open and the
+  // rest start closed, so the three headings fit on one screen. On wide
+  // screens every dropdown starts closed.
   function applyMode() {
     closeDrawer(false);
-    groups.forEach(function (btn) { setGroup(btn, narrow.matches); });
+    groups.forEach(function (btn) {
+      setGroup(btn, narrow.matches && btn.parentNode.classList.contains('has-current'));
+    });
     if (narrow.matches) {
       nav.setAttribute('role', 'dialog');
       nav.setAttribute('aria-modal', 'true');
