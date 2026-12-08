@@ -48,4 +48,19 @@
   <url>
     <loc>https://tenanttriagenyc.org/scenarios/retaliation</loc>
   </url>
+  <url>
+    <loc>https://tenanttriagenyc.org/building/</loc>
+  </url>
+  <url>
+    <loc>https://tenanttriagenyc.org/scenarios/security-deposit/</loc>
+  </url>
+  <url>
+    <loc>https://tenanttriagenyc.org/scenarios/security-deposit/inspection-letter</loc>
+  </url>
+  <url>
+    <loc>https://tenanttriagenyc.org/scenarios/security-deposit/demand-letter</loc>
+  </url>
+  <url>
+    <loc>https://tenanttriagenyc.org/scenarios/security-deposit/small-claims</loc>
+  </url>
 </urlset>
