@@ -156,9 +156,11 @@ VARIANTS = {
         "crumb": "Move-out walkthrough",
         "label": "Move-out walkthrough",
         "h1": "Record the apartment's condition when you move out.",
-        "standfirst": "Go room by room after you've cleaned and packed. Check anything that's broken or worn. We'll write a letter that puts the apartment's condition on record and asks for your deposit.",
+        "standfirst": "Go room by room, with your landlord at a move-out inspection or on your own after you've cleaned and packed. Check anything that's broken or worn. We'll write a letter that puts the apartment's condition on record and asks for your deposit.",
         "emergency": False,
         "intro": """      <div class="intro-note">
+        <p><strong>You can do this with your landlord.</strong> You have the right to ask for an inspection before you move out. It has to happen between two weeks and one week before your move-out date, with at least 48 hours&rsquo; written notice of the date and time. Afterward, the landlord gives you a written list of the repairs or cleaning they would deduct for, and you get the chance to take care of them before you go. Bring this checklist and go through it together. <a href="scenarios/security-deposit/inspection-letter.html" class="inline-link">Write an inspection request letter</a>, or read <a href="scenarios/security-deposit/#inspection" class="inline-link">how the inspection works</a>.</p>
+        <p><strong>Then do it again on your last day.</strong> The inspection shows what your landlord plans to charge for. A second walkthrough after you've cleaned and packed records how you left the apartment.</p>
         <p><strong>Why do this on your way out?</strong> Your landlord can keep deposit money only for unpaid rent and for damage beyond normal wear and tear. A dated record of how you left the apartment is your evidence if they claim more.</p>
         <p><strong>What to check:</strong> anything broken, damaged, or worn, including problems that were there when you moved in and repairs you asked for that never happened. Those are not yours to pay for, and listing them shows you aren't hiding anything.</p>
         <p><strong>What you'll get:</strong> a letter that records the apartment's condition, grouped by room, and asks for your deposit and an itemized statement within 14 days.</p>
@@ -166,6 +168,7 @@ VARIANTS = {
       </div>
 """,
         "steps": [
+            "If you can, ask your landlord for a move-out inspection one to two weeks before you leave, and go through this checklist together.",
             "Walk through each room and check off anything broken, damaged, or worn.",
             "Add anything we missed using the &ldquo;add your own&rdquo; box in each room.",
             "Copy your letter at the bottom and send it to your landlord when you return the keys.",
@@ -189,7 +192,7 @@ VARIANTS = {
           <li><strong>Send it by email the day you return the keys</strong> and attach your photos. BCC yourself so you have a copy you can prove you sent.</li>
           <li><strong>Or send by USPS Certified Mail, Return Receipt Requested.</strong> About $10 at any post office. It gives you a signed delivery card.</li>
           <li><strong>Return the keys in a way you can prove.</strong> Hand them over and get a dated receipt, or photograph them with the person you gave them to.</li>
-          <li><strong>You can ask your landlord to inspect before you leave.</strong> <a href="scenarios/security-deposit/inspection-letter.html" class="inline-link">Write an inspection request letter</a>.</li>
+          <li><strong>Had an inspection with your landlord?</strong> Keep their written list with this letter. Anything they didn't list is harder for them to deduct for later.</li>
           <li><strong>Count 14 days from your move-out.</strong> The <a href="scenarios/security-deposit/" class="inline-link">security deposit guide</a> works out your dates and what to do if the deposit doesn't arrive.</li>
           <li><strong>Have your move-in record?</strong> Keep it with this one. If you didn't make one, your photos from today still count.</li>
         </ul>
