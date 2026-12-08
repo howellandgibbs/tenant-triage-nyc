@@ -211,6 +211,7 @@
     }
   </style>
   <link rel="stylesheet" href="../../print.css" media="print">
+  <link rel="stylesheet" href="../../nav.css">
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -223,12 +224,50 @@
         <span class="wordmark-main">Tenant Triage</span>
         <span class="wordmark-accent">NYC</span>
       </a>
-      <nav class="site-nav">
-        <a href="../../index.html">All scenarios</a>
-        <a href="../../about.html">About</a>
-        <a href="../../hpd-lookup.html">Building lookup</a>
-        <a href="../../free-help.html">Free help</a>
-        <a href="../../fliers.html" class="nav-cta">Free fliers</a>
+      <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav" hidden><span class="nav-toggle-icon" aria-hidden="true"></span>Menu</button>
+      <nav class="site-nav" id="site-nav" aria-label="Main">
+        <button type="button" class="nav-close">Close</button>
+        <ul class="nav-list">
+          <li class="nav-group">
+            <button type="button" class="nav-group-btn" aria-expanded="false" aria-controls="nav-sub-1">Before you rent</button>
+            <ul class="nav-sub" id="nav-sub-1">
+              <li><a href="../../building/">Look up a building</a></li>
+              <li><a href="../../walkthrough-viewing.html">Viewing walkthrough</a></li>
+            </ul>
+          </li>
+          <li class="nav-group">
+            <button type="button" class="nav-group-btn" aria-expanded="false" aria-controls="nav-sub-2">During your tenancy</button>
+            <ul class="nav-sub nav-sub-long" id="nav-sub-2">
+              <li class="nav-sub-heading">Walkthroughs</li>
+              <li><a href="../../walkthrough-move-in.html">Move-in walkthrough</a></li>
+              <li><a href="../../walkthrough.html">Repairs walkthrough</a></li>
+              <li class="nav-sub-heading">Repairs and conditions</li>
+              <li><a href="../../scenarios/heat-hot-water.html">No heat or hot water</a></li>
+              <li><a href="../../scenarios/mold.html">Mold</a></li>
+              <li><a href="../../scenarios/pests.html">Pests</a></li>
+              <li><a href="../../scenarios/leaks-plumbing.html">Leaks and plumbing</a></li>
+              <li><a href="../../scenarios/appliances.html">Broken appliances</a></li>
+              <li><a href="../../scenarios/lead-paint.html">Lead paint</a></li>
+              <li><a href="../../scenarios/repairs-not-fixing-problem.html">A repair that didn’t last</a></li>
+              <li class="nav-sub-heading">Your landlord</li>
+              <li><a href="../../scenarios/eviction-notice.html">Eviction notice</a></li>
+              <li><a href="../../scenarios/retaliation.html">Retaliation</a></li>
+              <li class="nav-sub-heading">More</li>
+              <li><a href="../../free-help.html">Free help</a></li>
+              <li><a href="../../index.html">All scenarios</a></li>
+            </ul>
+          </li>
+          <li class="nav-group has-current">
+            <button type="button" class="nav-group-btn" aria-expanded="false" aria-controls="nav-sub-3">When your lease ends</button>
+            <ul class="nav-sub" id="nav-sub-3">
+              <li><a href="../../walkthrough-move-out.html">Move-out walkthrough</a></li>
+              <li><a href="../../scenarios/lease-non-renewal.html">Lease non-renewal</a></li>
+              <li><a href="../../scenarios/security-deposit/" aria-current="page">Security deposit</a></li>
+            </ul>
+          </li>
+          <li><a href="../../about.html" class="nav-link">About</a></li>
+          <li class="nav-cta-item"><a href="../../fliers.html" class="nav-cta">Free fliers</a></li>
+        </ul>
       </nav>
     </div>
   </header>
@@ -244,9 +283,21 @@
           <li><a class="toc-section-link" href="#timeline" data-toc-target="timeline">Step 1 &mdash; Your timeline.</a></li>
           <li><a class="toc-section-link" href="#deductions" data-toc-target="deductions">Step 2 &mdash; Deductions.</a></li>
           <li><a class="toc-section-link" href="#before-you-move" data-toc-target="before-you-move">If you haven&rsquo;t moved yet.</a></li>
-          <li><a class="toc-section-link" href="#inspection" data-toc-target="inspection">Step 3 &mdash; Inspection.</a></li>
-          <li><a class="toc-section-link" href="#demand" data-toc-target="demand">Step 4 &mdash; Demand letter.</a></li>
-          <li><a class="toc-section-link" href="#small-claims" data-toc-target="small-claims">Step 5 &mdash; Small claims.</a></li>
+          <li><a class="toc-section-link" href="#inspection" data-toc-target="inspection">Step 3 &mdash; Inspection.</a>
+            <ul class="toc-sub">
+              <li><a href="inspection-letter.html">Inspection request letter</a></li>
+            </ul>
+          </li>
+          <li><a class="toc-section-link" href="#demand" data-toc-target="demand">Step 4 &mdash; Demand letter.</a>
+            <ul class="toc-sub">
+              <li><a href="demand-letter.html">Demand letter</a></li>
+            </ul>
+          </li>
+          <li><a class="toc-section-link" href="#small-claims" data-toc-target="small-claims">Step 5 &mdash; Small claims.</a>
+            <ul class="toc-sub">
+              <li><a href="small-claims.html">Small claims guide</a></li>
+            </ul>
+          </li>
           <li><a class="toc-section-link" href="#free-help" data-toc-target="free-help">Free help.</a></li>
         </ul>
       </nav>
@@ -798,5 +849,6 @@
     })();
   </script>
   <script src="../../sidebar.js"></script>
+  <script src="../../nav.js"></script>
 </body>
 </html>

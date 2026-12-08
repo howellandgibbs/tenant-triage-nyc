@@ -31,7 +31,7 @@ import {
 
 // Configuration
 // Socrata works unauthenticated; an app token only raises the rate limit.
-const SOCRATA_APP_TOKEN = null;
+const SOCRATA_APP_TOKEN = 'qKIo8H5aS4uEv6qezAvg48xKb';
 const MAX_SUGGESTIONS = 5;
 const INITIAL_VIOLATIONS_DISPLAY = 10;
 const VIOLATIONS_PER_PAGE = 20;

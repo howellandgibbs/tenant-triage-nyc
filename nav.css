@@ -1,0 +1,225 @@
+/*
+ * Site header and navigation, shared by every page.
+ *
+ * The header markup is written into each page by scripts/apply_nav.py, so
+ * change the menu there and rerun it; change how it looks here.
+ *
+ * Wide screens: three groups (before / during / when your lease ends) open as
+ * dropdowns. Under 1100px the whole nav becomes a drawer behind a Menu button.
+ * Without JavaScript the dropdowns open on hover and focus, and on narrow
+ * screens the nav sits in the page as a plain list.
+ */
+
+.site-header {
+  border-bottom: 2px solid var(--ink);
+  padding: 1.25rem 1.5rem;
+  background: var(--bg);
+  position: relative;
+  z-index: 200;
+}
+.site-header-inner {
+  max-width: 64rem; margin: 0 auto;
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 2rem;
+}
+.wordmark {
+  display: flex; align-items: baseline; gap: 0.5rem;
+  flex-shrink: 0; white-space: nowrap;
+  text-decoration: none; color: var(--ink);
+}
+.wordmark-main {
+  font-weight: 900; font-size: 1.375rem;
+  letter-spacing: -0.035em; line-height: 1; text-transform: uppercase;
+}
+.wordmark-accent {
+  font-weight: 500; font-size: 0.95rem;
+  color: var(--accent); letter-spacing: 0.01em;
+}
+
+.site-nav { font-size: 0.875rem; font-weight: 500; color: var(--ink); }
+.site-nav ul { list-style: none; margin: 0; padding: 0; }
+.site-nav li { margin: 0; }
+.nav-list { display: flex; align-items: center; gap: 1.25rem; }
+.nav-group-btn, .nav-link, .site-nav a.nav-cta { white-space: nowrap; }
+
+.site-nav a,
+.site-nav a:visited { color: var(--ink); text-decoration: none; }
+
+.nav-link,
+.nav-group-btn {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  font: inherit; color: var(--ink);
+  background: none; border: 0; border-bottom: 2px solid transparent;
+  padding: 0.25rem 0; margin: 0;
+  cursor: pointer;
+  transition: border-color 0.15s ease;
+}
+.nav-link:hover,
+.nav-group-btn:hover { border-bottom-color: var(--accent); }
+.nav-link[aria-current="page"],
+.nav-group.has-current > .nav-group-btn { border-bottom-color: var(--ink); }
+
+/* caret */
+.nav-group-btn::after {
+  content: ""; width: 0.4rem; height: 0.4rem;
+  border-right: 2px solid currentColor; border-bottom: 2px solid currentColor;
+  transform: translateY(-0.12rem) rotate(45deg);
+  transition: transform 0.15s ease;
+}
+.nav-group-btn[aria-expanded="true"]::after { transform: translateY(0.08rem) rotate(-135deg); }
+
+.nav-group { position: relative; }
+.nav-sub a {
+  display: block;
+  padding: 0.65rem 1rem;
+  border-left: 3px solid transparent;
+}
+.nav-sub a:hover { background: var(--accent-soft); }
+.nav-sub a[aria-current="page"] { border-left-color: var(--accent); font-weight: 700; }
+/* a heading that splits a long menu into parts */
+.nav-sub-heading {
+  font-size: 0.7rem; font-weight: 800;
+  letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--ink-faded);
+  padding: 0.85rem 1rem 0.25rem;
+}
+.nav-sub-heading:first-child { padding-top: 0.5rem; }
+
+.site-nav a.nav-cta {
+  display: inline-block;
+  background: var(--accent); color: var(--bg);
+  padding: 0.4rem 0.85rem;
+  font-weight: 700;
+  transition: background 0.15s ease;
+}
+.site-nav a.nav-cta:hover { background: var(--accent-deep); }
+
+.site-nav a:focus-visible,
+.nav-group-btn:focus-visible,
+.nav-toggle:focus-visible,
+.nav-close:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+.nav-toggle, .nav-close, .nav-backdrop { display: none; }
+
+/* ---------- Wide screens: dropdowns ---------- */
+@media (min-width: 1100px) {
+  .nav-sub {
+    display: none;
+    position: absolute; top: calc(100% + 0.6rem); left: -1rem;
+    min-width: 15rem;
+    background: var(--bg);
+    border: 2px solid var(--ink);
+    padding: 0.35rem 0;
+    z-index: 210;
+  }
+  .nav-group:last-of-type .nav-sub { left: auto; right: -1rem; }
+  /* a long menu: two columns, and never taller than the screen */
+  .nav-sub-long {
+    columns: 2; column-gap: 0;
+    min-width: 31rem;
+    max-height: calc(100vh - 6rem); overflow-y: auto;
+  }
+  .nav-sub-long li { break-inside: avoid; }
+  .nav-sub-long .nav-sub-heading { break-after: avoid; }
+  .nav-sub-long a { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+  .nav-group-btn[aria-expanded="true"] + .nav-sub { display: block; }
+  /* No JavaScript: open on hover or keyboard focus instead of on click */
+  html:not(.nav-js) .nav-group:hover > .nav-sub,
+  html:not(.nav-js) .nav-group:focus-within > .nav-sub { display: block; }
+  /* bridge the gap between the button and its menu so hover doesn't drop */
+  html:not(.nav-js) .nav-group::after {
+    content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 0.7rem;
+  }
+}
+
+/* ---------- Narrow screens ---------- */
+@media (max-width: 1099px) {
+  .site-header { padding: 0.75rem 1.25rem; }
+  .site-header-inner { gap: 1rem; }
+
+  /* Shared by the drawer and the no-JavaScript list */
+  .nav-list { flex-direction: column; align-items: stretch; gap: 0; }
+  .nav-group-btn {
+    width: 100%; justify-content: space-between;
+    min-height: 44px; padding: 0.5rem 0;
+    font-weight: 800; border-bottom: 0;
+  }
+  .nav-group.has-current > .nav-group-btn { border-bottom: 0; }
+  .nav-sub { display: block; padding-bottom: 0.5rem; }
+  .nav-sub a { padding: 0.7rem 0.75rem; min-height: 44px; }
+  .nav-sub-heading { padding-left: 0.75rem; }
+  .nav-link { min-height: 44px; width: 100%; font-weight: 800; border-bottom: 0; }
+  .nav-list > li { border-top: 1px solid var(--rule); }
+  .nav-list > li.nav-cta-item { border-top: 0; padding-top: 1rem; }
+  .site-nav a.nav-cta { display: block; text-align: center; padding: 0.8rem 1rem; }
+
+  /* No JavaScript: wordmark on top, the list below it in the page */
+  html:not(.nav-js) .site-header-inner { flex-direction: column; align-items: stretch; }
+  html:not(.nav-js) .nav-group-btn { cursor: default; }
+  html:not(.nav-js) .nav-group-btn::after { display: none; }
+
+  /* With JavaScript: Menu button and a drawer from the right */
+  .nav-js .nav-toggle {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    font: inherit; font-size: 0.875rem; font-weight: 800;
+    color: var(--ink); background: var(--bg);
+    border: 2px solid var(--ink);
+    min-height: 44px; padding: 0 0.9rem;
+    cursor: pointer;
+  }
+  .nav-toggle-icon,
+  .nav-toggle-icon::before,
+  .nav-toggle-icon::after {
+    display: block; width: 1.1rem; height: 2px; background: currentColor;
+  }
+  .nav-toggle-icon { position: relative; }
+  .nav-toggle-icon::before, .nav-toggle-icon::after { content: ""; position: absolute; left: 0; }
+  .nav-toggle-icon::before { top: -6px; }
+  .nav-toggle-icon::after { top: 6px; }
+
+  .nav-js .site-nav {
+    position: fixed; top: 0; right: 0; bottom: 0;
+    width: min(21rem, 88vw);
+    background: var(--bg);
+    border-left: 2px solid var(--ink);
+    padding: 1rem 1.25rem 2rem;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    font-size: 1rem;
+    z-index: 1200;
+    transform: translateX(100%);
+    visibility: hidden;
+    transition: transform 0.2s ease, visibility 0s linear 0.2s;
+  }
+  /* The header is its own stacking layer; lift it over the backdrop while
+     the drawer is open, or the backdrop covers the drawer and takes its taps. */
+  .nav-js.nav-open .site-header { z-index: 1200; }
+  .nav-js.nav-open .site-nav {
+    transform: none; visibility: visible;
+    transition: transform 0.2s ease;
+  }
+  .nav-js .nav-close {
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 0 0.5rem auto;
+    font: inherit; font-size: 0.875rem; font-weight: 800;
+    color: var(--ink); background: var(--bg);
+    border: 2px solid var(--ink);
+    min-height: 44px; padding: 0 0.9rem;
+    cursor: pointer;
+  }
+  .nav-js .nav-group-btn[aria-expanded="false"] + .nav-sub { display: none; }
+  .nav-js .nav-backdrop {
+    display: block;
+    position: fixed; inset: 0;
+    background: rgba(26, 26, 26, 0.45);
+    z-index: 1190;
+    opacity: 0; visibility: hidden;
+    transition: opacity 0.2s ease, visibility 0s linear 0.2s;
+  }
+  .nav-js.nav-open .nav-backdrop { opacity: 1; visibility: visible; transition: opacity 0.2s ease; }
+  .nav-js.nav-open, .nav-js.nav-open body { overflow: hidden; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-js .site-nav, .nav-js .nav-backdrop, .nav-group-btn::after { transition: none !important; }
+}
