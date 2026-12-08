@@ -461,22 +461,24 @@
     }
 
     .category {
-      margin-bottom: 2.5rem;
+      margin-bottom: 3rem;
     }
     .category-header {
-      margin-bottom: 0.75rem;
+      margin-bottom: 1rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--rule-strong);
     }
+    .section-header + .category .category-header { border-top: 0; padding-top: 0; }
     .category-name {
       font-weight: 800;
-      font-size: 0.75rem;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--accent-deep);
-      display: block;
-      margin-bottom: 0.25rem;
+      font-size: 1.25rem;
+      letter-spacing: -0.015em;
+      line-height: 1.25;
+      color: var(--ink);
+      margin: 0 0 0.25rem;
     }
     .category-desc {
-      font-size: 0.875rem;
+      font-size: 0.9375rem;
       color: var(--ink-soft);
       margin-bottom: 0;
     }
@@ -769,7 +771,18 @@
 
       <div class="category">
         <div class="category-header">
-          <span class="category-name">Something&rsquo;s wrong in my apartment</span>
+          <h3 class="category-name">I&rsquo;m looking for an apartment</h3>
+          <p class="category-desc">Check the building and the apartment before you sign.</p>
+        </div>
+        <ul class="scenario-list">
+          <li><a href="building/" class="scenario-item linked">I want to see a building's record before I sign</a></li>
+          <li><a href="walkthrough-viewing.html" class="scenario-item linked">I'm going to a viewing and want to know what to check</a></li>
+        </ul>
+      </div>
+
+      <div class="category">
+        <div class="category-header">
+          <h3 class="category-name">Something&rsquo;s wrong in my apartment</h3>
           <p class="category-desc">Things that aren't working or aren't safe.</p>
         </div>
         <ul class="scenario-list">
@@ -786,7 +799,7 @@
 
       <div class="category">
         <div class="category-header">
-          <span class="category-name">My landlord wants me out</span>
+          <h3 class="category-name">My landlord wants me out</h3>
           <p class="category-desc">Notices, pressure, and payback for speaking up.</p>
         </div>
         <ul class="scenario-list">
@@ -798,18 +811,7 @@
 
       <div class="category">
         <div class="category-header">
-          <span class="category-name">I&rsquo;m looking for an apartment</span>
-          <p class="category-desc">Check the building and the apartment before you sign.</p>
-        </div>
-        <ul class="scenario-list">
-          <li><a href="building/" class="scenario-item linked">I want to see a building's record before I sign</a></li>
-          <li><a href="walkthrough-viewing.html" class="scenario-item linked">I'm going to a viewing and want to know what to check</a></li>
-        </ul>
-      </div>
-
-      <div class="category">
-        <div class="category-header">
-          <span class="category-name">I&rsquo;m moving in or moving out</span>
+          <h3 class="category-name">I&rsquo;m moving in or moving out</h3>
           <p class="category-desc">Keep a record of the apartment, and get your deposit back.</p>
         </div>
         <ul class="scenario-list">
@@ -824,7 +826,7 @@
 
       <div class="category">
         <div class="category-header">
-          <span class="category-name">I want to know more about my building</span>
+          <h3 class="category-name">I want to know more about my building</h3>
           <p class="category-desc">Public records on the building you live in and who owns it.</p>
         </div>
         <ul class="scenario-list">
@@ -834,7 +836,7 @@
 
       <div class="category">
         <div class="category-header">
-          <span class="category-name">I want help, or I want to help my neighbors</span>
+          <h3 class="category-name">I want help, or I want to help my neighbors</h3>
           <p class="category-desc">People to call, and things to print.</p>
         </div>
         <ul class="scenario-list">
