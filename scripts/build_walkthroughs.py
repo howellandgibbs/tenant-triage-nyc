@@ -223,9 +223,6 @@ def build(name, v):
     if SRC_TITLE not in t or SRC_DESC not in t or SRC_URL not in t:
         sys.exit("build_walkthroughs: the title, description or canonical URL in walkthrough.html changed")
     t = t.replace(SRC_TITLE, v["title"]).replace(SRC_DESC, v["desc"]).replace(SRC_URL, url)
-    # Not indexed until the wording has been reviewed.
-    t = swap(t, f'  <link rel="canonical" href="{url}">\n',
-             f'  <link rel="canonical" href="{url}">\n  <meta name="robots" content="noindex">\n', "canonical link")
     t = swap(t, "<!DOCTYPE html>\n", "<!DOCTYPE html>\n<!-- Generated from walkthrough.html by scripts/build_walkthroughs.py. Do not edit by hand. -->\n", "doctype")
 
     # top of the page
