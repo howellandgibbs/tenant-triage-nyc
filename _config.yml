@@ -28,6 +28,15 @@ exclude:
   - lookup-test.html
   - og-image-template.html
 
+  # Expansion work in progress. Remove a path from this list in the same PR
+  # that ships the page, and add the page to sitemap.xml at the same time.
+  - building/
+  - organizing/
+  - scenarios/security-deposit/
+
+  # Internal planning docs. Never publish.
+  - claude/
+
   # Jekyll's defaults, restated because the key above overrides them
   - .jekyll-cache/
   - .sass-cache/

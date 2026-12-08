@@ -794,6 +794,27 @@
           <li><a href="scenarios/retaliation.html" class="scenario-item linked">My landlord is retaliating against me for complaining</a></li>
         </ul>
       </div>
+
+      <div class="category">
+        <div class="category-header">
+          <span class="category-name">Moving in &amp; moving out</span>
+          <p class="category-desc">Checking a building before you sign, and getting your deposit back when you leave.</p>
+        </div>
+        <ul class="scenario-list">
+          <li><a href="building/" class="scenario-item linked">I'm about to sign a lease</a></li>
+          <li><a href="scenarios/security-deposit/" class="scenario-item linked">I want my security deposit back</a></li>
+        </ul>
+      </div>
+
+      <div class="category">
+        <div class="category-header">
+          <span class="category-name">Your building</span>
+          <p class="category-desc">When the problem affects your neighbors too.</p>
+        </div>
+        <ul class="scenario-list">
+          <li><a href="organizing/" class="scenario-item linked">My neighbors have the same problem</a></li>
+        </ul>
+      </div>
     </section>
 
     <!-- WALK-THROUGH CHECKLIST -->
@@ -900,6 +921,24 @@
         url: 'scenarios/repairs-not-fixing-problem.html',
         ready: true,
         keywords: ['repair', 'repairs', 'fixed', 'fix', 'not fixed', 'still broken', 'broken again', 'painted over', 'paint over', 'cosmetic', 'patch', 'patched', 'incomplete', 'bandaid', 'band-aid', 'returned', 'recurring', 'came back', 'still', 'leaking again', 'mold back', 'sprayed but', 'super came', 'didnt work', 'didn\'t work', 'temporary', 'quick fix', 'self-certified', 'falsely certified', 'HP action', 'HP Action', 'rent reduction', 'RA-81', 'RA-84']
+      },
+      building: {
+        name: "I'm about to sign a lease",
+        url: 'building/',
+        ready: true,
+        keywords: ['sign', 'signing', 'new lease', 'new apartment', 'apartment hunting', 'looking', 'moving in', 'move in', 'check', 'research', 'building', 'landlord history', 'violations', 'streeteasy', 'zillow', 'listing', 'broker', 'broker fee', 'fare act', 'certificate of occupancy']
+      },
+      deposit: {
+        name: 'I want my security deposit back',
+        url: 'scenarios/security-deposit/',
+        ready: true,
+        keywords: ['deposit', 'security deposit', 'security', 'moving out', 'move out', 'moved out', 'back', 'return', 'returned', 'refund', 'deductions', 'deducted', 'kept', 'itemized', '14 days', 'small claims', '7-108', 'wear and tear']
+      },
+      organizing: {
+        name: 'My neighbors have the same problem',
+        url: 'organizing/',
+        ready: true,
+        keywords: ['neighbors', 'neighbor', 'organize', 'organizing', 'tenant association', 'tenants association', 'tenant union', 'union', 'meeting', 'group', 'together', 'whole building', 'everyone', 'other tenants', 'group HP action', '230']
       }
     };
 
@@ -994,7 +1033,24 @@
       { text: 'The repair didn\'t work', scenario: 'bandaid' },
       { text: 'They came and fixed it but it broke again', scenario: 'bandaid' },
       { text: 'My landlord self-certified the violation but it isn\'t fixed', scenario: 'bandaid' },
-      { text: 'My landlord made a quick fix but didn\'t address the cause', scenario: 'bandaid' }
+      { text: 'My landlord made a quick fix but didn\'t address the cause', scenario: 'bandaid' },
+
+      // About to sign a lease
+      { text: 'I\'m about to sign a lease', scenario: 'building' },
+      { text: 'Check a building before I rent', scenario: 'building' },
+      { text: 'Look up a StreetEasy or Zillow listing', scenario: 'building' },
+      { text: 'Does this landlord have violations?', scenario: 'building' },
+
+      // Security deposit
+      { text: 'I want my security deposit back', scenario: 'deposit' },
+      { text: 'My landlord kept my deposit', scenario: 'deposit' },
+      { text: 'I moved out and haven\'t gotten my deposit', scenario: 'deposit' },
+      { text: 'I disagree with the deductions from my deposit', scenario: 'deposit' },
+
+      // Organizing
+      { text: 'My neighbors have the same problem', scenario: 'organizing' },
+      { text: 'Start a tenant association', scenario: 'organizing' },
+      { text: 'Organize my building', scenario: 'organizing' }
     ];
 
     // ============================================
