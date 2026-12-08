@@ -813,11 +813,12 @@
           <p class="category-desc">Checking a building before you sign, and getting your deposit back when you leave.</p>
         </div>
         <ul class="scenario-list">
-          <li><a href="building/" class="scenario-item linked">I'm about to sign a lease</a></li>
+          <li><a href="building/" class="scenario-item linked">I'm looking at an apartment</a></li>
           <li><a href="scenarios/security-deposit/" class="scenario-item linked">I want my security deposit back</a></li>
         </ul>
       </div>
 
+      <!-- Organizing: hidden until the page ships (fliers, borough groups). Restore with the search entries below.
       <div class="category">
         <div class="category-header">
           <span class="category-name">Your building</span>
@@ -827,6 +828,7 @@
           <li><a href="organizing/" class="scenario-item linked">My neighbors have the same problem</a></li>
         </ul>
       </div>
+      -->
     </section>
 
     <!-- WALK-THROUGH CHECKLIST -->
@@ -935,7 +937,7 @@
         keywords: ['repair', 'repairs', 'fixed', 'fix', 'not fixed', 'still broken', 'broken again', 'painted over', 'paint over', 'cosmetic', 'patch', 'patched', 'incomplete', 'bandaid', 'band-aid', 'returned', 'recurring', 'came back', 'still', 'leaking again', 'mold back', 'sprayed but', 'super came', 'didnt work', 'didn\'t work', 'temporary', 'quick fix', 'self-certified', 'falsely certified', 'HP action', 'HP Action', 'rent reduction', 'RA-81', 'RA-84']
       },
       building: {
-        name: "I'm about to sign a lease",
+        name: "I'm looking at an apartment",
         url: 'building/',
         ready: true,
         keywords: ['sign', 'signing', 'new lease', 'new apartment', 'apartment hunting', 'looking', 'moving in', 'move in', 'check', 'research', 'building', 'landlord history', 'violations', 'streeteasy', 'zillow', 'listing', 'broker', 'broker fee', 'fare act', 'certificate of occupancy']
@@ -945,13 +947,15 @@
         url: 'scenarios/security-deposit/',
         ready: true,
         keywords: ['deposit', 'security deposit', 'security', 'moving out', 'move out', 'moved out', 'back', 'return', 'returned', 'refund', 'deductions', 'deducted', 'kept', 'itemized', '14 days', 'small claims', '7-108', 'wear and tear']
-      },
+      }
+      /* Organizing: hidden until the page ships.
       organizing: {
         name: 'My neighbors have the same problem',
         url: 'organizing/',
         ready: true,
         keywords: ['neighbors', 'neighbor', 'organize', 'organizing', 'tenant association', 'tenants association', 'tenant union', 'union', 'meeting', 'group', 'together', 'whole building', 'everyone', 'other tenants', 'group HP action', '230']
       }
+      */
     };
 
     // Search phrases — multiple phrasings per scenario
@@ -1048,6 +1052,7 @@
       { text: 'My landlord made a quick fix but didn\'t address the cause', scenario: 'bandaid' },
 
       // About to sign a lease
+      { text: 'I\'m looking at an apartment', scenario: 'building' },
       { text: 'I\'m about to sign a lease', scenario: 'building' },
       { text: 'Check a building before I rent', scenario: 'building' },
       { text: 'Look up a StreetEasy or Zillow listing', scenario: 'building' },
@@ -1057,12 +1062,13 @@
       { text: 'I want my security deposit back', scenario: 'deposit' },
       { text: 'My landlord kept my deposit', scenario: 'deposit' },
       { text: 'I moved out and haven\'t gotten my deposit', scenario: 'deposit' },
-      { text: 'I disagree with the deductions from my deposit', scenario: 'deposit' },
+      { text: 'I disagree with the deductions from my deposit', scenario: 'deposit' }
 
-      // Organizing
+      /* Organizing: hidden until the page ships.
       { text: 'My neighbors have the same problem', scenario: 'organizing' },
       { text: 'Start a tenant association', scenario: 'organizing' },
       { text: 'Organize my building', scenario: 'organizing' }
+      */
     ];
 
     // ============================================
