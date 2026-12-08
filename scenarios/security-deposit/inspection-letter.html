@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- In progress. Excluded from the published site in _config.yml until it ships.
+       Plan: claude/plans/SECURITY-DEPOSIT-PLAN.md -->
+  <meta name="robots" content="noindex">
+  <link rel="icon" type="image/png" href="/images/favicon.png">
+  <title>Request a move-out inspection — Tenant Triage NYC</title>
+  <meta name="description" content="A letter asking your NYC landlord for a move-out inspection before you leave, so you can fix anything they plan to deduct from your security deposit.">
+  <link rel="canonical" href="https://tenanttriagenyc.org/scenarios/security-deposit/inspection-letter">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../lookup.css">
+  <link rel="stylesheet" href="../../sidebar.css">
+  <link rel="stylesheet" href="../../scenarios.css">
+  <link rel="stylesheet" href="letters.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <div class="progress-bar" id="progress"></div>
+
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a href="../../index.html" class="wordmark">
+        <span class="wordmark-main">Tenant Triage</span>
+        <span class="wordmark-accent">NYC</span>
+      </a>
+      <nav class="site-nav">
+        <a href="../../index.html">All scenarios</a>
+        <a href="../../about.html">About</a>
+        <a href="../../hpd-lookup.html">Building lookup</a>
+        <a href="../../free-help.html">Free help</a>
+        <a href="../../fliers.html" class="nav-cta">Free fliers</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="layout">
+
+    <aside class="toc-sidebar" aria-label="On this page">
+      <span class="toc-sidebar-label">On this page</span>
+      <nav>
+        <ul class="toc-group">
+          <li><a class="toc-section-link" href="#details" data-toc-target="details">Your details.</a></li>
+          <li><a class="toc-section-link" href="#letter" data-toc-target="letter">Your letter.</a></li>
+          <li><a class="toc-section-link" href="#photos" data-toc-target="photos">Before the inspection.</a></li>
+        </ul>
+      </nav>
+    </aside>
+
+    <article id="main-content" role="main">
+
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../../index.html">All scenarios</a>
+      <span class="sep">/</span>
+      <a href="index.html">Security deposit</a>
+      <span class="sep">/</span>
+      <span class="current">Inspection request</span>
+    </nav>
+
+    <span class="reading-label">
+      <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+      Letter &middot; Getting your deposit back
+    </span>
+
+    <h1>Ask for a move-out inspection.</h1>
+
+    <p class="standfirst">An inspection one to two weeks before you leave tells you what your landlord plans to charge you for, while you still have time to fix it. Fill in your details and the letter below fills itself in.</p>
+
+    <div class="read-first">
+      <p><strong>Nothing you type here is saved or sent anywhere.</strong> It disappears when you close or refresh the page, so copy, download, or print your letter before you leave.</p>
+    </div>
+
+    <form class="letter-form" id="details" onsubmit="return false;" aria-label="Your details">
+      <span class="form-group-label">You</span>
+      <div class="form-grid">
+        <div class="field">
+          <label for="f-name">Your name</label>
+          <input type="text" id="f-name" data-field="name" autocomplete="name">
+        </div>
+        <div class="field">
+          <label for="f-contact">Phone or email for scheduling</label>
+          <input type="text" id="f-contact" data-field="contact">
+        </div>
+        <div class="field span-2">
+          <label for="f-address">Apartment address, including unit</label>
+          <input type="text" id="f-address" data-field="address" placeholder="e.g. 170 Hawthorne St, Apt 3B, Brooklyn, NY 11225">
+        </div>
+      </div>
+
+      <span class="form-group-label">Your landlord</span>
+      <div class="form-grid">
+        <div class="field">
+          <label for="f-landlord">Landlord or management company</label>
+          <input type="text" id="f-landlord" data-field="landlord">
+        </div>
+        <div class="field">
+          <label for="f-landlord-address">Their mailing address</label>
+          <input type="text" id="f-landlord-address" data-field="landlord_address">
+        </div>
+      </div>
+
+      <span class="form-group-label">Dates</span>
+      <div class="form-grid">
+        <div class="field span-2">
+          <label for="f-moveout">Move-out date</label>
+          <input type="date" id="f-moveout" data-field="move_out">
+        </div>
+        <div class="field">
+          <label for="f-date1">A date that works for the inspection</label>
+          <input type="date" id="f-date1" data-field="date1">
+        </div>
+        <div class="field">
+          <label for="f-date2">Another date that works <span class="optional">(optional)</span></label>
+          <input type="date" id="f-date2" data-field="date2">
+        </div>
+      </div>
+      <p class="window-note" id="window-note" aria-live="polite"></p>
+    </form>
+
+    <section id="letter">
+      <h2>Your letter</h2>
+      <div class="letter">
+        <div class="letter-toolbar">
+          <span class="template-label">
+            <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            Email or letter
+          </span>
+          <div class="letter-actions">
+            <button type="button" id="letter-copy">
+              <svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              Copy
+            </button>
+            <button type="button" id="letter-download">
+              <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Download .txt
+            </button>
+            <button type="button" id="letter-print">
+              <svg viewBox="0 0 24 24"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 14h12v8H6z"/></svg>
+              Print
+            </button>
+          </div>
+        </div>
+        <div class="letter-body" id="letter-body"></div>
+      </div>
+      <p class="send-note">Send this by email and keep a copy. If you mail it, use certified mail and keep the receipt.</p>
+    </section>
+
+    <section class="photo-panel" id="photos">
+      <h3>Before the inspection</h3>
+      <p>Take photos of every room before the inspection, so you have your own record of the apartment&rsquo;s condition:</p>
+      <ul>
+        <li>Every wall, floor, window, and doorway</li>
+        <li>The inside of the fridge, oven, and cabinets</li>
+        <li>Every fixture: sinks, toilet, tub, lights, outlets</li>
+      </ul>
+      <p style="margin-top: 0.75rem;">Get the date in the frame if your phone doesn&rsquo;t record it, and keep the photos somewhere you won&rsquo;t lose them.</p>
+    </section>
+
+    <section class="related" id="related">
+      <h2 style="margin-top: 0;">Next steps</h2>
+      <div class="related-grid">
+        <a href="index.html#timeline" class="related-link">Work out your deposit timeline</a>
+        <a href="demand-letter.html" class="related-link">Write a demand letter if they keep your deposit</a>
+      </div>
+    </section>
+
+    <div class="disclaimer">
+      <strong>This isn't legal advice.</strong> Tenant Triage NYC is an independent guide to help you understand your options and take action. We are not lawyers, and this is not an official government resource. If you need legal advice for your specific situation, please contact one of the free legal help organizations listed on the <a href="index.html#free-help" class="inline-link">security deposit page</a>.
+    </div>
+
+    </article>
+
+  </div>
+
+  <div class="toast" id="toast">Copied to clipboard</div>
+
+  <script src="letters.js"></script>
+  <script>
+    window.addEventListener('scroll', function() {
+      const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+      const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      document.getElementById('progress').style.width = (winScroll / height) * 100 + '%';
+    });
+
+    function inspectionWindow(v, dates) {
+      const moveOut = dates.parse(v.move_out);
+      if (!moveOut) return null;
+      return { start: dates.add(moveOut, -14), end: dates.add(moveOut, -7), moveOut: moveOut };
+    }
+
+    initLetter({
+      filename: 'inspection-request.txt',
+      render: function(c) {
+        const d = c.dates;
+        const win = inspectionWindow(c.v, d);
+        const d1 = d.parse(c.v.date1);
+        const d2 = d.parse(c.v.date2);
+        const available = d1 && d2
+          ? d.fmt(d1) + ' or ' + d.fmt(d2)
+          : (d1 ? d.fmt(d1) : (d2 ? d.fmt(d2) : null));
+
+        return [
+          d.fmt(d.today()),
+          c.f('landlord', 'landlord or management company') + '\n' + c.f('landlord_address', 'their mailing address'),
+          'Re: Move-out inspection request, ' + c.f('address', 'your address and unit'),
+          'Dear ' + c.f('landlord', 'landlord or management company') + ',',
+          'I’m moving out of ' + c.f('address', 'your address and unit') + ' on ' + c.lit(win && d.fmt(win.moveOut), 'move-out date') + '. Under New York General Obligations Law §7-108, I’m requesting an inspection of the apartment before I leave, and I’d like to be present.',
+          'The law says this inspection should take place between ' + c.lit(win && d.fmt(win.start), 'two weeks before move-out') + ' and ' + c.lit(win && d.fmt(win.end), 'one week before move-out') + ', with at least 48 hours’ written notice of the date and time. I’m available on ' + c.lit(available, 'dates you’re available') + '.',
+          'After the inspection, please send me an itemized statement of any repairs or cleaning you plan to deduct from my security deposit, so I have the chance to take care of them before I move out.',
+          'You can reach me at ' + c.f('contact', 'phone or email') + ' to schedule.',
+          'Sincerely,\n' + c.f('name', 'your name')
+        ];
+      },
+      onChange: function(v, h) {
+        const note = document.getElementById('window-note');
+        const win = inspectionWindow(v, h.dates);
+        if (!win) { note.textContent = ''; note.classList.remove('is-warning'); return; }
+        const outside = [v.date1, v.date2].map(h.dates.parse).filter(function(x) {
+          return x && (x < win.start || x > win.end);
+        });
+        note.classList.toggle('is-warning', outside.length > 0);
+        note.textContent = outside.length
+          ? 'One of your dates is outside the inspection window. Pick dates between ' + h.dates.fmt(win.start) + ' and ' + h.dates.fmt(win.end) + '.'
+          : 'Your inspection window is ' + h.dates.fmt(win.start) + ' to ' + h.dates.fmt(win.end) + '.';
+      }
+    });
+  </script>
+  <script src="../../sidebar.js"></script>
+</body>
+</html>

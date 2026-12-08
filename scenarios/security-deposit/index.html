@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- In progress. Excluded from the published site in _config.yml until it ships.
+       Plan: claude/plans/SECURITY-DEPOSIT-PLAN.md -->
+  <meta name="robots" content="noindex">
+  <link rel="icon" type="image/png" href="/images/favicon.png">
+  <title>I want my security deposit back — Tenant Triage NYC</title>
+  <meta name="description" content="How to get your security deposit back in NYC: the 14-day deadline, what your landlord can and can't deduct, and what to do if they keep it.">
+  <link rel="canonical" href="https://tenanttriagenyc.org/scenarios/security-deposit/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../lookup.css">
+  <link rel="stylesheet" href="../../sidebar.css">
+  <link rel="stylesheet" href="../../scenarios.css">
+  <style>
+    .step ol, .step ul { margin-bottom: 1.25rem; padding-left: 1.75rem; }
+    .callout li { margin-bottom: 0.5rem; text-wrap: pretty; }
+    .callout p { text-wrap: pretty; }
+
+    /* Questions (rent-control gate and calculator inputs) */
+    .question {
+      border: 0;
+      margin: 0 0 1.5rem;
+      padding: 0;
+    }
+    .question legend,
+    .question-label {
+      display: block;
+      font-weight: 700;
+      font-size: 0.9375rem;
+      margin-bottom: 0.25rem;
+    }
+    .question-hint {
+      font-size: 0.875rem;
+      color: var(--ink-faded);
+      margin-bottom: 0.6rem;
+    }
+    .choice-row { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .choice {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      padding: 0.5rem 0.9rem;
+      border: 1px solid var(--rule-strong);
+      background: var(--bg);
+      font-size: 0.9375rem;
+      cursor: pointer;
+    }
+    .choice:has(input:checked) {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent-deep);
+      font-weight: 600;
+    }
+    .choice input { accent-color: var(--accent); }
+    .date-input {
+      font: inherit;
+      font-size: 1rem;
+      padding: 0.5rem 0.75rem;
+      border: 1px solid var(--rule-strong);
+      background: var(--bg);
+      color: var(--ink);
+    }
+    .date-input:focus-visible,
+    .choice:has(input:focus-visible) {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .gate {
+      background: var(--bg-soft);
+      padding: 1.25rem 1.5rem;
+      margin-bottom: 2.5rem;
+    }
+    .gate .question { margin-bottom: 0; }
+    .gate-result { margin-top: 1rem; font-size: 0.9375rem; }
+    .gate-result:empty { display: none; }
+
+    /* Calculator */
+    .calculator {
+      border: 1px solid var(--rule-strong);
+      padding: 1.5rem 1.75rem;
+      margin: 1.5rem 0 2rem;
+      background: var(--bg-elevated);
+    }
+    .calc-summary {
+      font-size: 1.0625rem;
+      margin: 0.5rem 0 1.25rem;
+    }
+    .calc-summary:empty { display: none; }
+
+    .timeline {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 1.5rem;
+      border-left: 2px solid var(--rule-strong);
+    }
+    .step .timeline { padding-left: 0; }
+    .timeline:empty { display: none; }
+    .timeline li {
+      position: relative;
+      padding: 0 0 1.1rem 1.5rem;
+      font-size: 0.9375rem;
+    }
+    .timeline li:last-child { padding-bottom: 0; }
+    .timeline li::before {
+      content: "";
+      position: absolute;
+      left: -7px; top: 0.45rem;
+      width: 12px; height: 12px;
+      border-radius: 50%;
+      background: var(--bg);
+      border: 2px solid var(--rule-strong);
+    }
+    .timeline .tl-date {
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-faded);
+    }
+    .timeline .tl-title { font-weight: 700; }
+    .timeline .tl-past { color: var(--ink-faded); }
+    .timeline .tl-past::before { background: var(--rule-strong); }
+    .timeline .tl-key::before { border-color: var(--accent); background: var(--accent); }
+    .timeline .tl-key .tl-date { color: var(--accent-deep); }
+    .timeline .tl-today::before {
+      border-color: var(--ink); background: var(--ink);
+      border-radius: 0; transform: rotate(45deg);
+    }
+    .timeline .tl-today .tl-date { color: var(--ink); }
+
+    .calendar-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; }
+    .calendar-actions[hidden], .calendar-note[hidden] { display: none; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      padding: 0.6rem 1rem;
+      font: inherit; font-size: 0.875rem; font-weight: 700;
+      border: 1px solid var(--accent);
+      background: var(--accent);
+      color: #fff;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .btn-secondary { background: var(--bg); color: var(--accent-deep); }
+    .btn:hover { background: var(--accent-deep); border-color: var(--accent-deep); color: #fff; }
+    .btn svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; }
+    .calendar-note { font-size: 0.8125rem; color: var(--ink-faded); margin-top: 0.6rem; }
+
+    .calc-callout { margin: 0 0 1.5rem; }
+    .calc-callout[hidden] { display: none; }
+
+    /* Deductions table: ink on paper, no color */
+    .deduct-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1rem 0 1.5rem;
+      font-size: 0.9375rem;
+    }
+    .deduct-table th,
+    .deduct-table td {
+      text-align: left;
+      vertical-align: top;
+      padding: 0.6rem 0.75rem;
+      border-bottom: 1px solid var(--rule);
+      width: 50%;
+    }
+    .deduct-table th {
+      font-size: 0.7rem; font-weight: 800;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      border-bottom: 2px solid var(--ink);
+    }
+    .deduct-table ul { margin: 0; padding-left: 1.1rem; }
+    .deduct-table li { margin-bottom: 0.4rem; }
+
+    .photo-panel {
+      background: var(--accent-soft);
+      padding: 1.5rem 1.75rem;
+      margin: 2rem 0;
+    }
+    .photo-panel h3 { margin-bottom: 0.5rem; font-size: 1.125rem; font-weight: 800; }
+    .photo-panel p, .photo-panel li { font-size: 0.9375rem; }
+    .photo-panel ul { margin: 0.5rem 0 0; padding-left: 1.25rem; }
+
+    /* Hero illustration: beside the headline on wide screens, below it on phones */
+    .hero-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 10rem;
+      gap: 1.5rem;
+      align-items: center;
+    }
+    .hero-split .standfirst { margin-bottom: 0; }
+    .hero-art { width: 100%; height: auto; display: block; }
+
+    @media (max-width: 720px) {
+      .hero-split { grid-template-columns: minmax(0, 1fr) 6.5rem; gap: 0.75rem; align-items: start; }
+      article { padding: 2rem 1.25rem 4rem; }
+      h1 { font-size: 2.25rem; }
+      .step-title { font-size: 1.375rem; }
+      .calculator { padding: 1.25rem; }
+      .deduct-table th, .deduct-table td { padding: 0.5rem; }
+    }
+
+    @media print {
+      .gate, .calendar-actions, .calendar-note, .hero-art { display: none !important; }
+      .hero-split { display: block; }
+      .calculator { border: 1px solid #999; break-inside: avoid; }
+      .deduct-table { break-inside: avoid; }
+    }
+  </style>
+  <link rel="stylesheet" href="../../print.css" media="print">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <div class="progress-bar" id="progress"></div>
+
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a href="../../index.html" class="wordmark">
+        <span class="wordmark-main">Tenant Triage</span>
+        <span class="wordmark-accent">NYC</span>
+      </a>
+      <nav class="site-nav">
+        <a href="../../index.html">All scenarios</a>
+        <a href="../../about.html">About</a>
+        <a href="../../hpd-lookup.html">Building lookup</a>
+        <a href="../../free-help.html">Free help</a>
+        <a href="../../fliers.html" class="nav-cta">Free fliers</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="layout">
+
+    <aside class="toc-sidebar" aria-label="On this page">
+      <span class="toc-sidebar-label">On this page</span>
+      <nav>
+        <ul class="toc-group">
+          <li><a class="toc-section-link" href="#read-first" data-toc-target="read-first">Read this first.</a></li>
+          <li><a class="toc-section-link" href="#rights" data-toc-target="rights">Know your rights.</a></li>
+          <li><a class="toc-section-link" href="#timeline" data-toc-target="timeline">Step 1 &mdash; Your timeline.</a></li>
+          <li><a class="toc-section-link" href="#deductions" data-toc-target="deductions">Step 2 &mdash; Deductions.</a></li>
+          <li><a class="toc-section-link" href="#before-you-move" data-toc-target="before-you-move">If you haven&rsquo;t moved yet.</a></li>
+          <li><a class="toc-section-link" href="#inspection" data-toc-target="inspection">Step 3 &mdash; Inspection.</a></li>
+          <li><a class="toc-section-link" href="#demand" data-toc-target="demand">Step 4 &mdash; Demand letter.</a></li>
+          <li><a class="toc-section-link" href="#small-claims" data-toc-target="small-claims">Step 5 &mdash; Small claims.</a></li>
+          <li><a class="toc-section-link" href="#free-help" data-toc-target="free-help">Free help.</a></li>
+        </ul>
+      </nav>
+    </aside>
+
+    <article id="main-content" role="main">
+
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../../index.html">All scenarios</a>
+      <span class="sep">/</span>
+      <span class="category">Moving in &amp; moving out</span>
+      <span class="sep">/</span>
+      <span class="current">Security deposit</span>
+    </nav>
+
+    <span class="reading-label">
+      <svg viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+      Getting your deposit back
+    </span>
+
+    <h1>I want my security deposit back.</h1>
+
+    <div class="hero-split">
+      <p class="standfirst">New York law gives your landlord 14 days after you move out to return your deposit with a written list of any deductions. If they miss that deadline, they lose the right to keep any of it. This page shows you your dates and what to do next.</p>
+      <img class="hero-art" src="../../images/get-security-deposit-back.png" width="640" height="640" alt="Hand-drawn illustration of a hand passing a bag of money back, with a check mark">
+    </div>
+
+    <div class="meta">
+      <span class="meta-item">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        <span><strong>8 min</strong> read</span>
+      </span>
+      <span class="meta-item print-hide">
+        <svg viewBox="0 0 24 24"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 14h12v8H6z"/></svg>
+        <a href="#" onclick="window.print(); return false;">Print this page</a>
+      </span>
+    </div>
+
+    <div class="read-first" id="read-first">
+      <p>Most tenants who lose part of a deposit never ask for it back. New York law is on your side here, and asking in writing is usually enough.</p>
+      <p><strong>Start with your timeline below.</strong> Enter your move-out date to see the exact day your landlord&rsquo;s deadline runs out, and what to do if it has already passed.</p>
+      <p><strong>Nothing you enter on this page is saved or sent anywhere.</strong> It disappears when you close or refresh the page.</p>
+    </div>
+
+    <!-- RENT-CONTROL GATE (non-blocking) -->
+    <div class="gate">
+      <fieldset class="question">
+        <legend>Is your apartment rent-controlled?</legend>
+        <p class="question-hint">Not rent-stabilized. Rent control is rare and usually means you or a family member have lived in the apartment since 1971 or earlier.</p>
+        <div class="choice-row">
+          <label class="choice"><input type="radio" name="rent_control" value="no"> No</label>
+          <label class="choice"><input type="radio" name="rent_control" value="yes"> Yes</label>
+          <label class="choice"><input type="radio" name="rent_control" value="unsure"> Not sure</label>
+        </div>
+      </fieldset>
+      <div class="gate-result" id="gate-result" aria-live="polite"></div>
+    </div>
+
+    <div class="rights-box" id="rights">
+      <span class="draft-flag">Pending Met Council review</span>
+      <span class="rights-label">Know your rights</span>
+      <h3>What New York law says about your deposit</h3>
+      <ul>
+        <li><strong>One month&rsquo;s rent, maximum.</strong> Your landlord can&rsquo;t charge a deposit larger than one month&rsquo;s rent.</li>
+        <li><strong>14 days to return it.</strong> After you move out, your landlord has 14 days to return your deposit along with an itemized statement of anything they kept. The law doesn&rsquo;t say whether that means mailed or received by day 14, so write down the date it arrives and keep the envelope.</li>
+        <li><strong>Miss the deadline, lose the deposit.</strong> If they don&rsquo;t send both within 14 days, they give up the right to keep any part of it.</li>
+        <li><strong>A chance to fix things first.</strong> Before you move out, you can ask for an inspection so you know what the landlord plans to charge for and can fix it yourself.</li>
+        <li><strong>The landlord has to prove it.</strong> If you disagree about a deduction, it&rsquo;s the landlord&rsquo;s job to show the charge was reasonable.</li>
+      </ul>
+      <p class="source">Source: <a href="https://www.nysenate.gov/legislation/laws/GOB/7-108" class="inline-link" target="_blank" rel="noopener" style="color: var(--accent-bright);">NY General Obligations Law &sect;&nbsp;7-108</a>, as amended by the Housing Stability and Tenant Protection Act of 2019.</p>
+    </div>
+
+    <h2>What to do, step by step</h2>
+
+    <!-- STEP 1: TIMELINE CALCULATOR -->
+    <section class="step" id="timeline">
+      <div class="step-header">
+        <div class="step-meta">
+          <span class="step-number">Step 1</span>
+          <span class="time-chip">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            2 min
+          </span>
+        </div>
+        <h3 class="step-title">Work out your deposit timeline.</h3>
+      </div>
+
+      <p class="why-this-matters">Everything turns on dates. The 14-day deadline is the strongest thing you have, and it only helps if you know exactly when it runs out.</p>
+
+      <div class="calculator" id="calculator">
+        <div class="question">
+          <label class="question-label" for="move-out-date">When did you move out, or when will you?</label>
+          <p class="question-hint">The day you returned the keys and left for good.</p>
+          <input type="date" id="move-out-date" class="date-input">
+        </div>
+
+        <fieldset class="question">
+          <legend>Have you heard back from your landlord about the deposit?</legend>
+          <div class="choice-row">
+            <label class="choice"><input type="radio" name="response" value="nothing" checked> Not yet</label>
+            <label class="choice"><input type="radio" name="response" value="deductions"> I got a statement with deductions</label>
+            <label class="choice"><input type="radio" name="response" value="full"> I got the full deposit back</label>
+          </div>
+        </fieldset>
+
+        <fieldset class="question">
+          <legend>Did you give your landlord less than two weeks&rsquo; notice that you were moving out?</legend>
+          <div class="choice-row">
+            <label class="choice"><input type="radio" name="short_notice" value="no" checked> No</label>
+            <label class="choice"><input type="radio" name="short_notice" value="yes"> Yes</label>
+          </div>
+        </fieldset>
+
+        <p class="calc-summary" id="calc-summary" aria-live="polite"></p>
+
+        <aside class="callout callout-protect calc-callout" id="callout-overdue" hidden>
+          <span class="callout-label">Your landlord missed the deadline</span>
+          <h3>They no longer have the right to keep any of your deposit.</h3>
+          <p>Because 14 days have passed without your deposit and an itemized statement, the law says your landlord has forfeited the right to keep any part of it. Your next step is a written demand for the full amount. <a href="demand-letter.html" class="inline-link">Write your demand letter</a>.</p>
+        </aside>
+
+        <aside class="callout callout-protect calc-callout" id="callout-late-statement" hidden>
+          <span class="callout-label">Check the date on the statement</span>
+          <h3>If it arrived after <span data-out="deadline">the deadline</span>, the deductions don&rsquo;t count.</h3>
+          <p>A landlord who sends the statement late has already lost the right to keep any of the deposit. If it came on time, you can still dispute anything that isn&rsquo;t allowed. <a href="#deductions" class="inline-link">See what they can deduct</a>, then <a href="demand-letter.html?situation=dispute" class="inline-link">send a demand letter</a>.</p>
+        </aside>
+
+        <ol class="timeline" id="timeline-list" aria-label="Your deposit timeline"></ol>
+
+        <div class="calendar-actions" id="calendar-actions" hidden>
+          <button type="button" class="btn" id="ics-download">
+            <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            Add deadline to calendar (.ics)
+          </button>
+          <a class="btn btn-secondary" id="gcal-link" href="#" target="_blank" rel="noopener">Add to Google Calendar</a>
+        </div>
+        <p class="calendar-note" id="calendar-note" hidden>The .ics file works with Apple Calendar, Outlook, and most calendar apps, and is created on your device. The Google Calendar button opens Google with the deadline date filled in; nothing else you entered is included.</p>
+      </div>
+    </section>
+
+    <!-- STEP 2: DEDUCTIONS EXPLAINER -->
+    <section class="step" id="deductions">
+      <div class="step-header">
+        <div class="step-meta">
+          <span class="step-number">Step 2</span>
+          <span class="time-chip">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            3 min
+          </span>
+        </div>
+        <h3 class="step-title">Know what your landlord can and can&rsquo;t deduct.</h3>
+      </div>
+
+      <p class="why-this-matters">The law lists four things a landlord can take out of your deposit. Anything else isn&rsquo;t allowed.</p>
+
+      <span class="draft-flag">Pending Met Council review</span>
+      <table class="deduct-table">
+        <thead>
+          <tr>
+            <th scope="col">Can be deducted</th>
+            <th scope="col">Can&rsquo;t be deducted</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <ul>
+                <li>Rent you didn&rsquo;t pay</li>
+                <li>Damage you caused that goes beyond normal wear and tear</li>
+                <li>Utility bills you owe directly to the landlord under your lease</li>
+                <li>The cost of moving and storing belongings you left behind</li>
+              </ul>
+            </td>
+            <td>
+              <ul>
+                <li>Normal wear and tear, like faded paint, small nail holes, or worn carpet</li>
+                <li>Damage that was there when you moved in</li>
+                <li>Damage caused by a previous tenant</li>
+                <li>Routine cleaning to get the apartment ready for the next tenant</li>
+                <li>Anything not listed on an itemized statement sent within 14 days</li>
+              </ul>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p><strong>Here&rsquo;s what &ldquo;normal wear and tear&rdquo; means:</strong> the ordinary aging of an apartment from someone living in it. A scuffed floor after three years is wear and tear. A large burn mark in the counter isn&rsquo;t.</p>
+
+      <p><strong>If your building has six or more apartments,</strong> your landlord has to keep your deposit in a New York bank account that earns interest. The interest belongs to you, minus a yearly fee of 1% of the deposit that the landlord can keep for managing it. The same applies in a smaller building if your landlord chose to put the deposit in an interest-bearing account. Ask for the interest along with your deposit. (<a href="https://www.nysenate.gov/legislation/laws/GOB/7-103" class="inline-link" target="_blank" rel="noopener">NY General Obligations Law &sect;&nbsp;7-103</a>)</p>
+    </section>
+
+    <!-- PHOTO REMINDER (no upload) -->
+    <section class="photo-panel" id="before-you-move">
+      <h3>If you haven&rsquo;t moved yet</h3>
+      <p>Photos are your best evidence if you end up disagreeing about damage. Take two sets:</p>
+      <ul>
+        <li><strong>Before you pack:</strong> every room, every wall, the floors, and the inside of the fridge, oven, and cabinets.</li>
+        <li><strong>After the last box is out:</strong> the same shots again, in the same order, with the apartment empty.</li>
+      </ul>
+      <p style="margin-top: 0.75rem;">Get the date in the frame if your phone doesn&rsquo;t record it, and keep the photos somewhere you won&rsquo;t lose them.</p>
+    </section>
+
+    <!-- STEP 3: INSPECTION -->
+    <section class="step" id="inspection">
+      <div class="step-header">
+        <div class="step-meta">
+          <span class="step-number">Step 3</span>
+          <span class="time-chip">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            10 min
+          </span>
+        </div>
+        <h3 class="step-title">Before you leave, ask for an inspection.</h3>
+      </div>
+
+      <p class="why-this-matters">An inspection before you move out tells you what your landlord plans to charge for while you still have time to fix it.</p>
+
+      <p>Once you or your landlord has given notice that the lease is ending, your landlord has to tell you in writing that you can request an inspection. It has to happen between two weeks and one week before you move out, with at least 48 hours&rsquo; written notice of the date and time. Afterward, the landlord gives you a written list of the repairs or cleaning they would deduct for, and you get the chance to take care of them before you go.</p>
+      <p>If your landlord never offered an inspection, you can still ask for one in writing.</p>
+
+      <div class="related-grid" style="margin-top: 1rem;">
+        <a href="inspection-letter.html" class="related-link">Write an inspection request letter</a>
+      </div>
+    </section>
+
+    <!-- STEP 4: DEMAND LETTER -->
+    <section class="step" id="demand">
+      <div class="step-header">
+        <div class="step-meta">
+          <span class="step-number">Step 4</span>
+          <span class="time-chip">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            15 min
+          </span>
+        </div>
+        <h3 class="step-title">If they keep it, send a demand letter.</h3>
+      </div>
+
+      <p class="why-this-matters">A short, dated letter that cites the law is often all it takes. It is also the first thing a judge will ask about if you go to court.</p>
+
+      <p>There are two versions, depending on what happened:</p>
+      <ul>
+        <li><strong>You&rsquo;ve heard nothing and it&rsquo;s been more than 14 days.</strong> The letter asks for the full deposit, because your landlord has lost the right to keep any of it.</li>
+        <li><strong>You got a statement with deductions you disagree with.</strong> The letter lists each charge you dispute and why.</li>
+      </ul>
+
+      <div class="related-grid" style="margin-top: 1rem;">
+        <a href="demand-letter.html" class="related-link">Write a demand letter</a>
+      </div>
+    </section>
+
+    <!-- STEP 5: SMALL CLAIMS -->
+    <section class="step" id="small-claims">
+      <div class="step-header">
+        <div class="step-meta">
+          <span class="step-number">Step 5</span>
+          <span class="time-chip">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            Varies
+          </span>
+        </div>
+        <h3 class="step-title">If the letter doesn&rsquo;t work: small claims court.</h3>
+      </div>
+
+      <p class="why-this-matters">Small claims court is built for people without lawyers. You can ask for your deposit back, and if the judge finds your landlord kept it on purpose, up to twice the deposit on top of that.</p>
+
+      <div class="related-grid" style="margin-top: 1rem;">
+        <a href="small-claims.html" class="related-link">How small claims court works</a>
+      </div>
+    </section>
+
+    <aside class="callout callout-warning">
+      <span class="callout-label">Before you go to court</span>
+      <h3>Don&rsquo;t skip the demand letter to save time.</h3>
+      <p>Judges expect to see that you asked in writing first. Send the letter, give your landlord 10 days to respond, and keep proof that you sent it.</p>
+    </aside>
+
+    <!-- Free help -->
+    <h2 id="free-help">Free help available</h2>
+    <ul class="help-list">
+      <li>
+        <span class="name">Met Council on Housing Tenants' Rights Hotline</span>
+        <span class="phone"><a href="tel:2129790611">212-979-0611</a></span>
+        <span class="desc">Free advice from trained volunteers. Mon &amp; Wed 1:30&ndash;8&nbsp;PM, Fri 1:30&ndash;5&nbsp;PM. Not lawyers, but very knowledgeable.</span>
+      </li>
+      <li>
+        <span class="name">Small Claims Court Action Center</span>
+        <span class="phone"><a href="tel:8005665020">800-566-5020</a></span>
+        <span class="desc">Free help from the NY courts with filing and preparing a small claims case.</span>
+      </li>
+      <li>
+        <span class="name">NY Attorney General &mdash; Tenant Protection</span>
+        <span class="phone"><a href="tel:8007717755">800-771-7755</a></span>
+        <span class="desc">You can file a complaint if your landlord won&rsquo;t return your deposit.</span>
+      </li>
+    </ul>
+
+    <!-- Related -->
+    <section class="related" id="related">
+      <h2 style="margin-top: 0;">Related situations</h2>
+      <div class="related-grid">
+        <a href="../lease-non-renewal.html" class="related-link">My landlord won't renew my lease</a>
+        <a href="../../walkthrough.html" class="related-link">Walk through your apartment room by room</a>
+        <a href="../../building/" class="related-link">I'm about to sign a lease</a>
+      </div>
+    </section>
+
+    <!-- Sources -->
+    <div class="sources">
+      <h3>Sources &amp; verification</h3>
+      <ul>
+        <li><a href="https://www.nysenate.gov/legislation/laws/GOB/7-108" target="_blank" rel="noopener">NY General Obligations Law &sect;&nbsp;7-108.</a></li>
+        <li><a href="https://www.nysenate.gov/legislation/laws/GOB/7-103" target="_blank" rel="noopener">NY General Obligations Law &sect;&nbsp;7-103.</a></li>
+        <li><a href="https://ag.ny.gov/sites/default/files/rent_security.pdf" target="_blank" rel="noopener">NY Attorney General &mdash; Rent Security Deposits.</a></li>
+      </ul>
+    </div>
+
+    <div class="disclaimer">
+      <strong>This isn't legal advice.</strong> Tenant Triage NYC is an independent guide to help you understand your options and take action. We are not lawyers, and this is not an official government resource. If you need legal advice for your specific situation, please contact one of the free legal help organizations listed above.
+    </div>
+
+    </article>
+
+  </div>
+
+  <script>
+    // Scroll progress bar
+    window.addEventListener('scroll', function() {
+      const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+      const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      const scrolled = (winScroll / height) * 100;
+      document.getElementById("progress").style.width = scrolled + "%";
+    });
+
+    // ============================================
+    // RENT-CONTROL GATE — in-memory only
+    // ============================================
+    (function() {
+      const result = document.getElementById('gate-result');
+      const copy = {
+        no: '',
+        yes: '<strong>This part of the law doesn&rsquo;t cover rent-controlled apartments.</strong> Your deposit rights work differently. Call the Met Council on Housing hotline at <a href="tel:2129790611" class="inline-link"><strong>212-979-0611</strong></a> to talk through your situation.',
+        unsure: 'If you moved in after 1971, your apartment almost certainly isn&rsquo;t rent-controlled, and everything on this page applies to you. Rent-stabilized apartments are covered too.'
+      };
+      document.querySelectorAll('input[name="rent_control"]').forEach(function(input) {
+        input.addEventListener('change', function() { result.innerHTML = copy[this.value]; });
+      });
+    })();
+
+    // ============================================
+    // DEPOSIT TIMELINE — in-memory only, no network
+    // ============================================
+    (function() {
+      const DAY = 24 * 60 * 60 * 1000;
+      const moveOutInput = document.getElementById('move-out-date');
+      const summary = document.getElementById('calc-summary');
+      const list = document.getElementById('timeline-list');
+      const overdue = document.getElementById('callout-overdue');
+      const lateStatement = document.getElementById('callout-late-statement');
+      const calActions = document.getElementById('calendar-actions');
+      const calNote = document.getElementById('calendar-note');
+      const gcal = document.getElementById('gcal-link');
+      let deadline = null;
+
+      // Generic text only: no address, name, or amount goes into either calendar option
+      const PAGE_URL = 'https://tenanttriagenyc.org/scenarios/security-deposit/';
+      const EVENT_TITLE = 'Security deposit deadline';
+      const EVENT_DETAILS = 'Your landlord must return your security deposit and an itemized statement of any deductions by today (NY General Obligations Law 7-108). If nothing arrives, send a demand letter: ' + PAGE_URL;
+
+      // Parse YYYY-MM-DD as a local date (new Date('YYYY-MM-DD') would be UTC)
+      function parseLocal(str) {
+        const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(str || '');
+        return m ? new Date(+m[1], +m[2] - 1, +m[3]) : null;
+      }
+      function addDays(d, n) { return new Date(d.getFullYear(), d.getMonth(), d.getDate() + n); }
+      function today() { const n = new Date(); return new Date(n.getFullYear(), n.getMonth(), n.getDate()); }
+      function daysBetween(a, b) { return Math.round((b - a) / DAY); }
+      function fmt(d) {
+        return d.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' });
+      }
+      function fmtShort(d) {
+        return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+      }
+      function ymd(d) {
+        return d.getFullYear() + String(d.getMonth() + 1).padStart(2, '0') + String(d.getDate()).padStart(2, '0');
+      }
+      function radio(name) {
+        const el = document.querySelector('input[name="' + name + '"]:checked');
+        return el ? el.value : null;
+      }
+      function plural(n, word) { return n + ' ' + word + (n === 1 ? '' : 's'); }
+
+      function render() {
+        const moveOut = parseLocal(moveOutInput.value);
+        const response = radio('response');
+        const shortNotice = radio('short_notice') === 'yes';
+
+        overdue.hidden = true;
+        lateStatement.hidden = true;
+        list.innerHTML = '';
+
+        if (!moveOut) {
+          deadline = null;
+          summary.textContent = '';
+          calActions.hidden = true;
+          calNote.hidden = true;
+          return;
+        }
+
+        const now = today();
+        const inspStart = addDays(moveOut, -14);
+        const inspEnd = addDays(moveOut, -7);
+        deadline = addDays(moveOut, 14);
+        const daysLeft = daysBetween(now, deadline);
+
+        document.querySelectorAll('[data-out="deadline"]').forEach(function(el) { el.textContent = fmt(deadline); });
+
+        // ----- Summary sentence -----
+        let text;
+        if (response === 'full') {
+          text = 'You got your full deposit back. If your building has six or more apartments, check whether you were also owed interest (see Step 2).';
+        } else if (response === 'deductions') {
+          text = 'Your landlord had until ' + fmt(deadline) + ' to send the statement and the rest of your deposit.';
+          lateStatement.hidden = false;
+        } else if (now < moveOut) {
+          if (now < inspStart) {
+            text = 'Your inspection window opens ' + fmt(inspStart) + '. After you move out, your landlord will have until ' + fmt(deadline) + ' to return your deposit.';
+          } else if (now <= inspEnd) {
+            text = 'You\u2019re in the inspection window now, through ' + fmt(inspEnd) + '. Ask for an inspection in writing if you haven\u2019t yet (see Step 3).';
+          } else {
+            text = 'After you move out, your landlord will have until ' + fmt(deadline) + ' to return your deposit and an itemized statement.';
+          }
+        } else if (daysLeft >= 0) {
+          text = daysLeft === 0
+            ? 'Today is your landlord\u2019s last day to return your deposit and an itemized statement. If nothing arrives by tomorrow, the deadline has passed.'
+            : 'Your landlord has until ' + fmt(deadline) + ' (' + plural(daysLeft, 'day') + ' from today) to return your deposit and an itemized statement. Nothing to do yet except keep your records.';
+        } else {
+          text = 'Your landlord\u2019s deadline was ' + fmt(deadline) + ', ' + plural(-daysLeft, 'day') + ' ago.';
+          overdue.hidden = false;
+        }
+        if (shortNotice && response !== 'full') {
+          text += ' Because you gave less than two weeks\u2019 notice, your landlord didn\u2019t have to offer an inspection. The 14-day deadline still applies.';
+        }
+        summary.textContent = text;
+
+        // ----- Timeline list (ordered by date, with today marked) -----
+        const items = [];
+        if (!shortNotice) {
+          items.push({ date: inspStart, end: inspEnd, title: 'Inspection window', body: 'Your landlord can inspect the apartment with you, with at least 48 hours\u2019 written notice. You get a list of anything they plan to deduct for, and time to fix it.' });
+        }
+        items.push({ date: moveOut, title: 'You move out', body: 'Return the keys and give your landlord a forwarding address in writing.' });
+        items.push({ date: deadline, title: 'Deposit deadline', body: 'Your landlord must return your deposit and an itemized statement of any deductions by this day.', key: true });
+
+        function appendToday() {
+          const li = document.createElement('li');
+          li.className = 'tl-today';
+          li.innerHTML = '<span class="tl-date"></span><span class="tl-title">Today</span>';
+          li.querySelector('.tl-date').textContent = fmtShort(now);
+          list.appendChild(li);
+        }
+
+        let todayPlaced = false;
+        items.forEach(function(item) {
+          if (!todayPlaced && now < item.date) {
+            appendToday();
+            todayPlaced = true;
+          }
+          const li = document.createElement('li');
+          const classes = [];
+          if (item.key) classes.push('tl-key');
+          if ((item.end || item.date) < now) classes.push('tl-past');
+          li.className = classes.join(' ');
+          const dateLabel = item.end ? fmtShort(item.date) + ' \u2013 ' + fmtShort(item.end) : fmtShort(item.date);
+          li.innerHTML = '<span class="tl-date"></span><span class="tl-title"></span><br><span class="tl-body"></span>';
+          li.querySelector('.tl-date').textContent = dateLabel;
+          li.querySelector('.tl-title').textContent = item.title;
+          li.querySelector('.tl-body').textContent = item.body;
+          list.appendChild(li);
+        });
+        if (!todayPlaced) appendToday();
+
+        // ----- Calendar options (only useful while the deadline is ahead) -----
+        const showCal = response === 'nothing' && daysLeft >= 0;
+        calActions.hidden = !showCal;
+        calNote.hidden = !showCal;
+        if (showCal) {
+          const params = new URLSearchParams({
+            action: 'TEMPLATE',
+            text: EVENT_TITLE,
+            dates: ymd(deadline) + '/' + ymd(addDays(deadline, 1)),
+            details: EVENT_DETAILS
+          });
+          gcal.href = 'https://calendar.google.com/calendar/render?' + params.toString();
+        }
+      }
+
+      function icsEscape(s) {
+        return s.replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\n/g, '\\n');
+      }
+      // RFC 5545: lines longer than 75 octets are folded with CRLF + space
+      function fold(line) {
+        const out = [];
+        while (line.length > 74) { out.push(line.slice(0, 74)); line = ' ' + line.slice(74); }
+        out.push(line);
+        return out.join('\r\n');
+      }
+
+      document.getElementById('ics-download').addEventListener('click', function() {
+        if (!deadline) return;
+        const stamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
+        const uid = (crypto.randomUUID ? crypto.randomUUID() : String(Date.now())) + '@tenanttriagenyc.org';
+        const lines = [
+          'BEGIN:VCALENDAR',
+          'VERSION:2.0',
+          'PRODID:-//Tenant Triage NYC//Security deposit//EN',
+          'CALSCALE:GREGORIAN',
+          'BEGIN:VEVENT',
+          'UID:' + uid,
+          'DTSTAMP:' + stamp,
+          'DTSTART;VALUE=DATE:' + ymd(deadline),
+          'DTEND;VALUE=DATE:' + ymd(addDays(deadline, 1)),
+          'SUMMARY:' + icsEscape(EVENT_TITLE),
+          'DESCRIPTION:' + icsEscape(EVENT_DETAILS),
+          'URL:' + PAGE_URL,
+          'BEGIN:VALARM',
+          'ACTION:DISPLAY',
+          'DESCRIPTION:' + icsEscape(EVENT_TITLE),
+          'TRIGGER:-PT15H',
+          'END:VALARM',
+          'END:VEVENT',
+          'END:VCALENDAR'
+        ];
+        const blob = new Blob([lines.map(fold).join('\r\n') + '\r\n'], { type: 'text/calendar;charset=utf-8' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'security-deposit-deadline.ics';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(function() { URL.revokeObjectURL(a.href); }, 1000);
+      });
+
+      moveOutInput.addEventListener('change', render);
+      moveOutInput.addEventListener('input', render);
+      document.querySelectorAll('input[name="response"], input[name="short_notice"]').forEach(function(input) {
+        input.addEventListener('change', render);
+      });
+      render();
+    })();
+  </script>
+  <script src="../../sidebar.js"></script>
+</body>
+</html>

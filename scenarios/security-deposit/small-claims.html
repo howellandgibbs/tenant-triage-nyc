@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- In progress. Excluded from the published site in _config.yml until it ships.
+       Plan: claude/plans/SECURITY-DEPOSIT-PLAN.md
+       Court facts checked against nycourts.gov on Oct 7, 2026. -->
+  <meta name="robots" content="noindex">
+  <link rel="icon" type="image/png" href="/images/favicon.png">
+  <title>Small claims court for your security deposit — Tenant Triage NYC</title>
+  <meta name="description" content="How to sue your NYC landlord in small claims court to get your security deposit back: where to file, what it costs, what to bring, and how to collect.">
+  <link rel="canonical" href="https://tenanttriagenyc.org/scenarios/security-deposit/small-claims">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../lookup.css">
+  <link rel="stylesheet" href="../../sidebar.css">
+  <link rel="stylesheet" href="../../scenarios.css">
+  <style>
+    .step ol, .step ul { margin-bottom: 1.25rem; padding-left: 1.75rem; }
+    .step li { margin-bottom: 0.4rem; }
+    .callout p { text-wrap: pretty; }
+
+    .court-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1rem 0 1.5rem;
+      font-size: 0.9375rem;
+    }
+    .court-table th,
+    .court-table td {
+      text-align: left;
+      vertical-align: top;
+      padding: 0.6rem 0.75rem;
+      border-bottom: 1px solid var(--rule);
+    }
+    .court-table th {
+      font-size: 0.7rem; font-weight: 800;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      border-bottom: 2px solid var(--ink);
+    }
+    .court-table td:first-child { font-weight: 700; white-space: nowrap; }
+
+    .checklist {
+      border: 2px solid var(--ink);
+      padding: 1.5rem 1.75rem;
+      margin: 1.5rem 0 2rem;
+    }
+    .checklist h3 { font-size: 1.125rem; font-weight: 800; margin-bottom: 0.25rem; }
+    .checklist .checklist-sub { font-size: 0.875rem; color: var(--ink-faded); margin-bottom: 1rem; }
+    .checklist ol { list-style: none; padding: 0; margin: 0; counter-reset: ev; }
+    .checklist li {
+      counter-increment: ev;
+      position: relative;
+      padding: 0.4rem 0 0.4rem 2.25rem;
+      font-size: 0.9375rem;
+      border-bottom: 1px solid var(--rule);
+    }
+    .checklist li:last-child { border-bottom: 0; }
+    .checklist li::before {
+      content: "";
+      position: absolute; left: 0; top: 0.55rem;
+      width: 1rem; height: 1rem;
+      border: 2px solid var(--ink);
+    }
+
+    @media (max-width: 720px) {
+      article { padding: 2rem 1.25rem 4rem; }
+      h1 { font-size: 2.25rem; }
+      .court-table td:first-child { white-space: normal; }
+      .court-table th, .court-table td { padding: 0.5rem; }
+      .checklist { padding: 1.25rem; }
+    }
+
+    @media print {
+      .checklist { break-inside: avoid; border-width: 1px; }
+      .court-table { break-inside: avoid; }
+    }
+  </style>
+  <link rel="stylesheet" href="../../print.css" media="print">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <div class="progress-bar" id="progress"></div>
+
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a href="../../index.html" class="wordmark">
+        <span class="wordmark-main">Tenant Triage</span>
+        <span class="wordmark-accent">NYC</span>
+      </a>
+      <nav class="site-nav">
+        <a href="../../index.html">All scenarios</a>
+        <a href="../../about.html">About</a>
+        <a href="../../hpd-lookup.html">Building lookup</a>
+        <a href="../../free-help.html">Free help</a>
+        <a href="../../fliers.html" class="nav-cta">Free fliers</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="layout">
+
+    <aside class="toc-sidebar" aria-label="On this page">
+      <span class="toc-sidebar-label">On this page</span>
+      <nav>
+        <ul class="toc-group">
+          <li><a class="toc-section-link" href="#right-court" data-toc-target="right-court">Is this the right court?</a></li>
+          <li><a class="toc-section-link" href="#asking-for" data-toc-target="asking-for">What you can ask for.</a></li>
+          <li><a class="toc-section-link" href="#before" data-toc-target="before">Before you file.</a></li>
+          <li><a class="toc-section-link" href="#filing" data-toc-target="filing">Filing your claim.</a></li>
+          <li><a class="toc-section-link" href="#evidence" data-toc-target="evidence">What to bring.</a></li>
+          <li><a class="toc-section-link" href="#hearing" data-toc-target="hearing">The hearing.</a></li>
+          <li><a class="toc-section-link" href="#winning" data-toc-target="winning">If you win.</a></li>
+          <li><a class="toc-section-link" href="#free-help" data-toc-target="free-help">Free help.</a></li>
+        </ul>
+      </nav>
+    </aside>
+
+    <article id="main-content" role="main">
+
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../../index.html">All scenarios</a>
+      <span class="sep">/</span>
+      <a href="index.html">Security deposit</a>
+      <span class="sep">/</span>
+      <span class="current">Small claims court</span>
+    </nav>
+
+    <span class="reading-label">
+      <svg viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+      Getting your deposit back
+    </span>
+
+    <h1>Take your landlord to small claims court.</h1>
+
+    <p class="standfirst">If your landlord ignores your demand letter, small claims court is the next step. It&rsquo;s built for people without lawyers, it costs $15 or $20 to file, and hearings are usually in the evening.</p>
+
+    <div class="meta">
+      <span class="meta-item">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        <span><strong>7 min</strong> read</span>
+      </span>
+      <span class="meta-item">
+        <svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+        <span>Court details checked <strong>October 7, 2026</strong></span>
+      </span>
+      <span class="meta-item print-hide">
+        <svg viewBox="0 0 24 24"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 14h12v8H6z"/></svg>
+        <a href="#" onclick="window.print(); return false;">Print this page</a>
+      </span>
+    </div>
+
+    <!-- IS THIS THE RIGHT COURT -->
+    <section class="step" id="right-court">
+      <h2>Is this the right court?</h2>
+      <p>Small claims court handles cases where you&rsquo;re asking for money, up to <strong>$10,000</strong>. Anyone 18 or older can file.</p>
+      <p><strong>Which borough:</strong> file in the borough where you or your landlord lives. If neither of you lives in New York City, you can file in the borough where your landlord works or has a business address, such as a management company office.</p>
+      <p><strong>If you&rsquo;re asking for more than $10,000</strong> (for example, a large deposit plus double damages), call one of the free legal help organizations below before you file. Small claims can&rsquo;t award more than the limit.</p>
+    </section>
+
+    <!-- WHAT YOU CAN ASK FOR -->
+    <section class="step" id="asking-for">
+      <h2>What you can ask for</h2>
+      <span class="draft-flag">Pending Met Council review</span>
+      <ul>
+        <li><strong>Your deposit,</strong> or the part your landlord kept without a valid reason.</li>
+        <li><strong>Up to twice the deposit on top of that,</strong> if the judge finds your landlord broke the law on purpose. The law calls this a &ldquo;willful&rdquo; violation. Here&rsquo;s what that means: the landlord knew the rules and ignored them, not that they made an honest mistake. Judges don&rsquo;t always award it, so don&rsquo;t count on it.</li>
+        <li><strong>Interest on your deposit,</strong> if your building has six or more apartments or your landlord kept the deposit in an interest-bearing account.</li>
+      </ul>
+      <p class="source" style="font-size: 0.8125rem; color: var(--ink-faded);">Source: <a href="https://www.nysenate.gov/legislation/laws/GOB/7-108" class="inline-link" target="_blank" rel="noopener">NY General Obligations Law &sect;&nbsp;7-108(1-a)(g)</a></p>
+    </section>
+
+    <!-- BEFORE YOU FILE -->
+    <section class="step" id="before">
+      <h2>Before you file</h2>
+      <ol>
+        <li><strong>Send a demand letter.</strong> <a href="demand-letter.html" class="inline-link">Write yours here.</a></li>
+        <li><strong>Give your landlord 10 days</strong> to respond.</li>
+        <li><strong>Keep proof you sent it:</strong> the email, or the certified mail receipt.</li>
+        <li><strong>Find your landlord&rsquo;s correct legal name and address.</strong> The court mails the notice of your claim there, so it has to be right. Check your lease, your rent receipts, or the building&rsquo;s registration on <a href="https://hpdonline.nyc.gov/hpdonline/" class="inline-link" target="_blank" rel="noopener">HPDOnline</a>.</li>
+      </ol>
+    </section>
+
+    <aside class="callout callout-warning">
+      <span class="callout-label">Don&rsquo;t skip a step</span>
+      <h3>Send the demand letter before you file.</h3>
+      <p>Judges expect to see that you asked in writing first. It also gives your landlord a last chance to pay, which saves you a trip to court.</p>
+    </aside>
+
+    <!-- FILING -->
+    <section class="step" id="filing">
+      <h2>Filing your claim</h2>
+      <p><strong>Go in person</strong> to the Small Claims Clerk&rsquo;s office in the right borough and fill out a statement of claim. Offices are open 9&nbsp;AM to 5&nbsp;PM, and until 8&nbsp;PM on Thursdays. If you now live outside New York City, you can file by mail instead.</p>
+      <p><strong>The fee</strong> is $15 if you&rsquo;re asking for $1,000 or less, and $20 if you&rsquo;re asking for more. Pay with cash, a money order, or a certified or bank check made out to &ldquo;Clerk of the Civil Court.&rdquo; Personal checks aren&rsquo;t accepted. If you can&rsquo;t afford the fee, ask the clerk about a fee waiver.</p>
+
+      <table class="court-table">
+        <caption class="sr-only" style="position:absolute;left:-9999px;">Small Claims Clerk's offices by borough</caption>
+        <thead>
+          <tr><th scope="col">Borough</th><th scope="col">Small Claims Clerk&rsquo;s office</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Manhattan</td><td>111 Centre Street, Room 118, New York, NY 10013</td></tr>
+          <tr><td>Bronx</td><td>851 Grand Concourse, Room 105, Bronx, NY 10451</td></tr>
+          <tr><td>Brooklyn</td><td>141 Livingston Street, Room 303, Brooklyn, NY 11201</td></tr>
+          <tr><td>Queens</td><td>89-17 Sutphin Boulevard, Room 116, Jamaica, NY 11435</td></tr>
+          <tr><td>Staten Island</td><td>927 Castleton Avenue, Basement, Staten Island, NY 10310</td></tr>
+        </tbody>
+      </table>
+      <p style="font-size: 0.875rem;">Offices sometimes move. Check before you go: <a href="https://www.nycourts.gov/new-york-city-civil-court/nyc-civil-court-directory" class="inline-link" target="_blank" rel="noopener">NYC Civil Court directory</a> (this will take you to the NY Courts website).</p>
+
+      <p><strong>What happens next:</strong> the clerk gives you a hearing date and mails the notice of your claim to your landlord by certified and regular mail. You don&rsquo;t have to deliver it yourself. If the mail doesn&rsquo;t reach them, the clerk will tell you how to have someone else deliver it in person.</p>
+    </section>
+
+    <!-- EVIDENCE CHECKLIST -->
+    <section id="evidence">
+      <div class="checklist">
+        <h3>What to bring to your hearing</h3>
+        <p class="checklist-sub">In the order a judge will want to see it. Bring the originals and a set of copies.</p>
+        <ol>
+          <li>Your lease</li>
+          <li>Proof you paid the deposit: a canceled check, bank record, or receipt</li>
+          <li>Your move-in inspection agreement, if you have one</li>
+          <li>Move-out photos, printed, with dates</li>
+          <li>Your inspection request and any reply</li>
+          <li>The itemized statement, or a note that none ever came</li>
+          <li>Your demand letter and proof you sent it</li>
+          <li>Proof of your forwarding address, like a letter or bill sent there</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- THE HEARING -->
+    <section class="step" id="hearing">
+      <h2>The hearing</h2>
+      <p>Hearings are usually at <strong>6:30&nbsp;PM</strong>. If you&rsquo;re a senior, have a disability, or work nights, you can ask for a daytime hearing (bring proof). Some cases are heard by video; ask the clerk whether yours can be.</p>
+      <p><strong>Arbitrator or judge.</strong> When your case is called, it goes to an arbitrator unless you ask for a judge. An arbitrator is a trained lawyer and is usually faster, but their decision can&rsquo;t be appealed. To ask for a judge, say &ldquo;by the court&rdquo; when your case is called. You may have to come back another night.</p>
+      <p><strong>What to say.</strong> Keep it to about two minutes, in order:</p>
+      <ol>
+        <li>When you moved out and how much the deposit was.</li>
+        <li>What your landlord did: sent nothing within 14 days, or kept money for things the law doesn&rsquo;t allow.</li>
+        <li>That you asked in writing, and when.</li>
+        <li>What you&rsquo;re asking for.</li>
+      </ol>
+      <p>Then hand over your evidence in the order above. If your landlord doesn&rsquo;t show up, you can still win by default.</p>
+    </section>
+
+    <!-- IF YOU WIN -->
+    <section class="step" id="winning">
+      <h2>If you win</h2>
+      <p>A judgment means the court agrees you&rsquo;re owed the money. It isn&rsquo;t a check. Your landlord has 30 days to pay after being notified.</p>
+      <p>If they don&rsquo;t pay:</p>
+      <ul>
+        <li><strong>Find out where their money is.</strong> The clerk can give you an information subpoena ($3) to send to your landlord or their bank, asking about their accounts. Your old rent checks often show which bank they use.</li>
+        <li><strong>Hire a city marshal or the sheriff</strong> to collect it from those accounts. They charge some fees, part of them up front.</li>
+        <li><strong>The judgment lasts 20 years,</strong> so you have time.</li>
+      </ul>
+      <p>The court&rsquo;s own guide walks through this step by step: <a href="https://www.nycourts.gov/new-york-city-small-claims-court/nyc-small-claims-court-collecting-judgment" class="inline-link" target="_blank" rel="noopener">Collecting your judgment</a> (this will take you to the NY Courts website).</p>
+    </section>
+
+    <!-- Free help -->
+    <h2 id="free-help">Free help available</h2>
+    <ul class="help-list">
+      <li>
+        <span class="name">Small Claims Court Action Center (NYPIRG)</span>
+        <span class="phone"><a href="tel:8005665020">800-566-5020</a></span>
+        <span class="desc">Free help preparing a small claims case, including unreturned security deposits. They don&rsquo;t give legal advice or go to court with you.</span>
+      </li>
+      <li>
+        <span class="name">NY Attorney General &mdash; Tenant Protection</span>
+        <span class="phone"><a href="tel:8007717755">800-771-7755</a></span>
+        <span class="desc">Free mediation for security deposit disputes, as an alternative to court.</span>
+      </li>
+      <li>
+        <span class="name">Met Council on Housing Tenants' Rights Hotline</span>
+        <span class="phone"><a href="tel:2129790611">212-979-0611</a></span>
+        <span class="desc">Free advice from trained volunteers. Mon &amp; Wed 1:30&ndash;8&nbsp;PM, Fri 1:30&ndash;5&nbsp;PM.</span>
+      </li>
+    </ul>
+
+    <section class="related" id="related">
+      <h2 style="margin-top: 0;">Related</h2>
+      <div class="related-grid">
+        <a href="demand-letter.html" class="related-link">Write a demand letter</a>
+        <a href="index.html#deductions" class="related-link">What your landlord can and can&rsquo;t deduct</a>
+        <a href="index.html#timeline" class="related-link">Work out your deposit timeline</a>
+      </div>
+    </section>
+
+    <div class="sources">
+      <h3>Sources &amp; verification</h3>
+      <ul>
+        <li><a href="https://www.nycourts.gov/new-york-city-small-claims-court" target="_blank" rel="noopener">NY Courts &mdash; New York City Small Claims Court.</a></li>
+        <li><a href="https://www.nycourts.gov/new-york-city-small-claims-court/starting-case-nyc-small-claims-court" target="_blank" rel="noopener">NY Courts &mdash; Starting a case.</a></li>
+        <li><a href="https://www.nycourts.gov/new-york-city-small-claims-court/appearing-nyc-small-claims-court" target="_blank" rel="noopener">NY Courts &mdash; Appearing in court.</a></li>
+        <li><a href="https://www.nycourts.gov/new-york-city-small-claims-court/nyc-small-claims-court-collecting-judgment" target="_blank" rel="noopener">NY Courts &mdash; Collecting a judgment.</a></li>
+        <li><a href="https://www.nysenate.gov/legislation/laws/GOB/7-108" target="_blank" rel="noopener">NY General Obligations Law &sect;&nbsp;7-108.</a></li>
+        <li><a href="https://www.nypirg.org/sccac" target="_blank" rel="noopener">NYPIRG &mdash; Small Claims Court Action Center.</a></li>
+      </ul>
+      <p class="verified">Court details checked October 7, 2026.</p>
+    </div>
+
+    <div class="disclaimer">
+      <strong>This isn't legal advice.</strong> Tenant Triage NYC is an independent guide to help you understand your options and take action. We are not lawyers, and this is not an official government resource. If you need legal advice for your specific situation, please contact one of the free legal help organizations listed above.
+    </div>
+
+    </article>
+
+  </div>
+
+  <script>
+    window.addEventListener('scroll', function() {
+      const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+      const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      document.getElementById('progress').style.width = (winScroll / height) * 100 + '%';
+    });
+  </script>
+  <script src="../../sidebar.js"></script>
+</body>
+</html>

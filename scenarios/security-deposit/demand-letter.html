@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- In progress. Excluded from the published site in _config.yml until it ships.
+       Plan: claude/plans/SECURITY-DEPOSIT-PLAN.md -->
+  <meta name="robots" content="noindex">
+  <link rel="icon" type="image/png" href="/images/favicon.png">
+  <title>Security deposit demand letter — Tenant Triage NYC</title>
+  <meta name="description" content="A demand letter for NYC tenants whose landlord kept their security deposit or took deductions they disagree with, citing General Obligations Law §7-108.">
+  <link rel="canonical" href="https://tenanttriagenyc.org/scenarios/security-deposit/demand-letter">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../lookup.css">
+  <link rel="stylesheet" href="../../sidebar.css">
+  <link rel="stylesheet" href="../../scenarios.css">
+  <link rel="stylesheet" href="letters.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <div class="progress-bar" id="progress"></div>
+
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a href="../../index.html" class="wordmark">
+        <span class="wordmark-main">Tenant Triage</span>
+        <span class="wordmark-accent">NYC</span>
+      </a>
+      <nav class="site-nav">
+        <a href="../../index.html">All scenarios</a>
+        <a href="../../about.html">About</a>
+        <a href="../../hpd-lookup.html">Building lookup</a>
+        <a href="../../free-help.html">Free help</a>
+        <a href="../../fliers.html" class="nav-cta">Free fliers</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="layout">
+
+    <aside class="toc-sidebar" aria-label="On this page">
+      <span class="toc-sidebar-label">On this page</span>
+      <nav>
+        <ul class="toc-group">
+          <li><a class="toc-section-link" href="#details" data-toc-target="details">Your details.</a></li>
+          <li><a class="toc-section-link" href="#letter" data-toc-target="letter">Your letter.</a></li>
+          <li><a class="toc-section-link" href="#after" data-toc-target="after">After you send it.</a></li>
+        </ul>
+      </nav>
+    </aside>
+
+    <article id="main-content" role="main">
+
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../../index.html">All scenarios</a>
+      <span class="sep">/</span>
+      <a href="index.html">Security deposit</a>
+      <span class="sep">/</span>
+      <span class="current">Demand letter</span>
+    </nav>
+
+    <span class="reading-label">
+      <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+      Letter &middot; Getting your deposit back
+    </span>
+
+    <h1>Ask for your deposit back, in writing.</h1>
+
+    <p class="standfirst">A short letter that cites the law is often all it takes. It&rsquo;s also the first thing a judge will look for if you end up in small claims court. Fill in your details and the letter below fills itself in.</p>
+
+    <div class="read-first">
+      <p><strong>Nothing you type here is saved or sent anywhere.</strong> It disappears when you close or refresh the page, so copy, download, or print your letter before you leave.</p>
+    </div>
+
+    <form class="letter-form" id="details" onsubmit="return false;" aria-label="Your details">
+      <fieldset class="field">
+        <legend class="form-group-label">What happened?</legend>
+        <div class="choice-row">
+          <label class="choice"><input type="radio" name="situation" data-field="situation" value="nothing" checked> It&rsquo;s been more than 14 days and I&rsquo;ve heard nothing</label>
+          <label class="choice"><input type="radio" name="situation" data-field="situation" value="dispute"> They sent deductions I don&rsquo;t agree with</label>
+        </div>
+      </fieldset>
+
+      <span class="form-group-label">You</span>
+      <div class="form-grid">
+        <div class="field span-2">
+          <label for="f-name">Your name</label>
+          <input type="text" id="f-name" data-field="name" autocomplete="name">
+        </div>
+        <div class="field">
+          <label for="f-address">The apartment you moved out of, including unit</label>
+          <input type="text" id="f-address" data-field="address">
+        </div>
+        <div class="field">
+          <label for="f-forwarding">Your new mailing address</label>
+          <input type="text" id="f-forwarding" data-field="forwarding">
+        </div>
+      </div>
+
+      <span class="form-group-label">Your landlord</span>
+      <div class="form-grid">
+        <div class="field">
+          <label for="f-landlord">Landlord or management company</label>
+          <input type="text" id="f-landlord" data-field="landlord">
+        </div>
+        <div class="field">
+          <label for="f-landlord-address">Their mailing address</label>
+          <input type="text" id="f-landlord-address" data-field="landlord_address">
+        </div>
+      </div>
+
+      <span class="form-group-label">Your deposit</span>
+      <div class="form-grid">
+        <div class="field">
+          <label for="f-moveout">Move-out date</label>
+          <input type="date" id="f-moveout" data-field="move_out">
+        </div>
+        <div class="field">
+          <label for="f-amount">Deposit amount</label>
+          <input type="text" id="f-amount" data-field="amount" inputmode="decimal" placeholder="$">
+        </div>
+        <div class="field">
+          <label for="f-paid">Date you paid it <span class="optional">(optional)</span></label>
+          <input type="date" id="f-paid" data-field="paid_date">
+        </div>
+        <div class="field">
+          <label for="f-method">How you paid it <span class="optional">(optional)</span></label>
+          <input type="text" id="f-method" data-field="paid_method" placeholder="e.g. check, bank transfer">
+        </div>
+        <div class="field span-2">
+          <label class="choice"><input type="checkbox" id="f-interest" data-field="interest"> My building has six or more apartments</label>
+          <p class="hint">Check this too if your landlord told you the deposit was in an interest-bearing account. Either way, you&rsquo;re owed the interest it earned.</p>
+        </div>
+      </div>
+
+      <div data-variant="dispute" hidden>
+        <span class="form-group-label">The statement you received</span>
+        <div class="form-grid">
+          <div class="field">
+            <label for="f-statement-date">Date on the statement</label>
+            <input type="date" id="f-statement-date" data-field="statement_date">
+          </div>
+          <div class="field">
+            <label for="f-deducted">Total they deducted</label>
+            <input type="text" id="f-deducted" data-field="deducted" inputmode="decimal" placeholder="$">
+          </div>
+        </div>
+        <p class="window-note" id="late-note" aria-live="polite"></p>
+
+        <span class="form-group-label">Charges you dispute</span>
+        <div class="dispute-rows" id="dispute-rows"></div>
+        <button type="button" class="row-btn add-row" id="add-row">+ Add another charge</button>
+        <p class="dispute-total" id="dispute-total" aria-live="polite"></p>
+      </div>
+    </form>
+
+    <section id="letter">
+      <h2>Your letter</h2>
+      <div class="letter">
+        <div class="letter-toolbar">
+          <span class="template-label">
+            <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            Email or letter
+          </span>
+          <div class="letter-actions">
+            <button type="button" id="letter-copy">
+              <svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              Copy
+            </button>
+            <button type="button" id="letter-download">
+              <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Download .txt
+            </button>
+            <button type="button" id="letter-print">
+              <svg viewBox="0 0 24 24"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 14h12v8H6z"/></svg>
+              Print
+            </button>
+          </div>
+        </div>
+        <div class="letter-body" id="letter-body"></div>
+      </div>
+      <p class="send-note">Send this by email and keep a copy. If you mail it, use certified mail and keep the receipt. Attach copies of your lease, proof you paid the deposit, and any photos. Don&rsquo;t send originals.</p>
+    </section>
+
+    <section class="step" id="after">
+      <h2>After you send it</h2>
+      <p>Give your landlord the 10 days the letter allows. Many landlords pay at this point. If they don&rsquo;t, you can file in small claims court, which is built for people without lawyers.</p>
+      <p>You can also file a free complaint with the NY Attorney General, who offers mediation for security deposit disputes: <a href="tel:8007717755" class="inline-link"><strong>800-771-7755</strong></a>.</p>
+    </section>
+
+    <section class="related" id="related">
+      <h2 style="margin-top: 0;">Related</h2>
+      <div class="related-grid">
+        <a href="index.html#deductions" class="related-link">What your landlord can and can&rsquo;t deduct</a>
+        <a href="index.html#timeline" class="related-link">Work out your deposit timeline</a>
+        <a href="small-claims.html" class="related-link">How small claims court works</a>
+      </div>
+    </section>
+
+    <div class="disclaimer">
+      <strong>This isn't legal advice.</strong> Tenant Triage NYC is an independent guide to help you understand your options and take action. We are not lawyers, and this is not an official government resource. If you need legal advice for your specific situation, please contact one of the free legal help organizations listed on the <a href="index.html#free-help" class="inline-link">security deposit page</a>.
+    </div>
+
+    </article>
+
+  </div>
+
+  <div class="toast" id="toast">Copied to clipboard</div>
+
+  <script src="letters.js"></script>
+  <script>
+    window.addEventListener('scroll', function() {
+      const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+      const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      document.getElementById('progress').style.width = (winScroll / height) * 100 + '%';
+    });
+
+    // Reasons a tenant can pick for each disputed charge, and the sentence used in the letter
+    const REASONS = {
+      wear: { label: 'Normal wear and tear', text: 'This is normal wear and tear.' },
+      prior: { label: 'It was already like this when I moved in', text: 'This was already the condition of the apartment when I moved in.' },
+      previous_tenant: { label: 'Caused by a previous tenant', text: 'This was caused by a previous tenant.' },
+      fixed: { label: 'I fixed it before I left', text: 'I took care of this before I moved out.' },
+      undocumented: { label: 'The statement doesn’t explain or document it', text: 'The statement doesn’t explain or document this charge.' }
+    };
+
+    // ----- Disputed charge rows (in-memory only) -----
+    const rowsEl = document.getElementById('dispute-rows');
+    let rowCount = 0;
+    function addRow() {
+      rowCount++;
+      const id = 'r' + rowCount;
+      const row = document.createElement('div');
+      row.className = 'dispute-row';
+      row.innerHTML =
+        '<div class="field"><label for="' + id + '-item">Charge</label><input type="text" id="' + id + '-item" data-row="item" placeholder="e.g. Repainting"></div>' +
+        '<div class="field"><label for="' + id + '-amt">Amount</label><input type="text" id="' + id + '-amt" data-row="amount" inputmode="decimal" placeholder="$"></div>' +
+        '<div class="field field-reason"><label for="' + id + '-why">Why you dispute it</label><select id="' + id + '-why" data-row="reason">' +
+          Object.keys(REASONS).map(function(k) { return '<option value="' + k + '">' + REASONS[k].label + '</option>'; }).join('') +
+        '</select></div>' +
+        '<button type="button" class="row-btn" aria-label="Remove this charge">Remove</button>';
+      row.querySelector('button').addEventListener('click', function() {
+        row.remove();
+        if (!rowsEl.children.length) addRow();
+        updateLetter();
+      });
+      rowsEl.appendChild(row);
+    }
+    document.getElementById('add-row').addEventListener('click', function() {
+      addRow();
+      rowsEl.lastElementChild.querySelector('input').focus();
+      updateLetter();
+    });
+    addRow();
+
+    function readRows(parseMoney) {
+      return Array.from(rowsEl.children).map(function(row) {
+        return {
+          item: row.querySelector('[data-row="item"]').value.trim(),
+          amount: parseMoney(row.querySelector('[data-row="amount"]').value),
+          reason: row.querySelector('[data-row="reason"]').value
+        };
+      }).filter(function(r) { return r.item || r.amount !== null; });
+    }
+
+    // Preselect the situation when linked from the main page (?situation=dispute)
+    if (new URLSearchParams(location.search).get('situation') === 'dispute') {
+      document.querySelector('input[name="situation"][value="dispute"]').checked = true;
+    }
+
+    initLetter({
+      filename: 'security-deposit-demand.txt',
+      render: function(c) {
+        const d = c.dates;
+        const v = c.v;
+        const today = d.today();
+        const moveOut = d.parse(v.move_out);
+        const deadline = moveOut ? d.add(moveOut, 14) : null;
+        const respondBy = d.fmt(d.add(today, 10));
+        const amount = c.parseMoney(v.amount);
+        const amountStr = c.lit(amount !== null ? c.fmtMoney(amount) : null, 'deposit amount');
+        const paidDate = d.parse(v.paid_date);
+
+        let paidClause = '';
+        if (paidDate && v.paid_method) paidClause = ', which I paid on ' + d.fmt(paidDate) + ' by ' + c.f('paid_method', '');
+        else if (paidDate) paidClause = ', which I paid on ' + d.fmt(paidDate);
+        else if (v.paid_method) paidClause = ', which I paid by ' + c.f('paid_method', '');
+
+        const header = [
+          d.fmt(today),
+          c.f('landlord', 'landlord or management company') + '\n' + c.f('landlord_address', 'their mailing address'),
+          'Re: Security deposit for ' + c.f('address', 'your old address and unit'),
+          'Dear ' + c.f('landlord', 'landlord or management company') + ','
+        ];
+        const signoff = ['Sincerely,\n' + c.f('name', 'your name') + '\n' + c.f('forwarding', 'your new mailing address')];
+
+        // Interest (GOL §7-103): owed on the whole deposit, minus the landlord's 1% yearly fee
+        const interestPara = v.interest
+          ? ['Under New York General Obligations Law §7-103, I’m also owed the interest my deposit earned while you held it, minus the 1% per year the law allows you to keep as an administrative fee.']
+          : [];
+        const plusInterest = v.interest ? ', plus interest,' : '';
+
+        if (v.situation === 'dispute') {
+          const rows = readRows(c.parseMoney);
+          const disputed = rows.reduce(function(sum, r) { return sum + (r.amount || 0); }, 0);
+          const deducted = c.parseMoney(v.deducted);
+          const statementDate = d.parse(v.statement_date);
+          const late = deadline && statementDate && statementDate > deadline;
+          const list = rows.length
+            ? rows.map(function(r) {
+                return '• ' + c.lit(r.item, 'charge') + ' (' + c.lit(r.amount !== null ? c.fmtMoney(r.amount) : null, 'amount') + '): ' + REASONS[r.reason].text;
+              }).join('\n')
+            : '• ' + c.lit(null, 'list the charges you dispute');
+
+          return header.concat([
+            'I moved out of ' + c.f('address', 'your old address and unit') + ' on ' + c.lit(moveOut && d.fmt(moveOut), 'move-out date') + '. I received your itemized statement dated ' + c.lit(statementDate && d.fmt(statementDate), 'date on the statement') + ', which deducts ' + c.lit(deducted !== null ? c.fmtMoney(deducted) : null, 'total deducted') + ' from my security deposit of ' + amountStr + paidClause + '.',
+            'I dispute the following charges:',
+            list,
+            'Under New York General Obligations Law §7-108, a landlord may keep deposit money only for unpaid rent, damage beyond normal wear and tear, utility charges owed to the landlord under the lease, or moving and storing belongings left behind. The law also puts the burden on the landlord to show that any amount kept is reasonable.'
+          ], late ? [
+            'In addition, the law gave you until ' + d.fmt(deadline) + ', 14 days after I moved out, to send the statement and the rest of my deposit. Your statement is dated after that deadline, so under §7-108(1-a)(e) you’ve forfeited the right to keep any part of the deposit.'
+          ].concat(interestPara, [
+            'Please send the full ' + amountStr + plusInterest + ' to ' + c.f('forwarding', 'your new mailing address') + ' by ' + respondBy + '. If we can’t resolve this, I’ll file in Small Claims Court.'
+          ]) : interestPara.concat([
+            'Please send ' + c.lit(disputed > 0 ? c.fmtMoney(disputed) : null, 'total of the disputed charges') + (v.interest ? ', plus the interest on my full deposit,' : '') + ' to ' + c.f('forwarding', 'your new mailing address') + ' by ' + respondBy + '. If we can’t resolve this, I’ll file in Small Claims Court.'
+          ]), signoff);
+        }
+
+        return header.concat([
+          'I moved out of ' + c.f('address', 'your old address and unit') + ' on ' + c.lit(moveOut && d.fmt(moveOut), 'move-out date') + ' and returned the keys. My security deposit was ' + amountStr + paidClause + '.',
+          'Under New York General Obligations Law §7-108(1-a)(e), you had 14 days from my move-out, until ' + c.lit(deadline && d.fmt(deadline), '14 days after move-out') + ', to return my deposit with an itemized statement of any deductions. I haven’t received either. Because the deadline has passed, the law says you’ve forfeited the right to keep any part of the deposit.'
+        ], interestPara, [
+          'Please send the full ' + amountStr + plusInterest + ' to ' + c.f('forwarding', 'your new mailing address') + ' by ' + respondBy + '. If I don’t receive it, I’ll file in Small Claims Court, where the law also allows up to twice the deposit in damages for a willful violation.'
+        ], signoff);
+      },
+      onChange: function(v, h) {
+        const dispute = v.situation === 'dispute';
+        document.querySelectorAll('[data-variant="dispute"]').forEach(function(el) { el.hidden = !dispute; });
+
+        // Statement sent after the 14-day deadline: point to the other letter
+        const note = document.getElementById('late-note');
+        const moveOut = h.dates.parse(v.move_out);
+        const statementDate = h.dates.parse(v.statement_date);
+        const late = dispute && moveOut && statementDate && statementDate > h.dates.add(moveOut, 14);
+        note.textContent = late
+          ? 'This statement is dated after your landlord’s 14-day deadline, so they lost the right to keep any of your deposit. The letter now asks for the full amount.'
+          : '';
+
+        const rows = readRows(h.parseMoney);
+        const total = rows.reduce(function(sum, r) { return sum + (r.amount || 0); }, 0);
+        document.getElementById('dispute-total').textContent = total > 0 ? 'Total you’re asking for: ' + h.fmtMoney(total) : '';
+      }
+    });
+  </script>
+  <script src="../../sidebar.js"></script>
+</body>
+</html>
