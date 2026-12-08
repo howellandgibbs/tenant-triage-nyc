@@ -56,79 +56,46 @@
 
 
     /* OPTION A: frame-breaking flier promo */
-    .page-layout {
-      max-width: 64rem;
-      margin: 0 auto;
-    }
+    /* Fliers: a band at the end of the page, picture beside the words */
     .flier-promo {
-      background: var(--bg);
+      display: flex; align-items: stretch;
       border: 2px solid var(--ink);
-      box-shadow: 6px 6px 0 0 var(--accent);
-      max-width: 22rem;
-      margin: 1.5rem auto 0;
+      margin: 3rem 0 0;
     }
     .flier-promo-thumb {
+      flex: 0 0 11rem;
       background: var(--bg-soft);
-      border-bottom: 2px solid var(--ink);
+      border-right: 2px solid var(--ink);
       padding: 1rem;
       display: flex; align-items: center; justify-content: center;
     }
-    .flier-promo-thumb img {
-      width: 100%; height: auto; display: block;
-      max-height: 11rem;
-      object-fit: contain;
-    }
-    .flier-promo-body {
-      padding: 1rem 1.1rem 1.1rem;
-    }
+    .flier-promo-thumb img { width: 100%; height: auto; display: block; max-height: 9rem; object-fit: contain; }
+    .flier-promo-body { padding: 1.25rem 1.5rem; }
     .flier-promo-label {
       display: block;
-      font-size: 0.65rem; font-weight: 800;
+      font-size: 0.7rem; font-weight: 800;
       letter-spacing: 0.12em; text-transform: uppercase;
       color: var(--accent-deep);
       margin-bottom: 0.4rem;
     }
     .flier-promo-body h3 {
-      font-weight: 800; font-size: 1.0625rem;
+      font-weight: 800; font-size: 1.25rem;
       letter-spacing: -0.015em; line-height: 1.2;
       color: var(--ink);
       margin-bottom: 0.4rem;
     }
-    .flier-promo-body p {
-      font-size: 0.8125rem;
-      line-height: 1.5;
-      color: var(--ink-soft);
-      margin-bottom: 0.85rem;
-    }
+    .flier-promo-body p { font-size: 0.9375rem; line-height: 1.5; color: var(--ink-soft); margin-bottom: 0.85rem; }
     .flier-promo-link {
       display: inline-flex; align-items: center; gap: 0.35rem;
-      font-weight: 700; font-size: 0.875rem;
+      font-weight: 700; font-size: 0.9375rem;
       color: var(--accent-deep);
       text-decoration: none;
       border-bottom: 2px solid var(--accent);
     }
     .flier-promo-link:hover { color: var(--ink); border-bottom-color: var(--ink); }
-
-    @media (min-width: 1080px) {
-      .page-layout {
-        display: grid;
-        grid-template-columns: minmax(0, 1fr) 17rem;
-        gap: 2.5rem;
-        padding: 0 1.5rem;
-        align-items: start;
-      }
-      .page-layout > article {
-        max-width: none;
-        padding-left: 0;
-        padding-right: 0;
-        margin: 0;
-      }
-      .flier-promo {
-        max-width: none;
-        margin: 3rem 0 0;
-        position: sticky;
-        top: 1.5rem;
-      }
+    @media (max-width: 600px) {
+      .flier-promo { flex-direction: column; }
+      .flier-promo-thumb { flex-basis: auto; border-right: 0; border-bottom: 2px solid var(--ink); }
     }
 
     article { max-width: var(--measure); margin: 0 auto; padding: 3rem 1.5rem 6rem; }
@@ -740,16 +707,17 @@
       <p class="search-help">Type a few words about your situation. Suggestions will appear as you type.</p>
     </section>
 
-    <!-- BROWSE BY CATEGORY -->
+    <!-- BROWSE: every page on the site, grouped by what brought you here.
+         The menu groups the same pages by when (before, during, after). -->
     <section class="browse-section">
       <div class="section-header">
-        <h2 class="section-title">Or browse all scenarios</h2>
+        <h2 class="section-title">Or browse everything</h2>
       </div>
 
       <div class="category">
         <div class="category-header">
-          <span class="category-name">Repairs &amp; conditions</span>
-          <p class="category-desc">Things in your apartment that aren't working or aren't safe.</p>
+          <span class="category-name">Something&rsquo;s wrong in my apartment</span>
+          <p class="category-desc">Things that aren't working or aren't safe.</p>
         </div>
         <ul class="scenario-list">
           <li><a href="scenarios/heat-hot-water.html" class="scenario-item linked">My apartment has no heat or hot water</a></li>
@@ -759,38 +727,67 @@
           <li><a href="scenarios/appliances.html" class="scenario-item linked">Appliances or fixtures in my apartment are broken</a></li>
           <li><a href="scenarios/lead-paint.html" class="scenario-item linked">I'm worried about lead paint in my apartment</a></li>
           <li><a href="scenarios/repairs-not-fixing-problem.html" class="scenario-item linked">My landlord made a repair but the problem is back</a></li>
+          <li><a href="walkthrough.html" class="scenario-item linked">I have several problems and want one letter that covers them all</a></li>
         </ul>
       </div>
 
       <div class="category">
         <div class="category-header">
-          <span class="category-name">Eviction &amp; lease issues</span>
-          <p class="category-desc">Problems with your lease, your tenancy, or notices from your landlord.</p>
+          <span class="category-name">My landlord wants me out</span>
+          <p class="category-desc">Notices, pressure, and payback for speaking up.</p>
         </div>
         <ul class="scenario-list">
           <li><a href="scenarios/eviction-notice.html" class="scenario-item linked">I got an eviction notice</a></li>
           <li><a href="scenarios/lease-non-renewal.html" class="scenario-item linked">My landlord won't renew my lease</a></li>
-        </ul>
-      </div>
-
-      <div class="category">
-        <div class="category-header">
-          <span class="category-name">Retaliation &amp; harassment</span>
-          <p class="category-desc">When your landlord is punishing you for asserting your rights.</p>
-        </div>
-        <ul class="scenario-list">
           <li><a href="scenarios/retaliation.html" class="scenario-item linked">My landlord is retaliating against me for complaining</a></li>
         </ul>
       </div>
 
       <div class="category">
         <div class="category-header">
-          <span class="category-name">Moving in &amp; moving out</span>
-          <p class="category-desc">Checking a building before you sign, and getting your deposit back when you leave.</p>
+          <span class="category-name">I&rsquo;m looking for an apartment</span>
+          <p class="category-desc">Check the building and the apartment before you sign.</p>
         </div>
         <ul class="scenario-list">
-          <li><a href="building/" class="scenario-item linked">I'm looking at an apartment</a></li>
+          <li><a href="building/" class="scenario-item linked">I want to see a building's record before I sign</a></li>
+          <li><a href="walkthrough-viewing.html" class="scenario-item linked">I'm going to a viewing and want to know what to check</a></li>
+        </ul>
+      </div>
+
+      <div class="category">
+        <div class="category-header">
+          <span class="category-name">I&rsquo;m moving in or moving out</span>
+          <p class="category-desc">Keep a record of the apartment, and get your deposit back.</p>
+        </div>
+        <ul class="scenario-list">
+          <li><a href="walkthrough-move-in.html" class="scenario-item linked">I just moved in and want a record of what was already broken</a></li>
+          <li><a href="walkthrough-move-out.html" class="scenario-item linked">I'm moving out and want a record of how I left the apartment</a></li>
+          <li><a href="scenarios/security-deposit/inspection-letter.html" class="scenario-item linked">I want my landlord to inspect before I move out</a></li>
           <li><a href="scenarios/security-deposit/" class="scenario-item linked">I want my security deposit back</a></li>
+          <li><a href="scenarios/security-deposit/demand-letter.html" class="scenario-item linked">My landlord kept my deposit and I want to ask for it in writing</a></li>
+          <li><a href="scenarios/security-deposit/small-claims.html" class="scenario-item linked">I'm ready to take my landlord to small claims court</a></li>
+        </ul>
+      </div>
+
+      <div class="category">
+        <div class="category-header">
+          <span class="category-name">I want to know more about my building</span>
+          <p class="category-desc">Public records on the building you live in and who owns it.</p>
+        </div>
+        <ul class="scenario-list">
+          <li><a href="building/" class="scenario-item linked">I want to see my building's violations, complaints, and owner</a></li>
+        </ul>
+      </div>
+
+      <div class="category">
+        <div class="category-header">
+          <span class="category-name">I want help, or I want to help my neighbors</span>
+          <p class="category-desc">People to call, and things to print.</p>
+        </div>
+        <ul class="scenario-list">
+          <li><a href="free-help.html" class="scenario-item linked">I want to talk to a person for free</a></li>
+          <li><a href="fliers.html" class="scenario-item linked">I want fliers to post in my building</a></li>
+          <li><a href="about.html" class="scenario-item linked">I want to know who makes this site</a></li>
         </ul>
       </div>
 
@@ -807,14 +804,14 @@
       -->
     </section>
 
-    <!-- WALK-THROUGH CHECKLIST -->
+    <!-- BUILDING LOOKUP -->
     <aside class="walkthrough">
-      <span class="walkthrough-label">Not sure where to start?</span>
-      <h2>Walk through your apartment with us.</h2>
-      <p>If you have multiple problems, or you're not sure how to describe what's wrong, our room-by-room walk-through helps you build a complete list of issues to give your landlord and the city in one go.</p>
-      <p>You'll get a checklist organized room by room. Mark what's broken, and we'll generate a written letter you can send to your landlord that covers everything &mdash; so you only have to make your case once.</p>
-      <a href="walkthrough.html" class="walkthrough-cta">
-        Start the walk-through
+      <span class="walkthrough-label">Renting, or about to?</span>
+      <h2>Look up any building in the city.</h2>
+      <p>Type an address, or paste a StreetEasy or Zillow link. You'll see the building's open violations, what other tenants have reported, the landlord's record in court, and who owns it.</p>
+      <p>It works for the building you live in and for one you're thinking about.</p>
+      <a href="building/" class="walkthrough-cta">
+        Look up a building
       </a>
     </aside>
 
@@ -825,19 +822,19 @@
       <p>You can also <a href="https://github.com/howellandgibbs/tenant-triage-nyc/issues/new?template=suggest-scenario.yml" target="_blank" rel="noopener">tell us what's missing</a> and we'll prioritize building it.</p>
     </div>
 
-  </article>
+    <aside class="flier-promo">
+      <a href="fliers.html" class="flier-promo-thumb">
+        <img src="images/getillustrations-JmRmiQPHMGM-unsplash.png" alt="Hand-drawn cat lounging in a cardboard box">
+      </a>
+      <div class="flier-promo-body">
+        <span class="flier-promo-label">Print &amp; post</span>
+        <h3>Free fliers for your building.</h3>
+        <p>Visual or detailed. Pick what fits the spot, and help your neighbors find this site.</p>
+        <a href="fliers.html" class="flier-promo-link">See both fliers &rarr;</a>
+      </div>
+    </aside>
 
-  <aside class="flier-promo">
-    <a href="fliers.html" class="flier-promo-thumb">
-      <img src="images/getillustrations-JmRmiQPHMGM-unsplash.png" alt="Hand-drawn cat lounging in a cardboard box">
-    </a>
-    <div class="flier-promo-body">
-      <span class="flier-promo-label">Print &amp; post</span>
-      <h3>Free fliers for your building.</h3>
-      <p>Visual or detailed &mdash; pick what fits the spot. Help your neighbors find this site.</p>
-      <a href="fliers.html" class="flier-promo-link">See both fliers &rarr;</a>
-    </div>
-  </aside>
+  </article>
 
   </div>
 
@@ -923,6 +920,37 @@
         url: 'scenarios/security-deposit/',
         ready: true,
         keywords: ['deposit', 'security deposit', 'security', 'moving out', 'move out', 'moved out', 'back', 'return', 'returned', 'refund', 'deductions', 'deducted', 'kept', 'itemized', '14 days', 'small claims', '7-108', 'wear and tear']
+      }
+      ,
+      repairsWalk: {
+        name: 'I have several problems and want one letter',
+        url: 'walkthrough.html',
+        ready: true,
+        keywords: ['walkthrough', 'walk through', 'walk-through', 'checklist', 'room by room', 'inspection', 'everything', 'multiple', 'several', 'many problems', 'list', 'letter', 'repair request']
+      },
+      viewingWalk: {
+        name: "I'm going to a viewing",
+        url: 'walkthrough-viewing.html',
+        ready: true,
+        keywords: ['viewing', 'view', 'showing', 'open house', 'tour', 'see an apartment', 'before signing', 'before i sign', 'what to check', 'what to look for', 'checklist', 'walkthrough']
+      },
+      moveInWalk: {
+        name: 'I just moved in',
+        url: 'walkthrough-move-in.html',
+        ready: true,
+        keywords: ['moved in', 'move in', 'moving in', 'move-in', 'new apartment', 'first day', 'condition', 'already broken', 'pre-existing', 'record', 'photos', 'checklist', 'walkthrough']
+      },
+      moveOutWalk: {
+        name: "I'm moving out",
+        url: 'walkthrough-move-out.html',
+        ready: true,
+        keywords: ['moving out', 'move out', 'move-out', 'leaving', 'last day', 'keys', 'condition', 'inspection', 'walkthrough', 'checklist', 'wear and tear', 'photos']
+      },
+      freeHelp: {
+        name: 'I want to talk to a person for free',
+        url: 'free-help.html',
+        ready: true,
+        keywords: ['help', 'free help', 'lawyer', 'legal aid', 'attorney', 'hotline', 'call', 'phone', 'talk', 'person', 'advice', 'met council', 'organizer', 'tenant association']
       }
       /* Organizing: hidden until the page ships.
       organizing: {
@@ -1038,7 +1066,19 @@
       { text: 'I want my security deposit back', scenario: 'deposit' },
       { text: 'My landlord kept my deposit', scenario: 'deposit' },
       { text: 'I moved out and haven\'t gotten my deposit', scenario: 'deposit' },
-      { text: 'I disagree with the deductions from my deposit', scenario: 'deposit' }
+      { text: 'I disagree with the deductions from my deposit', scenario: 'deposit' },
+
+      // Walkthroughs and free help
+      { text: 'I have a lot of problems at once', scenario: 'repairsWalk' },
+      { text: 'Room-by-room checklist for my apartment', scenario: 'repairsWalk' },
+      { text: 'What to check at an apartment viewing', scenario: 'viewingWalk' },
+      { text: 'I\'m going to see an apartment', scenario: 'viewingWalk' },
+      { text: 'I just moved in', scenario: 'moveInWalk' },
+      { text: 'Record what was broken when I moved in', scenario: 'moveInWalk' },
+      { text: 'I\'m moving out', scenario: 'moveOutWalk' },
+      { text: 'Move-out walkthrough with my landlord', scenario: 'moveOutWalk' },
+      { text: 'I want to talk to a person', scenario: 'freeHelp' },
+      { text: 'Free legal help', scenario: 'freeHelp' }
 
       /* Organizing: hidden until the page ships.
       { text: 'My neighbors have the same problem', scenario: 'organizing' },
