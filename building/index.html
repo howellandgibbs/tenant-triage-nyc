@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- In progress. Excluded from the published site in _config.yml until it ships.
+       Plan: claude/plans/BUILDING-REPORT-PLAN.md -->
+  <meta name="robots" content="noindex">
+  <link rel="icon" type="image/png" href="/images/favicon.png">
+  <title>Check a building before you sign — Tenant Triage NYC</title>
+  <meta name="description" content="Paste a StreetEasy or Zillow link, or type an address, and see a NYC building's repair violations, complaints, court cases, evictions, and owner before you sign a lease.">
+  <link rel="canonical" href="https://tenanttriagenyc.org/building/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../lookup.css">
+  <link rel="stylesheet" href="../sidebar.css">
+  <link rel="stylesheet" href="../scenarios.css">
+  <style>
+    .report-search {
+      background: var(--accent-soft);
+      padding: 1.5rem 1.75rem;
+      margin: 1.5rem 0 2.5rem;
+    }
+    .report-search label {
+      display: block;
+      font-weight: 800;
+      font-size: 0.9375rem;
+      margin-bottom: 0.5rem;
+    }
+    .search-row { display: flex; gap: 0.5rem; position: relative; }
+    .search-row input {
+      flex: 1;
+      min-width: 0;
+      font: inherit;
+      font-size: 1rem;
+      padding: 0.7rem 0.85rem;
+      border: 2px solid var(--ink);
+      background: var(--bg);
+      color: var(--ink);
+    }
+    .search-row button {
+      font: inherit; font-weight: 800; font-size: 0.9375rem;
+      padding: 0 1.1rem;
+      border: 2px solid var(--ink);
+      background: var(--ink); color: var(--bg);
+      cursor: pointer;
+    }
+    .search-row input:focus-visible,
+    .search-row button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+    .report-suggestions {
+      position: absolute; top: 100%; left: 0; right: 0;
+      list-style: none; margin: 0; padding: 0;
+      background: var(--bg);
+      border: 2px solid var(--ink); border-top: 0;
+      z-index: 20;
+    }
+    .report-option { padding: 0.65rem 0.85rem; cursor: pointer; border-top: 1px solid var(--rule); }
+    .report-option[aria-selected="true"], .report-option:hover { background: var(--accent-soft); }
+    .report-option-label { display: block; font-weight: 700; font-size: 0.9375rem; }
+    .report-option-sub { display: block; font-size: 0.8125rem; color: var(--ink-faded); }
+    .report-status { font-size: 0.875rem; margin-top: 0.6rem; min-height: 1.2em; }
+    .search-hint { font-size: 0.8125rem; color: var(--ink-soft); margin-top: 0.4rem; }
+
+    .empty-art { width: 11rem; height: auto; display: block; margin: 0 0 1.5rem; }
+
+    /* Report header */
+    .report-header {
+      background: var(--accent-soft);
+      border-left: 4px solid var(--accent);
+      padding: 1.5rem 1.75rem;
+      margin-bottom: 2rem;
+    }
+    .report-eyebrow {
+      font-size: 0.7rem; font-weight: 800;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--accent-deep);
+      display: block; margin-bottom: 0.4rem;
+    }
+    .report-header h1 { font-size: 2.25rem; margin-bottom: 0.25rem; }
+    .report-meta { font-size: 0.875rem; color: var(--ink-soft); }
+    .report-meta a { color: var(--accent-deep); }
+
+    .report-section { margin: 0 0 2.75rem; }
+    .report-section > h2 { margin-top: 0; }
+    .section-loading { color: var(--ink-faded); font-size: 0.9375rem; }
+    .section-error {
+      border: 1px dashed var(--rule-strong);
+      padding: 1rem 1.25rem;
+      font-size: 0.9375rem;
+    }
+    .retry-btn {
+      margin-top: 0.6rem;
+      font: inherit; font-size: 0.8125rem; font-weight: 700;
+      padding: 0.4rem 0.8rem;
+      border: 1px solid var(--ink); background: var(--bg); color: var(--ink);
+      cursor: pointer;
+    }
+    .stat-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+      gap: 0.75rem;
+      margin: 0.75rem 0 1rem;
+    }
+    .stat { border-top: 2px solid var(--ink); padding-top: 0.5rem; }
+    .stat-value { display: block; font-size: 1.75rem; font-weight: 800; line-height: 1.1; }
+    .stat-label { display: block; font-size: 0.8125rem; color: var(--ink-soft); }
+    .report-section p { font-size: 0.9375rem; margin-bottom: 0.75rem; }
+    .report-sub { font-size: 1rem; font-weight: 800; margin: 1.25rem 0 0.5rem; }
+    .report-list { padding-left: 1.25rem; font-size: 0.9375rem; margin-bottom: 1rem; }
+    .report-list li { margin-bottom: 0.4rem; }
+    .report-note { color: var(--ink-faded); font-size: 0.875rem !important; }
+    .year-list { list-style: none; padding: 0; margin: 0.5rem 0 1rem; max-width: 20rem; }
+    .year-list li {
+      display: flex; justify-content: space-between;
+      padding: 0.35rem 0; border-bottom: 1px solid var(--rule);
+      font-size: 0.9375rem;
+    }
+    .year-list .yr { font-weight: 700; }
+    .owner-list { display: grid; grid-template-columns: max-content 1fr; gap: 0.4rem 1rem; margin-bottom: 0.75rem; font-size: 0.9375rem; }
+    .owner-list dt { font-weight: 700; }
+    .owner-list dd { margin: 0; }
+    .report-section .callout { margin: 1rem 0; }
+
+    .checklist {
+      border: 2px solid var(--ink);
+      padding: 1.5rem 1.75rem;
+      margin: 1rem 0 2rem;
+    }
+    .checklist ol { list-style: none; padding: 0; margin: 0; }
+    .checklist li {
+      position: relative;
+      padding: 0.45rem 0 0.45rem 2.25rem;
+      font-size: 0.9375rem;
+      border-bottom: 1px solid var(--rule);
+    }
+    .checklist li:last-child { border-bottom: 0; }
+    .checklist li::before {
+      content: ""; position: absolute; left: 0; top: 0.6rem;
+      width: 1rem; height: 1rem; border: 2px solid var(--ink);
+    }
+
+    @media (max-width: 720px) {
+      article { padding: 2rem 1.25rem 4rem; }
+      h1 { font-size: 2.25rem; }
+      .report-search { padding: 1.25rem; }
+      .search-row { flex-direction: column; }
+      .search-row button { padding: 0.7rem; }
+      .report-header h1 { font-size: 1.75rem; }
+      .owner-list { grid-template-columns: 1fr; }
+    }
+
+    @media print {
+      .report-search, .retry-btn, .empty-art { display: none !important; }
+      .report-header { background: none; border-left: 2px solid #000; padding: 0.5rem 0 0.5rem 1rem; margin-bottom: 1rem; }
+      .report-header h1 { font-size: 1.6rem; }
+      .report-meta a { display: none; }
+      /* Sections flow across pages (keeping each whole wasted half a page at
+         a time); only the small blocks inside them stay in one piece. */
+      .report-section { margin-bottom: 1.1rem; }
+      .report-section > h2 { break-after: avoid; margin-bottom: 0.3rem; }
+      .stat-row, .year-list, .owner-list, .report-section .callout, .report-list li { break-inside: avoid; }
+      .stat-row { margin: 0.4rem 0 0.5rem; }
+      .stat-value { font-size: 1.3rem; }
+      .report-section p { margin-bottom: 0.4rem; }
+      .report-note { color: #333; }
+      .year-list { columns: 2; column-gap: 2rem; max-width: none; margin: 0.25rem 0 0.5rem; }
+      .year-list li { padding: 0.15rem 0; break-inside: avoid; }
+      .checklist { break-inside: avoid; border-width: 1px; padding: 0.5rem 1rem; margin: 0.5rem 0 1rem; }
+      .checklist li { padding-top: 0.3rem; padding-bottom: 0.3rem; }
+      .checklist li::before { top: 0.4rem; }
+    }
+  </style>
+  <link rel="stylesheet" href="../print.css" media="print">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <div class="progress-bar" id="progress"></div>
+
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a href="../index.html" class="wordmark">
+        <span class="wordmark-main">Tenant Triage</span>
+        <span class="wordmark-accent">NYC</span>
+      </a>
+      <nav class="site-nav">
+        <a href="../index.html">All scenarios</a>
+        <a href="../about.html">About</a>
+        <a href="../hpd-lookup.html">Building lookup</a>
+        <a href="../free-help.html">Free help</a>
+        <a href="../fliers.html" class="nav-cta">Free fliers</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="layout">
+
+    <aside class="toc-sidebar" aria-label="On this page">
+      <span class="toc-sidebar-label">On this page</span>
+      <nav>
+        <ul class="toc-group">
+          <li><a class="toc-section-link" href="#lookup" data-toc-target="lookup">Look up a building.</a></li>
+          <li><a class="toc-section-link" href="#repairs" data-toc-target="repairs">Repairs and conditions.</a></li>
+          <li><a class="toc-section-link" href="#complaints" data-toc-target="complaints">What tenants report.</a></li>
+          <li><a class="toc-section-link" href="#court" data-toc-target="court">The landlord in court.</a></li>
+          <li><a class="toc-section-link" href="#evictions" data-toc-target="evictions">Evictions.</a></li>
+          <li><a class="toc-section-link" href="#safety" data-toc-target="safety">Building and safety.</a></li>
+          <li><a class="toc-section-link" href="#owner" data-toc-target="owner">Who owns it.</a></li>
+          <li><a class="toc-section-link" href="#stabilized" data-toc-target="stabilized">Rent stabilization.</a></li>
+          <li><a class="toc-section-link" href="#before-you-sign" data-toc-target="before-you-sign">Before you sign.</a></li>
+        </ul>
+      </nav>
+    </aside>
+
+    <article id="main-content" role="main">
+
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../index.html">All scenarios</a>
+      <span class="sep">/</span>
+      <span class="category">Moving in &amp; moving out</span>
+      <span class="sep">/</span>
+      <span class="current">Building report</span>
+    </nav>
+
+    <!-- EMPTY STATE (before a lookup) -->
+    <div id="empty-state">
+      <span class="reading-label">
+        <svg viewBox="0 0 24 24"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 9h1M14 9h1M9 13h1M14 13h1M9 17h1M14 17h1"/></svg>
+        Before you sign
+      </span>
+      <h1>I&rsquo;m about to sign a lease.</h1>
+      <p class="standfirst">Your landlord can check your credit and rental history. You can check theirs. Paste a StreetEasy or Zillow link, or type the address, and see what the city has on record for the building.</p>
+    </div>
+
+    <!-- SEARCH -->
+    <form class="report-search" id="report-search" role="search" autocomplete="off">
+      <span id="lookup"></span>
+      <label for="report-input">Building address or listing link</label>
+      <div class="search-row">
+        <input type="text" id="report-input" placeholder="123 Main Street, Brooklyn, or paste a StreetEasy or Zillow link"
+               role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="report-suggestions" spellcheck="false">
+        <button type="submit">Look up</button>
+        <ul class="report-suggestions" id="report-suggestions" role="listbox" aria-label="Matching buildings" hidden></ul>
+      </div>
+      <p class="report-status" id="report-status" aria-live="polite"></p>
+      <p class="search-hint">Links aren&rsquo;t saved or shared. We only read the address out of them.</p>
+    </form>
+
+    <!-- REPORT -->
+    <div id="report" hidden>
+      <header class="report-header">
+        <span class="report-eyebrow">Checked <span id="report-checked"></span> &middot; Live data from NYC Open Data</span>
+        <h1 id="report-address">This building</h1>
+        <p class="report-meta"><span id="report-place"></span> &middot; Building ID (BBL) <span id="report-bbl"></span> &middot; <a href="./">Wrong building?</a></p>
+      </header>
+
+      <div class="read-first">
+        <p>This report shows public records about the building and its owner. It isn&rsquo;t a rating. Zero on any line can mean a well-run building, or a building where nobody reports problems. Use it to decide what to ask before you sign.</p>
+      </div>
+
+      <section class="report-section" id="repairs" aria-labelledby="h-repairs">
+        <h2 id="h-repairs">Repairs and conditions</h2>
+        <div class="section-body"></div>
+      </section>
+
+      <section class="report-section" id="complaints" aria-labelledby="h-complaints">
+        <h2 id="h-complaints">What other tenants have reported</h2>
+        <div class="section-body"></div>
+      </section>
+
+      <section class="report-section" id="court" aria-labelledby="h-court">
+        <h2 id="h-court">The landlord in court</h2>
+        <div class="section-body"></div>
+      </section>
+
+      <section class="report-section" id="evictions" aria-labelledby="h-evictions">
+        <h2 id="h-evictions">Evictions</h2>
+        <div class="section-body"></div>
+      </section>
+
+      <section class="report-section" id="safety" aria-labelledby="h-safety">
+        <h2 id="h-safety">Building and safety</h2>
+        <div class="section-body"></div>
+      </section>
+
+      <section class="report-section" id="owner" aria-labelledby="h-owner">
+        <h2 id="h-owner">Who owns it</h2>
+        <div class="section-body"></div>
+      </section>
+
+      <section class="report-section" id="stabilized" aria-labelledby="h-stabilized">
+        <h2 id="h-stabilized">Is it rent-stabilized?</h2>
+        <div class="section-body"></div>
+      </section>
+    </div>
+
+    <!-- BEFORE YOU SIGN (shown with or without a lookup) -->
+    <section class="report-section" id="before-you-sign" aria-labelledby="h-sign">
+      <h2 id="h-sign">Before you sign</h2>
+      <span class="draft-flag">Pending Met Council review</span>
+      <div class="checklist">
+        <ol>
+          <li>Ask for the building&rsquo;s Certificate of Occupancy, so you know the apartment is legal to rent.</li>
+          <li>Ask whether the apartment is rent-stabilized, and for the last registered rent.</li>
+          <li>Ask who to call for repairs, and how fast they usually respond.</li>
+          <li>Walk through every room before you move in and photograph what you find. <a href="../walkthrough.html" class="inline-link">Use our room-by-room walkthrough.</a></li>
+          <li>Read the whole lease, and ask about anything you don&rsquo;t understand before you sign.</li>
+          <li>Check that the security deposit is no more than one month&rsquo;s rent. That&rsquo;s the legal limit.</li>
+          <li>If the landlord hired the broker, you can&rsquo;t be made to pay the broker&rsquo;s fee. That includes the agent who posted the listing. <a href="https://www.nyc.gov/site/dca/about/FAQ-Broker-Fees.page" class="inline-link" target="_blank" rel="noopener">See the city&rsquo;s broker fee rules.</a></li>
+          <li>Get every promise in writing, including repairs the landlord says they&rsquo;ll make before you move in.</li>
+        </ol>
+      </div>
+    </section>
+
+    <div class="sources" id="sources">
+      <h3>Sources</h3>
+      <ul>
+        <li>NYC Department of Housing Preservation &amp; Development: violations, complaints, litigation, vacate orders, and registrations, via <a href="https://opendata.cityofnewyork.us/" target="_blank" rel="noopener">NYC Open Data</a>.</li>
+        <li>NYC Department of Investigation: evictions carried out by city marshals since 2017.</li>
+        <li>NYC Department of Buildings: DOB and ECB violations.</li>
+        <li>NYC Department of City Planning: PLUTO (apartment count, year built) and GeoSearch (address matching).</li>
+      </ul>
+      <p class="verified">Records are fetched live when you load this page. Nothing about you or your search is saved.</p>
+    </div>
+
+    <div class="disclaimer">
+      <strong>This isn't legal advice.</strong> Tenant Triage NYC is an independent guide to help you understand your options and take action. We are not lawyers, and this is not an official government resource. City records can be incomplete or out of date.
+    </div>
+
+    </article>
+
+  </div>
+
+  <script>
+    window.addEventListener('scroll', function() {
+      const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+      const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      document.getElementById('progress').style.width = (winScroll / height) * 100 + '%';
+    });
+  </script>
+  <script type="module">
+    import { initSearch, initReport } from './report.js';
+    initSearch();
+    const params = new URLSearchParams(location.search);
+    const bbl = (params.get('bbl') || '').trim();
+    const bin = (params.get('bin') || '').trim();
+    if (/^\d{10}$/.test(bbl)) initReport(bbl, /^\d{7}$/.test(bin) ? bin : null);
+  </script>
+  <script src="../sidebar.js"></script>
+</body>
+</html>
