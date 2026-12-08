@@ -69,6 +69,7 @@
     }
   </style>
   <link rel="stylesheet" href="../print.css" media="print">
+  <link rel="stylesheet" href="../nav.css">
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -81,12 +82,34 @@
         <span class="wordmark-main">Tenant Triage</span>
         <span class="wordmark-accent">NYC</span>
       </a>
-      <nav class="site-nav">
-        <a href="../index.html">All scenarios</a>
-        <a href="../about.html">About</a>
-        <a href="../hpd-lookup.html">Building lookup</a>
-        <a href="../free-help.html">Free help</a>
-        <a href="../fliers.html" class="nav-cta">Free fliers</a>
+      <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav" hidden><span class="nav-toggle-icon" aria-hidden="true"></span>Menu</button>
+      <nav class="site-nav" id="site-nav" aria-label="Main">
+        <button type="button" class="nav-close">Close</button>
+        <ul class="nav-list">
+          <li class="nav-group">
+            <button type="button" class="nav-group-btn" aria-expanded="false" aria-controls="nav-sub-1">Before you rent</button>
+            <ul class="nav-sub" id="nav-sub-1">
+              <li><a href="../building/">Look up a building</a></li>
+              <li><a href="../walkthrough.html">Room-by-room walkthrough</a></li>
+            </ul>
+          </li>
+          <li class="nav-group">
+            <button type="button" class="nav-group-btn" aria-expanded="false" aria-controls="nav-sub-2">During your tenancy</button>
+            <ul class="nav-sub" id="nav-sub-2">
+              <li><a href="../index.html">All scenarios</a></li>
+              <li><a href="../free-help.html">Free help</a></li>
+            </ul>
+          </li>
+          <li class="nav-group">
+            <button type="button" class="nav-group-btn" aria-expanded="false" aria-controls="nav-sub-3">When your lease ends</button>
+            <ul class="nav-sub" id="nav-sub-3">
+              <li><a href="../scenarios/lease-non-renewal.html">Lease non-renewal</a></li>
+              <li><a href="../scenarios/security-deposit/">Security deposit</a></li>
+            </ul>
+          </li>
+          <li><a href="../about.html" class="nav-link">About</a></li>
+          <li class="nav-cta-item"><a href="../fliers.html" class="nav-cta">Free fliers</a></li>
+        </ul>
       </nav>
     </div>
   </header>
@@ -871,5 +894,6 @@
     }
   </script>
   <!-- End Cloudflare Web Analytics -->
+  <script src="../nav.js"></script>
 </body>
 </html>
