@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- In progress. Excluded from the published site in _config.yml until it ships.
+       Plan: claude/plans/ORGANIZING-PLAN.md -->
+  <meta name="robots" content="noindex">
+  <link rel="icon" type="image/png" href="/images/favicon.png">
+  <title>Organizing your building — Tenant Triage NYC</title>
+  <meta name="description" content="How NYC tenants can find neighbors with the same problem, hold a first meeting, and act together, including the legal protections for tenant organizing.">
+  <link rel="canonical" href="https://tenanttriagenyc.org/organizing/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../lookup.css">
+  <link rel="stylesheet" href="../sidebar.css">
+  <link rel="stylesheet" href="../scenarios.css">
+  <style>
+    .step ol, .step ul { margin-bottom: 1.25rem; padding-left: 1.75rem; }
+    .callout p { text-wrap: pretty; }
+    .callout { margin: 1.25rem 0; }
+    .callout .source { font-size: 0.8125rem; color: var(--ink-faded); margin-top: 0.5rem; }
+
+    .moves { list-style: none; padding: 0; counter-reset: move; margin: 1.5rem 0 2rem; }
+    .moves li {
+      counter-increment: move;
+      position: relative;
+      padding: 0 0 1.5rem 3.25rem;
+    }
+    .moves li::before {
+      content: counter(move);
+      position: absolute; left: 0; top: 0;
+      width: 2.25rem; height: 2.25rem;
+      display: flex; align-items: center; justify-content: center;
+      background: var(--ink); color: var(--bg);
+      font-weight: 800;
+    }
+    .moves h3 { font-size: 1.125rem; font-weight: 800; margin-bottom: 0.35rem; }
+    .moves p { font-size: 0.9375rem; }
+
+    .quiet-list { padding-left: 1.25rem; font-size: 0.9375rem; }
+    .quiet-list li { margin-bottom: 0.6rem; }
+
+    /* Download cards: the flier family (to be built) */
+    .download-grid { display: grid; gap: 1rem; margin: 1.25rem 0 2rem; }
+    .download-card {
+      border: 1px dashed var(--rule-strong);
+      background: var(--bg-soft);
+      padding: 1.25rem 1.5rem;
+    }
+    .download-card h3 { font-size: 1.0625rem; font-weight: 800; margin-bottom: 0.3rem; }
+    .download-card p { font-size: 0.9375rem; margin-bottom: 0.6rem; }
+    .download-card .soon {
+      font-size: 0.65rem; font-weight: 800;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      color: var(--ink-faded);
+    }
+    .scale {
+      display: flex; gap: 0.25rem; align-items: center;
+      font-size: 0.75rem; color: var(--ink-faded);
+      margin-bottom: 0.6rem;
+    }
+    .scale span {
+      padding: 0.1rem 0.5rem;
+      border: 1px solid var(--rule-strong);
+      background: var(--bg);
+    }
+    .scale span.on {
+      background: var(--ink); color: var(--bg); border-color: var(--ink);
+      font-weight: 700;
+    }
+
+    @media (max-width: 720px) {
+      article { padding: 2rem 1.25rem 4rem; }
+      h1 { font-size: 2.25rem; }
+    }
+  </style>
+  <link rel="stylesheet" href="../print.css" media="print">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <div class="progress-bar" id="progress"></div>
+
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a href="../index.html" class="wordmark">
+        <span class="wordmark-main">Tenant Triage</span>
+        <span class="wordmark-accent">NYC</span>
+      </a>
+      <nav class="site-nav">
+        <a href="../index.html">All scenarios</a>
+        <a href="../about.html">About</a>
+        <a href="../hpd-lookup.html">Building lookup</a>
+        <a href="../free-help.html">Free help</a>
+        <a href="../fliers.html" class="nav-cta">Free fliers</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="layout">
+
+    <aside class="toc-sidebar" aria-label="On this page">
+      <span class="toc-sidebar-label">On this page</span>
+      <nav>
+        <ul class="toc-group">
+          <li><a class="toc-section-link" href="#why" data-toc-target="why">Why it works.</a></li>
+          <li><a class="toc-section-link" href="#law" data-toc-target="law">What the law protects.</a></li>
+          <li><a class="toc-section-link" href="#start" data-toc-target="start">How to start.</a></li>
+          <li><a class="toc-section-link" href="#quiet" data-toc-target="quiet">Keeping it quiet.</a></li>
+          <li><a class="toc-section-link" href="#downloads" data-toc-target="downloads">The downloads.</a></li>
+          <li><a class="toc-section-link" href="#more" data-toc-target="more">When you&rsquo;re ready for more.</a></li>
+        </ul>
+      </nav>
+    </aside>
+
+    <article id="main-content" role="main">
+
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../index.html">All scenarios</a>
+      <span class="sep">/</span>
+      <span class="category">Your building</span>
+      <span class="sep">/</span>
+      <span class="current">Organizing your building</span>
+    </nav>
+
+    <span class="reading-label">
+      <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+      Organizing your building
+    </span>
+
+    <h1>You&rsquo;re probably not the only one.</h1>
+
+    <p class="standfirst">If your landlord isn&rsquo;t fixing things for you, they&rsquo;re probably not fixing them for your neighbors either. Here&rsquo;s how to find each other, meet, and act together, quietly if you need to.</p>
+
+    <div class="meta">
+      <span class="meta-item">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        <span><strong>10 min</strong> read</span>
+      </span>
+      <span class="meta-item print-hide">
+        <svg viewBox="0 0 24 24"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 14h12v8H6z"/></svg>
+        <a href="#" onclick="window.print(); return false;">Print this page</a>
+      </span>
+    </div>
+
+    <!-- WHY IT WORKS -->
+    <section class="step" id="why">
+      <h2>Why it works</h2>
+      <p>One complaint is a tenant&rsquo;s problem. Twelve complaints about the same thing are a building&rsquo;s problem, and landlords and management companies treat them differently.</p>
+      <p>A letter signed by several households is harder to ignore than a letter from one. A group of tenants can bring a single HP action in Housing Court to get repairs ordered for the whole building, instead of each household filing alone. And when the same problem shows up in many apartments, it&rsquo;s easier to show that it comes from the building, not from how one tenant lives.</p>
+      <p>You don&rsquo;t need a formal tenant association to start. You need a few neighbors who agree on one thing to ask for.</p>
+    </section>
+
+    <!-- WHAT THE LAW PROTECTS -->
+    <section class="step" id="law">
+      <h2>What the law protects</h2>
+      <span class="draft-flag">Pending Met Council review</span>
+
+      <aside class="callout callout-protect">
+        <span class="callout-label">Your right to organize</span>
+        <h3>You can form or join a tenant group, and your landlord can&rsquo;t punish you for it.</h3>
+        <p>Your landlord can&rsquo;t harass you, penalize you, or take away any of your rights because you started, joined, or took part in a tenant group.</p>
+        <p class="source"><a href="https://www.nysenate.gov/legislation/laws/RPP/230" class="inline-link" target="_blank" rel="noopener">NY Real Property Law &sect;&nbsp;230</a></p>
+      </aside>
+
+      <aside class="callout callout-protect">
+        <span class="callout-label">Your right to meet</span>
+        <h3>You can meet in your building&rsquo;s common areas.</h3>
+        <p>A tenant group can meet in a community room or other common area without paying a fee, as long as the meeting is peaceful, at a reasonable hour, and doesn&rsquo;t block anyone from getting in or out.</p>
+        <p class="source"><a href="https://www.nysenate.gov/legislation/laws/RPP/230" class="inline-link" target="_blank" rel="noopener">NY Real Property Law &sect;&nbsp;230</a></p>
+      </aside>
+
+      <aside class="callout callout-protect">
+        <span class="callout-label">Protection from retaliation</span>
+        <h3>Your landlord can&rsquo;t retaliate because you complained or organized.</h3>
+        <p>Taking part in a tenant group is protected, the same as complaining about conditions. Retaliation includes trying to evict you, refusing to renew your lease, offering a renewal with an unreasonable rent increase, or otherwise changing the terms of your tenancy.</p>
+        <p>If your landlord does any of these within one year of a good-faith complaint, the law presumes it&rsquo;s retaliation, and the landlord has to prove otherwise. A signed group letter to the landlord about repairs is one of those complaints.</p>
+        <p class="source"><a href="https://www.nysenate.gov/legislation/laws/RPP/223-B" class="inline-link" target="_blank" rel="noopener">NY Real Property Law &sect;&nbsp;223-b</a> &middot; <a href="../scenarios/retaliation.html" class="inline-link">Read the retaliation guide</a></p>
+      </aside>
+    </section>
+
+    <!-- HOW TO START -->
+    <section class="step" id="start">
+      <h2>How to start, in three moves</h2>
+      <ol class="moves">
+        <li>
+          <h3>Find two neighbors.</h3>
+          <p>Not the whole building. Two. Start with the people you already say hello to, and ask whether they&rsquo;ve had the same problem. The door slip and the meet-your-neighbors flier below are made for this.</p>
+        </li>
+        <li>
+          <h3>Hold one meeting.</h3>
+          <p>The lobby, the stoop, the laundry room, or someone&rsquo;s apartment. Keep it to 45 minutes. Go around the room, write down every problem more than one person has, and use the agenda template to keep it on track.</p>
+        </li>
+        <li>
+          <h3>Agree on one ask.</h3>
+          <p>Pick one thing to ask the landlord for, in writing, signed by everyone. Small and specific works better than big and vague. You can start from the sample letters in our guides and add each household&rsquo;s name at the bottom.</p>
+        </li>
+      </ol>
+    </section>
+
+    <!-- KEEPING IT QUIET -->
+    <section class="step" id="quiet">
+      <h2>Keeping it quiet, if you need to</h2>
+      <p>Some buildings are friendly. Some have a super who reports everything, cameras in the lobby, or management that reads whatever goes on the wall. If yours is the second kind:</p>
+      <ul class="quiet-list">
+        <li><strong>Post the subtle pieces, hand-deliver the rest.</strong> A flier about coffee in the lobby can go on a wall. Anything that says &ldquo;tenant&rdquo; or names a problem should go under a door or into someone&rsquo;s hand.</li>
+        <li><strong>Never put apartment numbers on anything that goes on a wall.</strong></li>
+        <li><strong>Talk on your own channels.</strong> Use a group text or personal email, not a building email list or app the landlord runs.</li>
+        <li><strong>Keep the tally sheet with one person,</strong> and take a photo of it after each meeting as a backup.</li>
+      </ul>
+    </section>
+
+    <!-- DOWNLOADS (flier family, to be built) -->
+    <section class="step" id="downloads">
+      <h2>The downloads</h2>
+      <p>Free to print. Each piece is marked by how openly it says what it&rsquo;s for, so you can pick based on how your building feels.</p>
+
+      <div class="download-grid">
+        <div class="download-card">
+          <div class="scale" aria-label="Subtle"><span class="on">Subtle</span><span>Neutral</span><span>Overt</span></div>
+          <h3>Meet-your-neighbors flier</h3>
+          <p>An invitation to coffee in the lobby. Says nothing about the landlord, so it&rsquo;s safe on a wall.</p>
+          <span class="soon">Coming soon</span>
+        </div>
+        <div class="download-card">
+          <div class="scale" aria-label="Subtle"><span class="on">Subtle</span><span>Neutral</span><span>Overt</span></div>
+          <h3>Door slip</h3>
+          <p>A short note to slide under one neighbor&rsquo;s door, asking if they&rsquo;ve had the same problem.</p>
+          <span class="soon">Coming soon</span>
+        </div>
+        <div class="download-card">
+          <div class="scale" aria-label="Neutral"><span>Subtle</span><span class="on">Neutral</span><span>Overt</span></div>
+          <h3>Building issues tally</h3>
+          <p>One shared log of problems by apartment and date. It becomes your evidence. Keep it private.</p>
+          <span class="soon">Coming soon</span>
+        </div>
+        <div class="download-card">
+          <div class="scale" aria-label="Neutral"><span>Subtle</span><span class="on">Neutral</span><span>Overt</span></div>
+          <h3>First-meeting agenda</h3>
+          <p>A 45-minute plan for a first meeting, for people who&rsquo;ve never run one.</p>
+          <span class="soon">Coming soon</span>
+        </div>
+        <div class="download-card">
+          <div class="scale" aria-label="Overt"><span>Subtle</span><span>Neutral</span><span class="on">Overt</span></div>
+          <h3>Know-your-rights card</h3>
+          <p>A wallet-sized card with your rights to organize, to hand out once the group exists.</p>
+          <span class="soon">Coming soon</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- WHEN YOU'RE READY FOR MORE -->
+    <section class="step" id="more">
+      <h2>When you&rsquo;re ready for more</h2>
+      <p>Organizers and tenant lawyers have done this many times. Once your group exists, talk to them before you make big decisions.</p>
+      <!-- Borough tenant organizing groups go here once Holly confirms which are active
+           and taking new buildings (see ORGANIZING-PLAN.md, section 6). -->
+    </section>
+
+    <aside class="callout callout-warning">
+      <span class="callout-label">Before you act as a group</span>
+      <h3>Don&rsquo;t withhold rent as a group before you&rsquo;ve talked to a tenant lawyer or organizer.</h3>
+      <p>A rent strike can be powerful and is legal in some situations, but doing it wrong can get people evicted.</p>
+    </aside>
+
+    <h2 id="free-help">Free help available</h2>
+    <ul class="help-list">
+      <li>
+        <span class="name">Met Council on Housing Tenants' Rights Hotline</span>
+        <span class="phone"><a href="tel:2129790611">212-979-0611</a></span>
+        <span class="desc">Free advice from trained volunteers, including on organizing your building. Mon &amp; Wed 1:30&ndash;8&nbsp;PM, Fri 1:30&ndash;5&nbsp;PM.</span>
+      </li>
+      <li>
+        <span class="name">Housing Court Answers</span>
+        <span class="phone"><a href="tel:2129624795">212-962-4795</a></span>
+        <span class="desc">Help navigating Housing Court, including group HP actions.</span>
+      </li>
+      <li>
+        <span class="name">Legal Services NYC</span>
+        <span class="phone"><a href="tel:9176614500">917-661-4500</a></span>
+        <span class="desc">Free legal help for low-income tenants, multiple boroughs.</span>
+      </li>
+    </ul>
+
+    <section class="related" id="related">
+      <h2 style="margin-top: 0;">Related situations</h2>
+      <div class="related-grid">
+        <a href="../scenarios/repairs-not-fixing-problem.html" class="related-link">My landlord made a repair but the problem is back</a>
+        <a href="../scenarios/heat-hot-water.html" class="related-link">My apartment has no heat or hot water</a>
+        <a href="../scenarios/retaliation.html" class="related-link">My landlord is retaliating against me for complaining</a>
+      </div>
+    </section>
+
+    <div class="sources">
+      <h3>Sources &amp; verification</h3>
+      <ul>
+        <li><a href="https://www.nysenate.gov/legislation/laws/RPP/230" target="_blank" rel="noopener">NY Real Property Law &sect;&nbsp;230.</a></li>
+        <li><a href="https://www.nysenate.gov/legislation/laws/RPP/223-B" target="_blank" rel="noopener">NY Real Property Law &sect;&nbsp;223-b.</a></li>
+      </ul>
+    </div>
+
+    <div class="disclaimer">
+      <strong>This isn't legal advice.</strong> Tenant Triage NYC is an independent guide to help you understand your options and take action. We are not lawyers, and this is not an official government resource. If you need legal advice for your specific situation, please contact one of the free legal help organizations listed above.
+    </div>
+
+    </article>
+
+  </div>
+
+  <script>
+    window.addEventListener('scroll', function() {
+      const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+      const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      document.getElementById('progress').style.width = (winScroll / height) * 100 + '%';
+    });
+  </script>
+  <script src="../sidebar.js"></script>
+</body>
+</html>

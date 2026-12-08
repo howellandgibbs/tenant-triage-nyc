@@ -684,7 +684,7 @@ h2 {
   display: inline-block;
   font-size: 0.65rem; font-weight: 800;
   letter-spacing: 0.1em; text-transform: uppercase;
-  background: var(--ink); color: var(--bg);
+  background: var(--accent-soft); color: var(--accent-deep);
   padding: 0.25rem 0.55rem;
   margin-bottom: 0.75rem;
 }
