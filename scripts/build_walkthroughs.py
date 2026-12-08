@@ -39,6 +39,13 @@ ITEMS = (
 )
 
 
+# Sections that Met Council has not reviewed yet carry this label on the page.
+# Each page lists its unreviewed sections under "pending_review" in VARIANTS:
+# "intro" (the box under the headline), "letter", "next" (what to do next).
+# When a section has been reviewed, delete its name from that list and rerun.
+REVIEW_FLAG = '<span class="draft-flag">Pending Met Council review</span>'
+
+
 def versions(current):
     """The line under the standfirst that points to the other three pages."""
     links = [
@@ -65,6 +72,7 @@ VARIANTS = {
         "h1": "Check the apartment before you sign.",
         "standfirst": "Go room by room during the viewing. Check what's broken. We'll write a note asking the landlord to fix it before you sign the lease.",
         "emergency": False,
+        "pending_review": ["intro", "letter", "next"],
         "intro": """      <div class="intro-note">
         <p><strong>Why do this at the viewing?</strong> Before you sign is when a landlord is most willing to agree to repairs. After you sign, the same repairs can take months of follow-up.</p>
         <p><strong>What you'll get:</strong> a short note listing every problem you checked, grouped by room, that asks the landlord or broker to confirm in writing that each one will be fixed before you move in.</p>
@@ -112,6 +120,7 @@ VARIANTS = {
         "h1": "Record the apartment's condition when you move in.",
         "standfirst": "Go room by room before you unpack. Check what's already broken or damaged. We'll write a letter that puts it on record with your landlord.",
         "emergency": True,
+        "pending_review": ["intro", "letter", "next"],
         "intro": """      <div class="intro-note">
         <p><strong>Why do this on day one?</strong> When you move out, your landlord can only keep deposit money for damage you caused. A dated record of what was already wrong is the best proof that you didn't cause it.</p>
         <p><strong>What you'll get:</strong> a letter listing every condition you checked, grouped by room. It tells your landlord these were present at move-in and asks for them to be repaired.</p>
@@ -158,6 +167,7 @@ VARIANTS = {
         "h1": "Record the apartment's condition when you move out.",
         "standfirst": "Go room by room, with your landlord at a move-out inspection or on your own after you've cleaned and packed. Check anything that's broken or worn. We'll write a letter that puts the apartment's condition on record and asks for your deposit.",
         "emergency": False,
+        "pending_review": ["intro", "letter", "next"],
         "intro": """      <div class="intro-note">
         <p><strong>You can do this with your landlord.</strong> You have the right to ask for an inspection before you move out. It has to happen between two weeks and one week before your move-out date, with at least 48 hours&rsquo; written notice of the date and time. Afterward, the landlord gives you a written list of the repairs or cleaning they would deduct for, and you get the chance to take care of them before you go. Bring this checklist and go through it together. <a href="scenarios/security-deposit/inspection-letter.html" class="inline-link">Write an inspection request letter</a>, or read <a href="scenarios/security-deposit/#inspection" class="inline-link">how the inspection works</a>.</p>
         <p><strong>Then do it again on your last day.</strong> The inspection shows what your landlord plans to charge for. A second walkthrough after you've cleaned and packed records how you left the apartment.</p>
@@ -249,6 +259,15 @@ def build(name, v):
 
     # after the letter
     t = swap_block(t, r'      <section class="whats-next">.*?</section>\n', v["next"], "what's next")
+
+    # review flags
+    pending = v.get("pending_review", [])
+    if "intro" in pending:
+        t = swap(t, '      <div class="intro-note">\n', f'      <div class="intro-note">\n        {REVIEW_FLAG}\n', "intro note opening")
+    if "letter" in pending:
+        t = swap(t, f'        <h2>{v["letter_h2"]}</h2>\n', f'        <h2>{v["letter_h2"]}</h2>\n        {REVIEW_FLAG}\n', "letter heading")
+    if "next" in pending:
+        t = swap(t, '        <h2>What to do next</h2>\n', f'        <h2>What to do next</h2>\n        {REVIEW_FLAG}\n', "next heading")
 
     # script
     t = swap(t, "const SHOW_LAWS = true;", f'const SHOW_LAWS = {"true" if v["show_laws"] else "false"};', "SHOW_LAWS")

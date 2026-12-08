@@ -99,6 +99,15 @@
       color: var(--ink);
     }
 
+    /* Review flag, used by the generated versions of this page */
+    .draft-flag {
+      display: inline-block;
+      font-size: 0.65rem; font-weight: 800;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      background: var(--accent-soft); color: var(--accent-deep);
+      padding: 0.25rem 0.55rem;
+      margin-bottom: 0.75rem;
+    }
     .walkthrough-versions { font-size: 0.9375rem; color: var(--ink-soft); margin: -0.5rem 0 2rem; }
     .standfirst {
       font-weight: 400;
@@ -1099,6 +1108,7 @@
       </div>
 
       <div class="intro-note">
+        <span class="draft-flag">Pending Met Council review</span>
         <p><strong>Why do this at the viewing?</strong> Before you sign is when a landlord is most willing to agree to repairs. After you sign, the same repairs can take months of follow-up.</p>
         <p><strong>What you'll get:</strong> a short note listing every problem you checked, grouped by room, that asks the landlord or broker to confirm in writing that each one will be fixed before you move in.</p>
         <p><strong>How long this takes:</strong> about 10 minutes. Take a photo of each problem as you go.</p>
@@ -1133,6 +1143,7 @@
       <!-- Letter preview -->
       <section class="letter-section" id="your-letter">
         <h2>Your note</h2>
+        <span class="draft-flag">Pending Met Council review</span>
         <p class="section-intro">This note updates as you check items above. Fill in the address, who you're writing to, and your contact info, then copy and send.</p>
 
         <div class="template" id="letter-template">
@@ -1166,6 +1177,7 @@
 
       <section class="whats-next">
         <h2>What to do next</h2>
+        <span class="draft-flag">Pending Met Council review</span>
         <ul>
           <li><strong>Send it before you sign.</strong> Email is best. It gives you a dated record of what you asked for.</li>
           <li><strong>Get the answer in writing.</strong> A reply by email or text counts. A promise made in person is hard to prove later.</li>
