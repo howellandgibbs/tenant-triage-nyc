@@ -107,28 +107,30 @@
       font-weight: 600;
     }
 
-    a {
+    article a,
+    .site-footer a {
       color: var(--accent-deep);
       text-decoration: none;
       border-bottom: 1px solid var(--accent);
     }
-    a:hover {
+    article a:hover,
+    .site-footer a:hover {
       background: var(--accent-soft);
     }
 
-    ul {
+    article ul {
       list-style: none;
       padding: 0;
       margin: 0 0 1rem 0;
     }
-    ul li {
+    article ul li {
       font-size: 1rem;
       line-height: 1.7;
       color: var(--ink-soft);
       padding: 0.25rem 0 0.25rem 1.25rem;
       position: relative;
     }
-    ul li::before {
+    article ul li::before {
       content: "";
       position: absolute;
       left: 0;
