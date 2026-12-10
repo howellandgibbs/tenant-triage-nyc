@@ -240,9 +240,9 @@ Sources are cited at the bottom of each scenario page in a `<div class="sources"
 
 Every repair scenario includes:
 
-- **Undocumented tenants callout** (protect, flagged DRAFT) — NYC agencies don't ask immigration status; free confidential legal resources listed (ActionNYC via 311, Make the Road NY, NY Immigration Coalition, NYC Commission on Human Rights). Pending review by immigration advocacy organization before removing DRAFT flag.
+- **Undocumented tenants callout** (protect, flagged DRAFT) — NYC agencies don't ask immigration status; free confidential legal resources listed (MOIA Immigration Legal Support Hotline, Make the Road NY, New Americans Hotline, NYC Commission on Human Rights). Pending review by immigration advocacy organization before removing DRAFT flag.
 - **Retaliation callout** (warning) — always includes market-tenant note: tenants who are not rent-stabilized or rent-controlled have fewer protections against non-renewal and should consult Met Council before filing. This applies to every repair scenario.
-- **Asthma callout** (protect) — rewritten per scenario to explain the specific connection (cockroach/mouse allergens for pests, mold spores for mold). Points to NYC Health Dept's Healthy Neighborhoods Program for free in-home environmental inspections via doctor referral or 311.
+- **Asthma callout** (protect) — rewritten per scenario to explain the specific connection (cockroach/mouse allergens for pests, mold spores for mold). Points to NYC Health Dept's Healthy Neighborhoods Program for free in-home environmental inspections, by health care provider referral only.
 
 ---
 
