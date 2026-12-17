@@ -298,4 +298,4 @@ Tenant Triage NYC is an independent public-interest guide. It is not legal advic
 
 ## Credits
 
-Made by [Holly Gibbs](https://github.com/hollygibbs).
+Made by [Howell & Gibbs](https://howellandgibbs.com).
