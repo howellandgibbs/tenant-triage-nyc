@@ -31,6 +31,9 @@ import {
 
 // Configuration
 // Socrata works unauthenticated; an app token only raises the rate limit.
+// Pass it to lookupByBBL only, never searchAddresses: that calls the city's
+// GeoSearch API, whose CORS policy rejects the X-App-Token header, so the
+// browser would block every address search.
 const SOCRATA_APP_TOKEN = 'qKIo8H5aS4uEv6qezAvg48xKb';
 const MAX_SUGGESTIONS = 5;
 const INITIAL_VIOLATIONS_DISPLAY = 10;
@@ -106,10 +109,7 @@ function initLookup(options) {
 
     clearTimeout(lookupDebounceTimer);
     lookupDebounceTimer = setTimeout(function() {
-      searchAddresses(query, {
-        maxSuggestions: MAX_SUGGESTIONS,
-        appToken: SOCRATA_APP_TOKEN || undefined,
-      })
+      searchAddresses(query, { maxSuggestions: MAX_SUGGESTIONS })
         .then(renderLookupSuggestions)
         .catch(function() {
           closeLookupSuggestions();
@@ -180,10 +180,7 @@ function restoreSharedLookup() {
   lookupInput.value = query;
   lookupStatusEl.textContent = 'Looking up violations…';
 
-  searchAddresses(query, {
-    maxSuggestions: MAX_SUGGESTIONS,
-    appToken: SOCRATA_APP_TOKEN || undefined,
-  })
+  searchAddresses(query, { maxSuggestions: MAX_SUGGESTIONS })
     .then(function(buildings) {
       if (!buildings || buildings.length === 0) {
         lookupStatusEl.textContent = 'We could not find that address. Try searching for it again.';
