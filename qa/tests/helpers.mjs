@@ -16,6 +16,9 @@ export const ALLOWED_HOSTS = [
  * Watch a page for anything going wrong while it loads and runs.
  * With `stub: true`, third-party requests never leave the machine: they get an
  * empty 200, so the run does not depend on Google Fonts or Cloudflare being up.
+ * That includes the web font, so pages are laid out in whatever fallback font
+ * the machine has (wider on Linux than macOS). A layout that only fits in
+ * Public Sans fails here, which is what a tenant sees when the font is slow.
  */
 export async function watch(page, baseURL, { stub = true } = {}) {
   const origin = new URL(baseURL).origin;

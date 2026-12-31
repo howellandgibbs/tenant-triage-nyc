@@ -34,10 +34,14 @@ for (const file of [...visitor, '404.html']) {
         const wide = [...document.querySelectorAll('body *')]
           .filter((el) => {
             const r = el.getBoundingClientRect();
-            return r.width > 0 && r.right > width + 1 && getComputedStyle(el).position !== 'fixed';
+            if (!(r.width > 0 && r.right > width + 1)) return false;
+            // Name the innermost culprit, and ignore the off-screen menu drawer.
+            for (let a = el; a; a = a.parentElement) if (getComputedStyle(a).position === 'fixed') return false;
+            return ![...el.children].some((c) => c.getBoundingClientRect().right > width + 1);
           })
+          .map((el) => Object.assign(el, { qaText: el.textContent.trim().slice(0, 40) }))
           .slice(0, 5)
-          .map((el) => `<${el.tagName.toLowerCase()}${el.id ? '#' + el.id : ''}${el.className && typeof el.className === 'string' ? '.' + el.className.trim().split(/\s+/).join('.') : ''}>`);
+          .map((el) => `<${el.tagName.toLowerCase()}${el.id ? '#' + el.id : ''}${el.className && typeof el.className === 'string' ? '.' + el.className.trim().split(/\s+/).join('.') : ''}> "${el.qaText}"`);
         return { scrollWidth: document.documentElement.scrollWidth, width, wide };
       });
       expect(overflow.scrollWidth, `page is wider than the screen; overflowing: ${overflow.wide.join(', ')}`).toBeLessThanOrEqual(overflow.width + 1);
