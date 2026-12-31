@@ -1,0 +1,118 @@
+# Automated QA for tenanttriagenyc.org. See qa/README.md.
+#
+#   Pull requests   static checks, browser tests, and the live lookup, all
+#                   against the branch being proposed.
+#   Mondays         the browser tests and the live lookup against the real
+#                   site, so a change on the city's side (an API, a CORS
+#                   policy, a dataset) is noticed even in a week with no commits.
+#
+# A failed scheduled run emails whoever last changed this file's schedule.
+# GitHub pauses scheduled workflows after 60 days without repo activity and
+# sends an email with a button to turn them back on.
+
+name: QA
+
+on:
+  pull_request:
+  schedule:
+    - cron: '0 13 * * 1'   # Mondays, 8am or 9am New York time
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: qa-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  static:
+    name: Static checks
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: node qa/static.mjs
+
+  browser:
+    name: Browser and accessibility tests
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: qa
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: qa/package-lock.json
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npx playwright test --project=pages
+      - uses: actions/upload-artifact@v7
+        if: failure()
+        with:
+          name: browser-report
+          path: |
+            qa/playwright-report/
+            qa/test-results/
+          retention-days: 14
+
+  live-lookup:
+    name: Live lookup (real NYC APIs)
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: qa
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: qa/package-lock.json
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npx playwright test --project=live
+      - uses: actions/upload-artifact@v7
+        if: failure()
+        with:
+          name: live-lookup-report
+          path: |
+            qa/playwright-report/
+            qa/test-results/
+          retention-days: 14
+
+  production:
+    name: Production site check
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: qa
+    env:
+      BASE_URL: https://tenanttriagenyc.org
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: qa/package-lock.json
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npx playwright test
+      - uses: actions/upload-artifact@v7
+        if: failure()
+        with:
+          name: production-report
+          path: |
+            qa/playwright-report/
+            qa/test-results/
+          retention-days: 30

@@ -35,6 +35,10 @@ exclude:
   # Internal planning docs. Never publish.
   - claude/
 
+  # Automated QA (static checks, browser tests). Tooling, not site content.
+  # See qa/README.md.
+  - qa/
+
   # Jekyll's defaults, restated because the key above overrides them
   - .jekyll-cache/
   - .sass-cache/
