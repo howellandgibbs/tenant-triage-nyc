@@ -1,0 +1,16 @@
+{
+  "name": "tenant-triage-nyc-qa",
+  "private": true,
+  "type": "module",
+  "description": "Automated QA for tenanttriagenyc.org. Not part of the published site.",
+  "scripts": {
+    "static": "node static.mjs",
+    "browser": "playwright test --project=pages",
+    "live": "playwright test --project=live",
+    "test": "node static.mjs && playwright test --project=pages"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.10.0",
+    "@playwright/test": "^1.49.0"
+  }
+}

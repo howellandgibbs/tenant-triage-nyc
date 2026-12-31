@@ -133,6 +133,10 @@ The `file://` protocol will not work for the address lookup tool. Browsers block
 │   ├── mold.html
 │   ├── pests.html
 │   └── retaliation.html
+├── qa/                         # Automated QA: static checks, browser,
+│                               #   accessibility and live-lookup tests.
+│                               #   See qa/README.md. Excluded from the built site
+├── .github/workflows/qa.yml    # Runs qa/ on pull requests and every Monday
 ├── CNAME                       # Custom domain for GitHub Pages
 └── robots.txt
 ```
